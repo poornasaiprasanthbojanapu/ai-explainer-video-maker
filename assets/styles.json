@@ -1,0 +1,448 @@
+{
+ "cutaway-world": {
+  "n": 1,
+  "name": "Cutaway 3D World",
+  "for": "Bridges, dams, metros, rigs, oceans, earth layers, electricity",
+  "make": "blender",
+  "transition": "push",
+  "label": "plate",
+  "colors": {
+   "accent": "#FFC233",
+   "ink": "#10131C",
+   "bg": "#1769D2",
+   "extra": [
+    "#2FA8E0",
+    "#8A4B32",
+    "#F3DC6B"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 800,
+   "size": 74,
+   "mode": "keyword",
+   "words": 3,
+   "stroke": 13
+  }
+ },
+ "workshop-machine": {
+  "n": 2,
+  "name": "Workshop Machine",
+  "for": "Engines, pumps, locks, gearboxes, gadgets, anything with moving parts",
+  "make": "blender",
+  "transition": "push",
+  "label": "leader",
+  "colors": {
+   "accent": "#FF7A1A",
+   "ink": "#14161A",
+   "bg": "#3B4244",
+   "extra": [
+    "#D8351F",
+    "#B9BEC2",
+    "#2A2D31"
+   ]
+  },
+  "caption": {
+   "font": "Inter",
+   "weight": 800,
+   "size": 66,
+   "mode": "active",
+   "words": 3,
+   "stroke": 8
+  }
+ },
+ "dark-studio": {
+  "n": 3,
+  "name": "Dark Studio",
+  "for": "One object: plug, brain, cell, planet, chip; calm why-questions",
+  "make": "blender",
+  "transition": "fade",
+  "label": "pill",
+  "colors": {
+   "accent": "#35E08E",
+   "ink": "#040A1C",
+   "bg": "#0B2A55",
+   "extra": [
+    "#4DA3FF",
+    "#FF4D4D",
+    "#FFD23F"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 600,
+   "size": 58,
+   "mode": "keyword",
+   "words": 5,
+   "stroke": 6
+  }
+ },
+ "toon-diy": {
+  "n": 4,
+  "name": "Toon DIY",
+  "for": "Home experiments, how-to-make, simple physics",
+  "make": "blender",
+  "transition": "cut",
+  "label": "shout",
+  "colors": {
+   "accent": "#FF8A1E",
+   "ink": "#17140F",
+   "bg": "#A9D8E2",
+   "extra": [
+    "#2F7DF0",
+    "#25908F",
+    "#E9B26D"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 900,
+   "size": 72,
+   "mode": "active",
+   "words": 2,
+   "stroke": 13
+  }
+ },
+ "flat-infographic": {
+  "n": 5,
+  "name": "Flat Infographic",
+  "for": "What-ifs, comparisons, numbers, animals, space; fastest to make",
+  "make": "remotion",
+  "transition": "flash",
+  "label": "stat",
+  "progress": true,
+  "colors": {
+   "accent": "#FFD93B",
+   "ink": "#12131C",
+   "bg": "#1B1F5E",
+   "extra": [
+    "#4DB8F0",
+    "#FF6A35",
+    "#F4F7FB"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 900,
+   "size": 100,
+   "mode": "keyword",
+   "words": 2,
+   "stroke": 20,
+   "upper": true
+  }
+ },
+ "character-story": {
+  "n": 6,
+  "name": "Talking Characters",
+  "for": "Body, food, germs: organs or objects that act out the story",
+  "make": "blender",
+  "transition": "cut",
+  "label": "shout",
+  "colors": {
+   "accent": "#FF2E93",
+   "ink": "#3A0A1E",
+   "bg": "#C9656A",
+   "extra": [
+    "#FF8A00",
+    "#FFFFFF",
+    "#7FBF4D"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 900,
+   "size": 108,
+   "mode": "gradient",
+   "words": 1,
+   "stroke": 14,
+   "upper": true
+  }
+ },
+ "real-footage": {
+  "n": 7,
+  "name": "Real Footage and Doodles",
+  "for": "Nature mysteries, space, history, true events with real pictures",
+  "make": "media",
+  "transition": "whip",
+  "label": "doodle",
+  "colors": {
+   "accent": "#E5202B",
+   "ink": "#0A0C10",
+   "bg": "#2C5D97",
+   "extra": [
+    "#FF7A1A",
+    "#FFFFFF",
+    "#C9A67A"
+   ]
+  },
+  "caption": {
+   "font": "Open Sans",
+   "weight": 800,
+   "size": 64,
+   "mode": "plain",
+   "words": 2,
+   "stroke": 9
+  }
+ },
+ "body-cutaway": {
+  "n": 8,
+  "name": "Body Cutaway",
+  "for": "What happens inside: food, breath, blood, medicine, one organ at work",
+  "make": "blender",
+  "transition": "push",
+  "label": "leader",
+  "colors": {
+   "accent": "#FFE23D",
+   "ink": "#1A0A0A",
+   "bg": "#0B3A3A",
+   "extra": [
+    "#E0525A",
+    "#F2C14E",
+    "#3FA796"
+   ]
+  },
+  "caption": {
+   "font": "Open Sans",
+   "weight": 800,
+   "size": 66,
+   "mode": "keyword",
+   "words": 3,
+   "stroke": 10
+  }
+ },
+ "people-3d": {
+  "n": 9,
+  "name": "3D People Story",
+  "for": "Everyday why-questions and what-ifs that happen to a person",
+  "make": "blender",
+  "transition": "whip",
+  "label": "pill",
+  "colors": {
+   "accent": "#FF5A3C",
+   "ink": "#14161C",
+   "bg": "#8C9BB0",
+   "extra": [
+    "#9DBBE3",
+    "#E8472B",
+    "#F4F5F7"
+   ]
+  },
+  "caption": {
+   "font": "Open Sans",
+   "weight": 800,
+   "size": 62,
+   "mode": "plain",
+   "words": 2,
+   "stroke": 8
+  }
+ },
+ "mini-world": {
+  "n": 10,
+  "name": "Mini World",
+  "for": "How would you build it: rivers, houses, tracks, islands seen from above",
+  "make": "blender",
+  "transition": "push",
+  "label": "plate",
+  "colors": {
+   "accent": "#FFE14D",
+   "ink": "#10201A",
+   "bg": "#0F93A8",
+   "extra": [
+    "#6CC02B",
+    "#D9432A",
+    "#FFE9A8"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 600,
+   "size": 60,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 9
+  }
+ },
+ "map-story": {
+  "n": 11,
+  "name": "Map Story",
+  "for": "Borders, countries, rivers, routes, history told on a map",
+  "make": "remotion",
+  "transition": "push",
+  "label": "doodle",
+  "colors": {
+   "accent": "#FFE600",
+   "ink": "#08151C",
+   "bg": "#0F4457",
+   "extra": [
+    "#E0182D",
+    "#2447B8",
+    "#F0A01E"
+   ]
+  },
+  "caption": {
+   "font": "Inter",
+   "weight": 800,
+   "size": 54,
+   "mode": "plain",
+   "words": 3,
+   "stroke": 6
+  }
+ },
+ "color-toon": {
+  "n": 12,
+  "name": "Colour Pop Cartoon",
+  "for": "Food, brain, habits, health and big numbers, with humour",
+  "make": "remotion",
+  "transition": "cut",
+  "label": "plate",
+  "colors": {
+   "accent": "#FFE81A",
+   "ink": "#1B0B45",
+   "bg": "#5A1FD1",
+   "extra": [
+    "#FF4B2B",
+    "#12D9FF",
+    "#FFE81A"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 800,
+   "size": 60,
+   "mode": "plain",
+   "words": 3,
+   "stroke": 8
+  }
+ },
+ "xray-build": {
+  "n": 13,
+  "name": "X-ray Build",
+  "for": "Animals and machines rebuilt layer by layer: what if a part were missing",
+  "make": "remotion",
+  "transition": "cut",
+  "label": "stat",
+  "colors": {
+   "accent": "#FFE14D",
+   "ink": "#2A0E0A",
+   "bg": "#C98B2E",
+   "extra": [
+    "#D8483F",
+    "#F3E3C3",
+    "#6FB7E8"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 900,
+   "size": 104,
+   "mode": "keyword",
+   "words": 1,
+   "stroke": 20,
+   "upper": true
+  }
+ },
+ "black-scale": {
+  "n": 14,
+  "name": "Black Stage Scale",
+  "for": "Size comparisons, shapes, maths, orbits: one thing on pure black",
+  "make": "remotion",
+  "transition": "push",
+  "label": "stat",
+  "colors": {
+   "accent": "#35F06A",
+   "ink": "#05070C",
+   "bg": "#000000",
+   "extra": [
+    "#2FE6F0",
+    "#F5A623",
+    "#FFFFFF"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 800,
+   "size": 62,
+   "mode": "keyword",
+   "words": 3,
+   "stroke": 7
+  }
+ },
+ "veggie-comedy": {
+  "n": 15,
+  "name": "Talking Food Comedy",
+  "for": "Food facts, kitchen science and habits, told as a joke between vegetables",
+  "make": "blender",
+  "transition": "cut",
+  "label": "shout",
+  "colors": {
+   "accent": "#FFC53D",
+   "ink": "#2B120A",
+   "bg": "#B9774A",
+   "extra": [
+    "#E2281C",
+    "#F28A1E",
+    "#5B2A7A"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 800,
+   "size": 72,
+   "mode": "keyword",
+   "words": 3,
+   "stroke": 10
+  }
+ },
+ "forest-fable": {
+  "n": 16,
+  "name": "Furry Forest Story",
+  "for": "Animal facts and moral stories with soft, furry animals",
+  "make": "blender",
+  "transition": "fade",
+  "label": "pill",
+  "colors": {
+   "accent": "#FFD84A",
+   "ink": "#1C2A12",
+   "bg": "#5E8F3A",
+   "extra": [
+    "#F3EFE4",
+    "#C97B2E",
+    "#8A4B22"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 700,
+   "size": 62,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 8
+  }
+ },
+ "toon-animals": {
+  "n": 17,
+  "name": "Toy Cartoon Animals",
+  "for": "Tricks, chases and simple cause and effect for children",
+  "make": "blender",
+  "transition": "whip",
+  "label": "shout",
+  "colors": {
+   "accent": "#FFB020",
+   "ink": "#14202E",
+   "bg": "#3FBCE0",
+   "extra": [
+    "#6CC41E",
+    "#7C4FC0",
+    "#FFFFFF"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 900,
+   "size": 84,
+   "mode": "keyword",
+   "words": 2,
+   "stroke": 12
+  }
+ }
+}

@@ -1,0 +1,76 @@
+# Title, description and tags that get found
+
+Aim: the right people see it, tap it and stay. YouTube says it looks at whether people choose the video, how long they stay and whether they liked it; title and
+description matter more for being found than tags, which play "a minimal role". So good text helps a good video; it cannot rescue a weak one. **Never promise views.**
+
+## 1. Find the words people use
+
+```bash
+python3 $K/keywords.py "<topic, 2-3 words>" "<the same in English letters>" --lang te --country IN
+```
+
+Try two to four phrasings: Telugu script, Telugu in English letters, English. Use the language and country of the audience; ask the user if it is unclear.
+Pick:
+- **One main phrase:** in the suggestions, exactly what this video answers, and not only covered by huge channels. Suggestions show that people search it,
+  not how many; do not state search volumes.
+- **Two or three side phrases** for the description.
+- What the titles with many views have in common, and what none of them says. Take the lesson, never the title.
+
+## 2. Write it
+
+Ask which writer to use, the one that wrote the script first, and call it as `writers.md` says, with the main and side phrases, language, country, "Short, no chapters or end screen", and the script. Then hold its result to this:
+
+**Title,** three that are truly different: one for search, one for curiosity, one that joins both (usually the one to recommend).
+- The main phrase in the first 40 characters, and the whole title about 40-60: longer ones are cut on a phone. The limit is 100.
+- One clear gap: what happens, why, or a surprising number from the video. The first 3 seconds must answer to the title.
+- As people talk. For Telugu, Telugu script plus the well-known English word people search, such as "Train", when it reads naturally.
+- No all-capitals sentence, no "SHOCKING", no word that the video does not deliver.
+
+**Description,** new for each video, 80-150 words:
+- The first two lines say what the viewer learns, with the main phrase in the first sentence. That is all most people see.
+- Then the answer in two or three plain sentences with the side phrases, for search. For Telugu, add one English line with the same facts, which helps people
+  who search in English.
+- One question that invites a comment, the user's own links, then "Sources:" from the table of claims. Add a credit line only if something in the video demands one; the aim is to use nothing that does.
+- No list of keywords: YouTube treats that as spam.
+
+**Hashtags:** three to five at the end, from exact to broad: `#రైలు #trainfacts #telugufacts`. All about this video. YouTube shows up to three beside the title.
+
+**Tags:** five to ten: the main phrase, spellings people get wrong, Telugu in English letters. Do not spend long here.
+
+**Also:** the first spoken line and an on-screen label should say the main topic word, since that is what viewers judge in the first second. Suggest a first comment to
+pin. If the channel is new, suggest a day and time as a guess, and the "When your viewers are on YouTube" chart in Studio once it has data.
+
+## 3. Check before showing it
+
+- Every title and claim is in the table of claims. Misleading titles, tags or hashtags can get a video removed, and people who feel tricked leave.
+- Count the characters. Read the title as it is cut at 40.
+- No other channel's name, no unrelated trend.
+
+Save to `Exports/<slug>/<slug>-metadata.md`: main phrase and where it was seen, three titles with the reason for the recommended one, description, hashtags, tags,
+pinned comment, and the Instagram caption, hashtags and cover (see "The Instagram caption" below). Tell the user the main phrase and why in one line.
+
+## After a few days
+
+If they share numbers from Studio: few choose it in the feed, so change the first frame, hook and title idea next time; many leave in the first seconds, so the hook is
+slow; they stay but it is shown little, so choose a topic with wider interest. One change at a time.
+
+## The Instagram caption
+
+A Reel has **no title field, no tags and no separate description.** Say so if the user asks for a title. The jobs are done by:
+
+| Part | How |
+|---|---|
+| **First line of the caption,** the "title" | The main phrase from `seo.md` and the open question, about 60 characters: the feed shows only about the first 125 of the whole caption. No greeting, no hashtag in it. Not the YouTube title word for word |
+| **Caption,** the "description" | 40-100 words after an empty line: the answer in two or three plain sentences with the side phrases, one question to answer in the comments, "Send this to a friend who..." when it fits, "Sources:" by name. Links cannot be tapped in a caption, so write "link in bio" only if there is one |
+| **Hashtags,** the "tags" | Three to five, exact ones: `#రైలు #trainfacts #telugufacts`. Instagram has cut the limit to five. No #reels, #viral or #explore |
+| **Cover** | The chosen thumbnail (`thumbnail.md`), or a frame from the video. Keep them in the middle: the profile shows only the centre of the picture |
+
+Meta names watch time, sends to friends and likes as what counts most, so ask for a send, not for ten things. At most 2,200 characters. Every claim must be in the table of
+claims, as for YouTube. Never promise views.
+
+If the skill `ig-caption` (part of github.com/Jakeschincariol/instagram-agent-skill, MIT) is installed, let it write the caption as its "Job A", since the Reel already has its hook, and run its
+`caption.py`. The table above and the claims still decide. Two things to know: it counts only hashtags in English letters, so count Telugu ones yourself (five in all), and its advice to make
+people comment a keyword does not suit a fact video; a real question does. If it is not there, the writer chosen for YouTube writes the caption, with
+this table as the brief.
+
+Save all of it under "Instagram" in `Exports/<slug>/<slug>-metadata.md`.

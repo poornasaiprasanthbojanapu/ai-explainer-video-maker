@@ -1,0 +1,29 @@
+# Tries the skill on Linux, Mac and Windows after every change.
+name: test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: FFmpeg
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          elif [ "$RUNNER_OS" = macOS ]; then brew install ffmpeg
+          else choco install ffmpeg -y --no-progress; fi
+      - run: npm install -g hyperframes@0.10.74
+      - run: hyperframes browser ensure
+      - run: python tests/test_all.py --keep
