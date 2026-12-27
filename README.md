@@ -160,11 +160,13 @@ Every fact in the script is checked on the web first. Nothing is uploaded: you d
 > [!IMPORTANT]
 > Listen to the whole video once before you publish it. A machine voice can say a word wrongly, and Claude cannot hear it.
 
-## The styles
+## The styles: 17 of our own + 99 from Lemo-Opuscar
+
+You do not have to know them. The skill recommends the best one for your topic, and you can choose another.
+
+### Our 17 styles
 
 <p align="center"><img src="docs/images/styles.jpg" alt="Seven looks made with this skill" width="100%"></p>
-
-You do not have to know them. It recommends the best one for your topic, and you can choose another.
 
 <details>
 <summary><b>See all 17 styles</b></summary>
@@ -189,11 +191,34 @@ You do not have to know them. It recommends the best one for your topic, and you
 | 16 | Furry Forest Story | Animal facts and moral stories | Yes |
 | 17 | Toy Cartoon Animals | Tricks and chases for children | Yes |
 
-**Want more?** When it asks, choose Lemo-Opuscar for 99 other styles, such as whiteboard and blueprint. It is a separate free project, downloaded only if you say yes.
+</details>
 
-**Want your own look?** Put videos you like in the folder `References`. Only their style is studied, nothing is copied.
+### 99 more styles from Lemo-Opuscar
+
+<p align="center"><img src="docs/images/lemo-styles.jpg" alt="Twelve of the 99 Lemo-Opuscar styles: whiteboard, chalkboard, blueprint, mechanism, coloured pencil, stick figures, scale zoom, microscope, pop-up book, brick toy, thermal camera, shadow puppets" width="100%"></p>
+
+[Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) is a free library made by Lemomo (LemoLab). This skill can make your video in any of its styles, with your script, voice and captions.
+
+**How to use them:** when the skill asks for the style, choose **Lemo-Opuscar**. The first time it asks if it may download the library, about 400 MB. Then choose a number, such as **L15**.
+
+<details>
+<summary><b>See all 99 styles</b></summary>
+
+<p align="center"><img src="docs/images/lemo-all-1.jpg" alt="Lemo-Opuscar styles L1 to L33" width="100%"></p>
+
+<p align="center"><img src="docs/images/lemo-all-2.jpg" alt="Lemo-Opuscar styles L34 to L66" width="100%"></p>
+
+<p align="center"><img src="docs/images/lemo-all-3.jpg" alt="Lemo-Opuscar styles L67 to L99" width="100%"></p>
+
+✦ needs an image generator of your own. "See their page": that picture has other people's material in it, so look at it on [their page](https://github.com/lemomo-ai/lemo-opuscar). The style itself works the same.
 
 </details>
+
+<sub>Pictures: Lemo-Opuscar by Lemomo (LemoLab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), made smaller and put together with labels. Memphis Diorama by EianLu and Crayon World 3D by 2nd1st, in Lemo-Opuscar.</sub>
+
+### Your own look
+
+Put videos you like in the folder `References`. Only their style is studied, nothing is copied.
 
 ## Questions
 
@@ -283,6 +308,7 @@ These keep their own licences:
 | `assets/fonts/`: Anek Telugu, Anek Kannada, Anek Latin, Montserrat, Poppins, Anton, Bebas Neue | SIL Open Font License, texts beside them |
 | `assets/sfx/`: sound effects | CC0 or public domain, see [`assets/sfx/LICENSE.md`](assets/sfx/LICENSE.md) |
 | `assets/models/`: base figures by Blender Studio | CC0, see [`assets/models/README.md`](assets/models/README.md) |
+| `docs/images/lemo-*.jpg`: pictures from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `references/iart/`: guides by iart.ai | MIT, see [`references/iart/LICENSE`](references/iart/LICENSE) |
 
 Not in this folder, downloaded from their own pages only after your yes: claude-youtube, youtube-agent-skill and instagram-agent-skill (MIT), and Lemo-Opuscar, whose guides may be followed for your own films but not
