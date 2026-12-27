@@ -311,6 +311,7 @@ git -C ~/.claude/skills/ai-explainer-video-maker pull
 
 ```bash
 python3 tests/test_all.py --quick     # no videos, under a minute
+python3 tests/test_all.py --video kn  # one small video: te, kn or en
 python3 tests/test_all.py             # also makes small videos in all three languages
 ```
 

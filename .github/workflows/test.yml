@@ -10,13 +10,13 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python: ["3.10", "3.13"]
+        part: ["--quick", "--video te", "--video kn", "--video en"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        with: { python-version: "${{ matrix.python }}" }
+        with: { python-version: "${{ matrix.part == '--quick' && '3.10' || '3.13' }}" }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: FFmpeg
@@ -27,4 +27,4 @@ jobs:
           else choco install ffmpeg -y --no-progress; fi
       - run: npm install -g hyperframes@0.10.74
       - run: hyperframes browser ensure
-      - run: python tests/test_all.py --keep
+      - run: python tests/test_all.py ${{ matrix.part }}

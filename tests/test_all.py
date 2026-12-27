@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Does the skill work on this computer? Makes tiny videos in a temporary folder and spends no credits.
 
-Usage: test_all.py [--quick] [--blender] [--keep]
---quick: everything but drawing videos.  --blender: also one 3D shot.  --keep: leave the folder for a look
+Usage: test_all.py [--quick] [--video te|kn|en] [--blender] [--keep]
+--quick: everything but drawing videos.  --video: only the video in that language.  --blender: also one 3D shot.  --keep: leave the folder for a look
 """
 import argparse, json, os, subprocess, sys, tempfile, traceback
 from pathlib import Path
@@ -69,9 +69,13 @@ def main():
     a = argparse.ArgumentParser()
     for x in ("--quick", "--blender", "--keep"):
         a.add_argument(x, action="store_true")
+    a.add_argument("--video", choices=list(LINES))
     a = a.parse_args()
     print(f"{places.system()}, Python {sys.version.split()[0]}\n")
     root = Path(tempfile.mkdtemp(prefix="వీడియో ವಿಡಿಯೋ it's "))         # a folder with a space, a quote and Indian letters
+    if a.video:
+        videos(root, a, [a.video])
+        end(root, a)
     expect("doctor answers", "This computer" in subprocess.run([sys.executable, str(K / "doctor.py")], capture_output=True, text=True).stdout)
     expect("setup_tools answers", "This computer" in subprocess.run([sys.executable, str(K / "setup_tools.py")], capture_output=True, text=True).stdout)
     script("sounds", "train")
@@ -112,23 +116,33 @@ def main():
 
     if not a.quick:
         script("style_board", root)
-        for lang, style in (("te", "color-toon"), ("kn", "flat-infographic"), ("en", "real-footage")):
-            p = project(root, lang, style)
-            if lang == "kn":
-                (p / "shots/s01.jpg").unlink()
-                (p / "shots/s01.tsx").write_text(TSX, encoding="utf-8")
-            if lang == "en" and a.blender:
-                (p / "shots/s01.jpg").unlink()
-                (p / "shots/s01.py").write_text(PY, encoding="utf-8")
-            script("render_shots", p)
-            script("build_edit", p)
-            script("make_video", p)
-            script("finish", p)
-            expect(f"{lang} video is in Exports", (root / f"Exports/{p.name}/{p.name}.mp4").exists())
-            (p / "thumb").mkdir()
-            write(p / "thumb/thumbs.json", {"thumbs": [{"id": "a", "art": "s02@0.5", "lines": LINES[lang][0].split()[:2]}]})
-            script("thumbnail", p)
-            script("thumbnail", p, "--export", "a")
+        videos(root, a, list(LINES))
+    end(root, a)
+
+
+def videos(root, a, langs):
+    for lang, style in (("te", "color-toon"), ("kn", "flat-infographic"), ("en", "real-footage")):
+        if lang not in langs:
+            continue
+        p = project(root, lang, style)
+        if lang == "kn":
+            (p / "shots/s01.jpg").unlink()
+            (p / "shots/s01.tsx").write_text(TSX, encoding="utf-8")
+        if lang == "en" and a.blender:
+            (p / "shots/s01.jpg").unlink()
+            (p / "shots/s01.py").write_text(PY, encoding="utf-8")
+        script("render_shots", p)
+        script("build_edit", p)
+        script("make_video", p)
+        script("finish", p)
+        expect(f"{lang} video is in Exports", (root / f"Exports/{p.name}/{p.name}.mp4").exists())
+        (p / "thumb").mkdir()
+        write(p / "thumb/thumbs.json", {"thumbs": [{"id": "a", "art": "s02@0.5", "lines": LINES[lang][0].split()[:2]}]})
+        script("thumbnail", p)
+        script("thumbnail", p, "--export", "a")
+
+
+def end(root, a):
     print(f"\n{'All passed.' if not bad else f'{len(bad)} FAILED: ' + ', '.join(bad)}")
     if a.keep or bad:
         print(root)
