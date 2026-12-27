@@ -90,7 +90,23 @@ It stops and shows you the script, the voice and the pictures before the long wo
 
 ## Install
 
-**1. Download the skill.** Open a terminal and run the line for your computer.
+There are **two folders**. The skill goes in the first one and you never need to open it. You work in the second one.
+
+```mermaid
+flowchart LR
+    G([This page on GitHub]) -- "git clone, once" --> K["<b>Skill folder</b><br>.claude/skills/ai-explainer-video-maker<br>do not open it"]
+    V["<b>Your video folder</b><br>My videos<br>open this one in Claude Code"] --> C{{"/ai-explainer-video-maker"}}
+    K -. "Claude finds it by itself" .-> C
+    C --> E([Exports: your finished video])
+    classDef open fill:#FFD23F,stroke:#B88900,color:#0B1226
+    classDef done fill:#2ECC71,stroke:#1B8A4A,color:#0B1226
+    class V,C open
+    class E done
+```
+
+**1. Open a terminal.** Linux and Mac: the app called *Terminal*. Windows: the app called *PowerShell*.
+
+**2. Download the skill.** Copy the line for your computer, paste it and press Enter. It must go in exactly this folder, or Claude will not find it.
 
 Linux or Mac:
 
@@ -98,17 +114,42 @@ Linux or Mac:
 git clone https://github.com/poornasaiprasanthbojanapu/ai-explainer-video-maker.git ~/.claude/skills/ai-explainer-video-maker
 ```
 
-Windows, in PowerShell:
+Windows:
 
 ```powershell
 git clone https://github.com/poornasaiprasanthbojanapu/ai-explainer-video-maker.git "$HOME\.claude\skills\ai-explainer-video-maker"
 ```
 
-**2. Make an empty folder for your videos** and open Claude Code in it.
+**3. Make a folder for your videos.** Any name and place will do. This one goes in your home folder:
 
-**3. Type `/ai-explainer-video-maker`.** If it does not show up, close Claude Code and open it again.
+```bash
+mkdir "$HOME/My videos"
+```
 
-The first time takes longest, because missing tools are installed.
+**4. Open that folder in Claude Code.**
+
+- **In the terminal:** go into the folder and start Claude.
+  ```bash
+  cd "$HOME/My videos"
+  ```
+  ```bash
+  claude
+  ```
+- **In the Claude desktop app:** open the **Code** tab and choose the folder *My videos*.
+
+**5. Type this and press Enter:**
+
+```text
+/ai-explainer-video-maker
+```
+
+If it does not show up, close Claude Code and open it again.
+
+**6. Let it check your computer.** It tells you what is missing. Say **yes** and it installs that. This is only the first time, and it can take a while.
+
+**7. Answer the questions.** The first one is the topic of your video. It also makes [all the folders](#your-folders) for you.
+
+**For your next video,** do only steps 4 and 5 again, in the same folder.
 
 ## Use it in your language
 
@@ -118,7 +159,7 @@ Write to Claude in your language. The questions come in that language too, one a
 
 ### 🇬🇧 English
 
-1. Open Claude Code in your video folder and type:
+1. [Install the skill](#install) once. Then open your video folder in Claude Code and type:
    ```text
    /ai-explainer-video-maker Make a 45 second video in English: why does a phone die in the cold?
    ```
@@ -130,7 +171,7 @@ Write to Claude in your language. The questions come in that language too, one a
 
 ### తెలుగు
 
-1. మీ వీడియోల ఫోల్డర్‌లో Claude Code తెరిచి ఇలా టైప్ చేయండి:
+1. ముందు [ఇన్‌స్టాల్](#install) ఒక్కసారి చేయండి. తర్వాత మీ వీడియోల ఫోల్డర్‌ని Claude Code లో తెరిచి ఇలా టైప్ చేయండి:
    ```text
    /ai-explainer-video-maker చలిలో ఫోన్ ఎందుకు ఆఫ్ అవుతుంది? 45 సెకన్ల తెలుగు వీడియో చెయ్యి
    ```
@@ -144,7 +185,7 @@ Write to Claude in your language. The questions come in that language too, one a
 
 ### ಕನ್ನಡ
 
-1. ನಿಮ್ಮ ವಿಡಿಯೋ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ Claude Code ತೆರೆದು ಹೀಗೆ ಟೈಪ್ ಮಾಡಿ:
+1. ಮೊದಲು [ಇನ್‌ಸ್ಟಾಲ್](#install) ಒಮ್ಮೆ ಮಾಡಿ. ನಂತರ ನಿಮ್ಮ ವಿಡಿಯೋ ಫೋಲ್ಡರ್ ಅನ್ನು Claude Code ನಲ್ಲಿ ತೆರೆದು ಹೀಗೆ ಟೈಪ್ ಮಾಡಿ:
    ```text
    /ai-explainer-video-maker ಚಳಿಯಲ್ಲಿ ಫೋನ್ ಏಕೆ ಆಫ್ ಆಗುತ್ತದೆ? 45 ಸೆಕೆಂಡಿನ ಕನ್ನಡ ವಿಡಿಯೋ ಮಾಡು
    ```
@@ -195,7 +236,7 @@ flowchart TD
 
 ### Your folders
 
-**You do not have to make them.** The first time, the skill makes all of these in the folder you opened. Each has a small `about.txt` that says what it is for.
+**You do not have to make them.** The first time, the skill makes all of these in the folder you opened. Keep their names as they are: the skill looks for exactly these. Each has a small `about.txt` that says what it is for.
 
 ```text
 My videos/
@@ -210,7 +251,7 @@ My videos/
 └── Rules/            what you asked it to remember, such as your voice
 ```
 
-The 415 sound effects, the fonts and the 3D base figures are inside the skill, so they come along when you download it.
+The 396 sound effects, the fonts and the 3D base figures are inside the skill, so they come along when you download it.
 
 ## The styles
 
