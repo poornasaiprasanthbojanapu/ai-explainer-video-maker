@@ -1,0 +1,1 @@
+Your finished videos. Each video gets its own folder here, with its thumbnail, title and description.

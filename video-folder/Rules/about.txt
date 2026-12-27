@@ -1,0 +1,1 @@
+What you asked Claude to remember, such as your voice. Never put a password or an API key here.

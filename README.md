@@ -193,17 +193,24 @@ flowchart TD
 | **8 Check** | Checks loudness, letters and layout | Please listen once |
 | **9 Hand over** | Makes three thumbnails, a title and a description | Which thumbnail? Who should write the title? |
 
-### Where your files are
+### Your folders
+
+**You do not have to make them.** The first time, the skill makes all of these in the folder you opened. Each has a small `about.txt` that says what it is for.
 
 ```text
 My videos/
-├── Exports/      your finished videos, thumbnails and titles
-├── Scripts/      each script, with its facts and sources
-├── Projects/     the working files of each video
-├── References/   put videos here whose look you like
-├── Audio/        your own music, if you want any
-└── Rules/        what you asked it to remember, such as your voice
+├── Exports/          your finished videos: one folder for each, with thumbnail and title
+│   └── phone-in-the-cold/
+├── Projects/         the working files of each video
+├── Scripts/          each script, with its facts and sources
+├── References/       put videos here whose look you like
+├── Raw footage/      your own photos, clips and voice recordings
+├── Audio/            your own music, if you want any
+├── Assets/           your logo and other pictures you use often
+└── Rules/            what you asked it to remember, such as your voice
 ```
+
+The 415 sound effects, the fonts and the 3D base figures are inside the skill, so they come along when you download it.
 
 ## The styles
 
