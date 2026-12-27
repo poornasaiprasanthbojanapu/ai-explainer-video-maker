@@ -4,7 +4,7 @@
 Usage: test_all.py [--quick] [--blender] [--keep]
 --quick: everything but drawing videos.  --blender: also one 3D shot.  --keep: leave the folder for a look
 """
-import argparse, json, os, subprocess, sys, tempfile
+import argparse, json, os, subprocess, sys, tempfile, traceback
 from pathlib import Path
 
 K = Path(__file__).resolve().parent.parent / "scripts"
@@ -43,7 +43,9 @@ def expect(name, ok):
 
 
 def ff(*a):
-    subprocess.run([places.tool("ffmpeg"), "-y", "-v", "error", *map(str, a)], check=True)
+    r = subprocess.run([places.tool("ffmpeg"), "-y", "-v", "error", *map(str, a)], capture_output=True, text=True)
+    if r.returncode:
+        raise OSError("ffmpeg: " + r.stderr[-900:])
 
 
 def write(f, d):
@@ -137,4 +139,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        why = traceback.format_exc()
+        if os.environ.get("GITHUB_ACTIONS"):
+            print("::error title=crash::" + "%0A".join(why.splitlines()[-25:]))
+        sys.exit(why)

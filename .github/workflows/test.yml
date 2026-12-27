@@ -3,6 +3,7 @@ name: test
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
 jobs:
   test:
     strategy:
@@ -13,10 +14,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "${{ matrix.python }}" }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: FFmpeg
         shell: bash
