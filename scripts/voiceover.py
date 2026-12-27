@@ -144,7 +144,7 @@ def piper(lines, name, speed, speaker, out, download):
     try:
         from piper_tts import PiperVoice, SynthesisConfig
     except ImportError:
-        sys.exit("This voice needs piper-tts. Start it as in SKILL.md: uv run --no-project --with piper-tts==1.9.2 voiceover.py ...")
+        sys.exit("This voice needs piper-tts. Start it as in SKILL.md: uv run --no-project --python 3.12 --with piper-tts==1.9.2 voiceover.py ...")
     voice, toks, now = PiperVoice.load(str(model)), tokens(lines), 0.0
     with wave.open(str(out), "wb") as f:
         for i, l in enumerate(lines):

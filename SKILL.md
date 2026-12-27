@@ -274,7 +274,7 @@ Write `Projects/<slug>/lines.json`, one entry per shot:
 | Cartesia with the saved key: exact word times where the service gives them, else estimated | `cartesia:<voice id>` | the same |
 | ElevenLabs connector, or VoiceStudio | anything | Generate the whole script as one file, save it in the project, then `voiceover.py Projects/<slug> --audio <file>` |
 | Free Edge voice (sends the text to Microsoft; unofficial) | `te-IN-MohanNeural`, `te-IN-ShrutiNeural`, `kn-IN-GaganNeural`, `kn-IN-SapnaNeural`, `en-IN-PrabhatNeural`, `en-IN-NeerjaNeural`, with `"rate": "+8%"` | `uv run --no-project --with edge-tts==7.4.3 $K/voiceover.py Projects/<slug>` |
-| Open source, on this computer (Piper) | `piper:te_IN-venkatesh-medium` (man), `piper:te_IN-padmavathi-medium` (woman), `piper:kn_IN-google-medium` (`"speaker"`: 0-44), `piper:en_US-ljspeech-high` (woman), with `"speed": 1.1` | `uv run --no-project --with piper-tts==1.9.2 $K/voiceover.py Projects/<slug>`; `--download` the first time, after their yes |
+| Open source, on this computer (Piper) | `piper:te_IN-venkatesh-medium` (man), `piper:te_IN-padmavathi-medium` (woman), `piper:kn_IN-google-medium` (`"speaker"`: 0-44), `piper:en_US-ljspeech-high` (woman), with `"speed": 1.1` | `uv run --no-project --python 3.12 --with piper-tts==1.9.2 $K/voiceover.py Projects/<slug>`; `--download` the first time, after their yes |
 | The user's own recording | anything | `--audio "Raw footage/voice.wav"`; it must say exactly the script, with a short pause between lines |
 
 - Voice ids come from the user, `Rules/voice.md` or `creative_list_voices`; never type one from memory.
