@@ -1,9 +1,14 @@
-# Makes a release, only when someone starts it by hand: Actions > release > Run workflow.
+# Makes a release by itself: after every push to main, once all tests have passed.
+# By hand it goes too: Actions > release > Run workflow.
 # semantic-release takes the version number from the commit messages since the last release:
 #   fix: ...    1.4.2 -> 1.4.3        feat: ...   1.4.2 -> 1.5.0        feat!: ... or BREAKING CHANGE   1.4.2 -> 2.0.0
 #   docs:, test:, ci:, chore: and messages without such a word make no new version.
+#   [skip ci] in the newest message: no tests, so no release either.
 name: release
 on:
+  workflow_run:
+    workflows: [test]
+    types: [completed]
   workflow_dispatch:
     inputs:
       only_show:
@@ -16,26 +21,42 @@ permissions:
 concurrency: { group: release }
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
+    # never for a pull request: its files are not ours yet
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       GITHUB_TOKEN: ${{ github.token }}
+      TESTED: ${{ github.event.workflow_run.head_sha }}
       DRY: ${{ inputs.only_show && '--dry-run' || '' }}
     steps:
       - uses: actions/checkout@v5
-        with: { fetch-depth: 0 }
-      - uses: actions/setup-node@v5
-        with: { node-version: 26 }
+        with: { ref: main, fetch-depth: 0 }
       - name: Did the tests pass for exactly these files?
-        if: ${{ !inputs.only_show }}
+        id: check
         run: |
-          passed=$(gh run list --workflow test.yml --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq length)
-          [ "$passed" = 1 ] || { echo "::error::The tests have not passed for the newest change. Run Actions > test first, wait until it is green, then start this again"; exit 1; }
+          now=$(git rev-parse HEAD)
+          if [ -n "$TESTED" ] && [ "$TESTED" != "$now" ]; then
+            echo "::notice::main has moved on since these tests. Its newest change gets its own tests and release"; exit 0
+          fi
+          if [ -z "$TESTED" ] && [ -z "$DRY" ]; then
+            passed=$(gh run list --workflow test.yml --commit "$now" --status success --limit 1 --json databaseId --jq length)
+            [ "$passed" = 1 ] || { echo "::error::The tests have not passed for the newest change. Run Actions > test first and wait until it is green"; exit 1; }
+          fi
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        if: steps.check.outputs.go == 'yes'
+        with: { node-version: 26 }
       - name: Get semantic-release
+        if: steps.check.outputs.go == 'yes'
         run: npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/release" semantic-release@26.0.3 conventional-changelog-conventionalcommits@10.4.3
       - name: Zip
+        if: steps.check.outputs.go == 'yes'
         run: git archive --format=zip --prefix=ai-explainer-video-maker/ -o ai-explainer-video-maker.zip HEAD
       - name: Version, notes and release
+        if: steps.check.outputs.go == 'yes'
         run: |
           "$RUNNER_TEMP/release/node_modules/.bin/semantic-release" $DRY
