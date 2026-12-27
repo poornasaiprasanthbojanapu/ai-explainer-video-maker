@@ -269,10 +269,14 @@ The same tests run on Linux, macOS and Windows after every change. [`SKILL.md`](
 
 </details>
 
-<details>
-<summary><b>Licences</b></summary>
+## Licence: free for everyone
 
-The skill itself is [MIT](LICENSE). What comes with it from others keeps its own:
+This skill has the [MIT licence](LICENSE). You may use it, change it and share it, also for work that earns money. Only keep the licence text with it when you share it.
+
+<details>
+<summary><b>Fonts, sounds and other parts made by others</b></summary>
+
+These keep their own licences:
 
 | Part | Licence |
 |---|---|
