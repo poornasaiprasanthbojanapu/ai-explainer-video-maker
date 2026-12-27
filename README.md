@@ -45,14 +45,14 @@ That is the whole installation. You never open this folder.
 
 ### Step 2: Make a folder for your videos
 
-Make one new, empty folder anywhere, for example **My videos**. All your videos go in this one folder.
+Make one new, empty folder anywhere, for example **AI Video Editor**. All your videos go in this one folder.
 
-<p align="center"><img src="docs/images/step-2-folder.jpg" alt="A new empty folder called My videos" width="640"></p>
+<p align="center"><img src="docs/images/step-2-folder.jpg" alt="A new empty folder called AI Video Editor" width="640"></p>
 
 **You do not have to make anything inside it.** The skill makes each folder when it needs it:
 
 ```text
-My videos/
+AI Video Editor/
 ├── Scripts/        the script of each video, with its sources
 ├── Projects/       working files
 ├── Rules/          what you asked it to remember, such as your voice
@@ -70,10 +70,10 @@ My videos/
 
 ### Step 3: Open that folder in Claude Code
 
-- **Claude desktop app:** Code tab, then choose the folder **My videos**.
-- **Terminal:** `cd "$HOME/My videos"`, then `claude`.
+- **Claude desktop app:** Code tab, then choose the folder **AI Video Editor**.
+- **Terminal:** `cd "$HOME/AI Video Editor"`, then `claude`.
 
-<p align="center"><img src="docs/images/step-3-open.jpg" alt="Choosing My videos in Claude Code, or typing cd and claude in a terminal" width="640"></p>
+<p align="center"><img src="docs/images/step-3-open.jpg" alt="Choosing AI Video Editor in Claude Code, or typing cd and claude in a terminal" width="640"></p>
 
 ### Step 4: Type the command and answer
 
@@ -89,7 +89,7 @@ If the command does not show up, close Claude Code and open it again.
 
 ### Step 5: Take your video
 
-Everything is in **My videos → Exports**, in a folder of its own.
+Everything is in **AI Video Editor → Exports**, in a folder of its own.
 
 <p align="center"><img src="docs/images/step-5-exports.jpg" alt="The finished video, thumbnail, Instagram cover and texts in Exports" width="640"></p>
 
