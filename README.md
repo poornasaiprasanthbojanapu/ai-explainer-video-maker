@@ -43,6 +43,9 @@ git clone https://github.com/poornasaiprasanthbojanapu/ai-explainer-video-maker.
 
 That is the whole installation. You never open this folder.
 
+> [!NOTE]
+> **Why is downloading enough?** Claude Code looks for skills in one special folder on your computer: `.claude/skills`. The line above puts this skill straight into that folder, so Claude Code finds it by itself and `/ai-explainer-video-maker` works. Downloaded it somewhere else? Then Claude Code cannot see it: run the line above.
+
 ### Step 2: Make a folder for your videos
 
 Make one new, empty folder anywhere, for example **AI Video Editor**. All your videos go in this one folder.
