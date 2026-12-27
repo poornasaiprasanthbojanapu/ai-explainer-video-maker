@@ -152,7 +152,7 @@ def page(t, picture, size):
 #text .ln:first-of-type {{ margin-top: .2em; }} .ln b {{ font-weight: inherit; }} .under, .face {{ display: block; white-space: pre; }}
 .under {{ color: {ink}; -webkit-text-stroke: {.15 + fat:.3f}em {ink}; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 .035em 0 {ink}, 0 .07em 0 {ink}, 0 .1em .16em #000A; }}
 .face {{ position: absolute; inset: 0; }} .under, .face {{ transform: scaleY({tall}); }} .ln {{ padding: {(tall - 1) * .5:.2f}em 0; }} .face {{ padding: inherit; }}
-.face b {{ padding: .3em 0; margin: -.3em 0; background: linear-gradient(180deg, #FFFFFF 42%, #D5DEEE 88%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: {fat}em transparent; paint-order: stroke fill; stroke-linejoin: round; }}
+.face b {{ padding: .7em .3em; margin: -.7em -.3em; background: linear-gradient(180deg, #FFFFFF 42%, #D5DEEE 88%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: {fat}em transparent; paint-order: stroke fill; stroke-linejoin: round; }}
 .face b.hi {{ background-image: linear-gradient(180deg, color-mix(in srgb, {accent} 62%, white) 22%, {accent} 52%, color-mix(in srgb, {accent} 78%, #C22A00) 92%); }}
 .kick {{ font-size: {place.get("kicker_size", 52)}px; line-height: 1.3; margin-bottom: 22px; }}
 .kick b {{ display: inline-block; padding: 8px 32px 6px; border-radius: 60px; background: {accent}; color: {ink}; font-weight: inherit; }}

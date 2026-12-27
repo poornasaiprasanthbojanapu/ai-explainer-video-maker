@@ -142,7 +142,7 @@ export const Sketch: React.FC<{ strokes: Stroke[]; hand?: boolean; ink?: string 
 };
 /** Our own drawn hand with a marker; the pen tip is at x, y. */
 export const Hand: React.FC<{ x: number; y: number; skin?: string; sleeve?: string }> = ({ x, y, skin = "#B97A50", sleeve = "#2E4C6D" }) => (
-  <g transform={`translate(${x} ${y})`} strokeLinejoin="round" strokeLinecap="round"><path d="M150 330Q260 270 330 300L860 1000H470Z" fill={sleeve} /><path d="M120 215Q160 150 235 165Q330 195 365 330L262 420Q170 370 132 300Z" fill={skin} />
+  <g transform={`translate(${x} ${y})`} strokeLinejoin="round" strokeLinecap="round"><path d="M150 330Q260 270 330 300L1617 2000H948Z" fill={sleeve} /><path d="M120 215Q160 150 235 165Q330 195 365 330L262 420Q170 370 132 300Z" fill={skin} />
     <path d="M0 0L16 34L40 18Z" fill="#111" /><path d="M16 34L150 232L186 208L40 18Z" fill="#24262C" /><path d="M118 184L150 232L186 208L156 162Z" fill="#D8392F" />
     <path d="M84 150Q92 118 124 126L232 176Q250 196 226 212L128 184Q92 176 84 150Z" fill={skin} stroke="#8A5533" strokeWidth={5} /><path d="M104 214Q104 190 134 194L236 224Q252 244 226 256L132 246Q104 240 104 214ZM124 270Q122 250 148 252L236 270Q250 288 226 298L150 296Q126 292 124 270Z" fill={skin} stroke="#8A5533" strokeWidth={5} />
     <path d="M196 150Q150 96 112 100Q92 106 104 128L176 206" fill={skin} stroke="#8A5533" strokeWidth={5} /></g>);
