@@ -5,7 +5,7 @@ Usage: test_all.py [--quick] [--video te|kn|en] [--examples] [--blender] [--keep
 --quick: everything but drawing videos.  --video: only the video in that language.  --examples: only the example shots of styles 18-30.
 --blender: also one 3D shot.  --keep: leave the folder for a look
 """
-import argparse, json, os, subprocess, sys, tempfile, traceback
+import argparse, base64, contextlib, http.server, io, json, os, subprocess, sys, tempfile, threading, traceback, types
 from pathlib import Path
 
 K = Path(__file__).resolve().parent.parent / "scripts"
@@ -115,11 +115,86 @@ def main():
     script("make_video", e, fails="build_edit.py first")
     script("finish", e, fails="is not there")
 
+    voices(root)
     if not a.quick:
         script("style_board", root)
         examples(root)
         videos(root, a, list(LINES))
     end(root, a)
+
+
+def voices(root):
+    """Cartesia and Piper, against stand-ins: no account, no download, no credits."""
+    import voiceover as v
+    v.CARTESIA_KEY, v.VOICES = root / "cartesia-key.txt", root / "voices"
+    asked, reply = [], {"marks": True, "end": True}
+
+    class Service(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            q = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            asked.append((q, self.headers["Authorization"], self.headers["Cartesia-Version"]))
+            self.send_response(200), self.end_headers()
+            words = q["transcript"].split()
+            half = base64.b64encode(b"\x10\x20" * (11025 * len(words))).decode()   # half a second a word, in two parts
+            rows = [{"type": "chunk", "data": half}]
+            if reply["marks"]:
+                rows.append({"type": "timestamps", "word_timestamps": {"words": words, "start": [i / 2 for i in range(len(words))], "end": [i / 2 + .4 for i in range(len(words))]}})
+            rows += [{"type": "chunk", "data": half}] + [{"type": "done"}] * reply["end"]
+            self.wfile.write("".join(f"event: x\ndata: {json.dumps(r, ensure_ascii=False)}\n\n" for r in rows).encode())
+
+        def log_message(self, *_):
+            pass
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), Service)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    v.CARTESIA = f"http://127.0.0.1:{server.server_port}/tts/sse"
+
+    def make(name, voice, lang, *flags):
+        p = root / "Projects" / name
+        p.mkdir(exist_ok=True)
+        write(p / "lines.json", {"voice": voice, "lines": [{"id": f"s0{i + 1}", "text": x} for i, x in enumerate(LINES[lang])]})
+        argv, sys.argv, said = sys.argv, ["voiceover.py", str(p), *flags], io.StringIO()
+        try:
+            with contextlib.redirect_stdout(said):
+                v.main()
+        except SystemExit as e:
+            return str(e.code), None
+        finally:
+            sys.argv = argv
+        return said.getvalue(), json.loads((p / "timing.json").read_text(encoding="utf-8"))
+
+    def good(t, lang):
+        words = [w for s in t["shots"] for w in s["words"]] if t else []
+        return [w["text"] for w in words] == [w for l in LINES[lang] for w in l.split()] and all(w["end"] > w["start"] for w in words) \
+            and all(x["start"] <= y["start"] for x, y in zip(words, words[1:]))
+
+    said, _ = make("cartesia-te", "cartesia:abc", "te")
+    expect("Cartesia without a key says where it goes", "cartesia-key.txt" in said and not asked)
+    v.CARTESIA_KEY.write_text("test-key-only\n")
+    for lang in LINES:
+        said, t = make(f"cartesia-{lang}", "cartesia:abc", lang)
+        expect(f"Cartesia in {lang}", good(t, lang) and asked[-1][0]["language"] == lang and asked[-1][1] == "Bearer test-key-only" and asked[-1][2] and "test-key-only" not in said)
+    n = len(asked)
+    said, t = make("cartesia-te", "cartesia:abc", "te")
+    expect("Cartesia is not paid twice for the same text", good(t, "te") and len(asked) == n)
+    reply["marks"] = False
+    expect("Cartesia without word times", good(make("cartesia-no-times", "cartesia:abc", "kn")[1], "kn"))
+    reply["end"] = False
+    expect("Cartesia stopping halfway saves nothing", "nothing was saved" in make("cartesia-half", "cartesia:abc", "en")[0]
+           and not list((root / "Projects/cartesia-half").glob("cartesia-*")))
+    server.shutdown()
+
+    piper = "te_IN-venkatesh-medium"
+    expect("Piper asks before it downloads", "--download" in make("piper-te", f"piper:{piper}", "te")[0] and not v.VOICES.exists())
+    expect("Piper refuses a wrong name", "not a Piper voice name" in make("piper-te", "piper:../x", "te", "--download")[0])
+    v.VOICES.mkdir()
+    for f in (f"{piper}.onnx", f"{piper}.onnx.json"):
+        (v.VOICES / f).write_text("{}")
+    sound = types.SimpleNamespace(sample_channels=1, sample_width=2, sample_rate=22050, audio_int16_bytes=b"\x10\x20" * 33075)
+    sys.modules["piper_tts"] = types.SimpleNamespace(SynthesisConfig=lambda **k: k, PiperVoice=types.SimpleNamespace(
+        load=lambda f: types.SimpleNamespace(synthesize=lambda text, syn_config: iter([sound]))))
+    t = make("piper-te", f"piper:{piper}", "te")[1]
+    expect("Piper: every line starts where its sound starts", good(t, "te") and abs(t["shots"][1]["words"][0]["start"] - 1.72) < 0.01)
 
 
 def examples(root):

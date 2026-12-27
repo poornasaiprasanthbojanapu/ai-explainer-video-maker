@@ -242,20 +242,23 @@ Put videos you like in the folder `References`. Only their style is studied, not
 <details>
 <summary><b>What does it cost?</b></summary>
 
-The skill is free, and a whole video can be made with the free voice. Only two things can cost money: your Claude plan, and ElevenLabs credits if you want that voice.
+The skill is free, and a whole video can be made with the free voice. Only two things can cost money: your Claude plan, and a paid voice service, ElevenLabs or Cartesia, if you want one.
 
 </details>
 
 <details>
-<summary><b>Do I need ElevenLabs?</b></summary>
+<summary><b>Which voices can I use? Do I need ElevenLabs?</b></summary>
 
-No. When it asks whose voice to use, choose one of these:
+You do not need ElevenLabs. All of these speak English, Telugu and Kannada:
 
 | Voice | What you need |
 |---|---|
-| Free voice in English, Telugu or Kannada | Nothing but internet. It uses Microsoft's Edge voices in an unofficial way, so check the terms if your channel earns money |
+| Free voice, online | Nothing but internet. It uses Microsoft's Edge voices in an unofficial way, so check the terms if your channel earns money |
 | Your own recording | A phone or a microphone |
-| ElevenLabs | Your own ElevenLabs account |
+| Free voice, open source ([Piper](https://github.com/OHF-Voice/piper1-gpl)) | One download of about 100-150 MB, after your yes. Then it speaks on your own computer. It sounds plainer, and the Telugu and Kannada voices ask for a credit line |
+| ElevenLabs | Your own ElevenLabs account; a paid plan if your channel earns money |
+| [Cartesia](https://cartesia.ai/pricing) | Your own Cartesia account and key; a paid plan if your channel earns money |
+| Any other service, such as [Sarvam AI](https://www.sarvam.ai), [Google Cloud](https://cloud.google.com/text-to-speech) or [Azure](https://azure.microsoft.com/products/ai-services/ai-speech) | Make the sound file there and give it like your own recording |
 
 </details>
 
@@ -283,7 +286,8 @@ Only after your yes, and only what is missing:
 | Tool | For |
 |---|---|
 | FFmpeg, Node.js 22, HyperFrames | Every video |
-| uv | The free voice |
+| uv | The free voices |
+| Piper and one voice, about 100-150 MB | The open-source voice, only if you choose it |
 | Blender 5, about 400 MB | The 3D styles |
 | Three free writing helpers | Script, titles, Instagram caption |
 
@@ -307,7 +311,7 @@ Remove: delete the folder `.claude/skills/ai-explainer-video-maker` in your home
 <details>
 <summary><b>Is it private?</b></summary>
 
-Your answers stay in your own video folder. The free voice sends the script to Microsoft; ElevenLabs gets it if you choose that voice. Claude reads what you write to it.
+Your answers stay in your own video folder. The free online voice sends the script to Microsoft; ElevenLabs or Cartesia gets it if you choose that voice. With the open-source voice it stays on your computer. Claude reads what you write to it.
 
 </details>
 
@@ -343,6 +347,6 @@ These keep their own licences:
 | `references/iart/`: guides by iart.ai | MIT, see [`references/iart/LICENSE`](references/iart/LICENSE) |
 
 Not in this folder, downloaded from their own pages only after your yes: claude-youtube, youtube-agent-skill and instagram-agent-skill (MIT), and Lemo-Opuscar, whose guides may be followed for your own films but not
-shared on. Remotion is free for individuals and companies of up to three people; larger ones need a licence. ElevenLabs has its own terms and prices.
+shared on. Remotion is free for individuals and companies of up to three people; larger ones need a licence. ElevenLabs and Cartesia have their own terms and prices. Piper is GPL-3.0; its voices have their own licences.
 
 </details>

@@ -39,8 +39,10 @@ These are all the questions. Ask nothing more unless something is really unclear
 | 3 Look | Our styles or Lemo-Opuscar? | First say the one best style for the topic out of all of them, and why; then Our 30 styles / Lemo-Opuscar: 99 styles |
 | | *(only if they choose Lemo-Opuscar and it is not there)* Install it, about 400 MB? | Yes / Not now |
 | | Which style? | The recommended one, the two next best, or any other |
-| 4 Voice | Whose voice? | You choose / Free voice, no account / My ElevenLabs voice / I will record it |
-| | *(only for their ElevenLabs voice)* Voice ID? | `[AbC123xYz456DeF789Gh]` |
+| 4 Voice | Whose voice? | You choose / Free voice, no account / A voice service I pay for / I will record it |
+| | *(only for a free voice)* Which one? | Online (Recommended) / Open source, on my computer |
+| | *(only for a paid one)* Which service? | ElevenLabs / Cartesia |
+| | *(only for a paid service)* Voice ID? | `[AbC123xYz456DeF789Gh]` |
 | | Is this voice OK? | Yes / Another one |
 | | *(only after a new voice is approved)* Remember this voice for the next videos? | Yes / No |
 | 5 Pictures | Do the pictures look right? | Yes / Change something |
@@ -96,6 +98,7 @@ in English. The scripts see the language from the letters and choose the fonts b
 | | Telugu | Kannada |
 |---|---|---|
 | Free voices | `te-IN-MohanNeural`, `te-IN-ShrutiNeural` | `kn-IN-GaganNeural`, `kn-IN-SapnaNeural` |
+| Open-source voices | `te_IN-venkatesh-medium`, `te_IN-padmavathi-medium` | `kn_IN-google-medium` |
 | ElevenLabs language code | `te` | `kn` |
 | `keywords.py` | `--lang te` | `--lang kn` |
 | Hashtags | `#రైలు #telugufacts` | `#ರೈಲು #kannadafacts` |
@@ -137,7 +140,7 @@ Blender (such as blender-agent-skills) or Remotion (`remotion-best-practices`) a
 | ffmpeg-skill | FFmpeg directly, as these scripts do |
 | design-to-motion | The `hyperframes` skill, `references/motion.md` |
 | VoiceStudio (free voices on this computer; can clone the user's own) | ElevenLabs, or the free Edge voice |
-| ElevenLabs connector | The saved API key, or the free Edge voice |
+| ElevenLabs connector | The saved API key, a Cartesia key, or a free voice |
 
 > **Note: some installs need the computer's password.** FFmpeg on Linux and Homebrew on a Mac are installed for the whole computer, so it asks for the user's
 > own password. On Windows a permission window may open, which the user answers. That step is the user's: give them the one command to run in their own terminal, say in a
@@ -233,24 +236,28 @@ tool (a Remotion chart in a Blender video) if it keeps the style's colours. Run 
 
 ## 4. Voice, which sets the timing
 
-Ask with `AskUserQuestion`, "Whose voice should tell it?", with number 2 first as the recommended one. **Nobody needs ElevenLabs:** if there is neither its
-connector nor a saved key, leave out number 1 and recommend number 4, saying that it is free and needs no account:
+Ask with `AskUserQuestion`, "Whose voice should tell it?", with number 1 first as the recommended one. **Nobody needs a paid voice:** if there is neither an ElevenLabs
+connector nor a saved key, recommend number 2, saying that it is free and needs no account:
 
-1. **My ElevenLabs voice.** Then ask in plain chat: "Please paste the voice ID." Tell them where it is: elevenlabs.io, Voices, the
-   three dots beside the voice, Copy voice ID. An ID is about 20 letters
-   and digits. Something starting with `sk_` is an API key: do not use or repeat it, say it should be deleted on the ElevenLabs site, and ask for the ID.
-   If they have no ID, show three fitting voices from `creative_list_voices` with their preview links.
-2. **You choose for me.** Pick one from `creative_list_voices` that speaks the language (use its language code) and suits the topic, the user's own voices first. Say
-   which and why. If ElevenLabs is
-   not available or credits are short, use the free Edge voice and say so.
-3. **My own voice.** Ask for the recording in `Raw footage/`, and give them the script one line per paragraph to read from.
-4. **Free voice.** The Edge voice of their language, a man's or a woman's: no account, no key, no credits. Say in a line that it needs internet, that the text goes to
-   Microsoft, and that it is an unofficial way in, so for a channel that earns money they should check the terms or use number 1 or 3.
+1. **You choose for me.** Pick one from ElevenLabs' `creative_list_voices` that speaks the language (use its language code) and suits the topic, the user's own voices first. Say
+   which and why. If ElevenLabs is not available or credits are short, use the free Edge voice and say so.
+2. **Free voice.** Then ask which: **Online (Recommended)** or **Open source, on my computer**.
+   - *Online:* the Edge voice of their language, a man's or a woman's: no account, no key, no credits. Say in a line that it needs internet, that the text goes to
+     Microsoft, and that it is an unofficial way in, so for a channel that earns money they should check the terms or use another choice.
+   - *Open source:* Piper. The text stays on this computer. Before the first time, name the voice, say that it downloads about 100-150 MB, and wait for a yes. Say also that it sounds
+     plainer, and about the credit line in the table below.
+3. **A voice service I pay for.** Then ask which: **ElevenLabs** or **Cartesia**. Ask in plain chat: "Please paste the voice ID."
+   - *ElevenLabs:* elevenlabs.io, Voices, the three dots beside the voice, Copy voice ID. An ID is about 20 letters and digits. If they have none, show three fitting voices
+     from `creative_list_voices` with their preview links.
+   - *Cartesia:* play.cartesia.ai/voices, choose the language, copy the voice's ID (letters and digits with dashes). It needs their own key, saved as below.
+   - Something starting with `sk_` is an API key: do not use or repeat it, say it should be deleted on that service's site, and ask for the ID.
+4. **My own voice.** Ask for the recording in `Raw footage/`, and give them the script one line per paragraph to read from. A file made with any other service, such as
+   Sarvam AI, Google Cloud or Azure (all three speak Telugu, Kannada and English), goes the same way.
 
 When `Rules/voice.md` names a voice for this language, offer it first: "Same voice as last time? <name>". After a voice is approved, offer to save its name, ID and
 language there.
 
-For 1, 2 and 4, make a sample of the first two lines only and get a yes before voicing the whole script: each new ElevenLabs text costs credits, and a wrong ID or a
+For 1, 2 and 3, make a sample of the first two lines only and get a yes before voicing the whole script: each new ElevenLabs or Cartesia text costs credits, and a wrong ID or a
 voice that speaks the language badly shows up here.
 
 Write `Projects/<slug>/lines.json`, one entry per shot:
@@ -264,13 +271,16 @@ Write `Projects/<slug>/lines.json`, one entry per shot:
 | Voice | `"voice"` | Command |
 |---|---|---|
 | ElevenLabs with the saved key: best sound, exact word times | `elevenlabs:<voice id>` | `python3 $K/voiceover.py Projects/<slug>` |
+| Cartesia with the saved key: exact word times where the service gives them, else estimated | `cartesia:<voice id>` | the same |
 | ElevenLabs connector, or VoiceStudio | anything | Generate the whole script as one file, save it in the project, then `voiceover.py Projects/<slug> --audio <file>` |
 | Free Edge voice (sends the text to Microsoft; unofficial) | `te-IN-MohanNeural`, `te-IN-ShrutiNeural`, `kn-IN-GaganNeural`, `kn-IN-SapnaNeural`, `en-IN-PrabhatNeural`, `en-IN-NeerjaNeural`, with `"rate": "+8%"` | `uv run --no-project --with edge-tts==7.4.3 $K/voiceover.py Projects/<slug>` |
+| Open source, on this computer (Piper) | `piper:te_IN-venkatesh-medium` (man), `piper:te_IN-padmavathi-medium` (woman), `piper:kn_IN-google-medium` (`"speaker"`: 0-44), `piper:en_US-ljspeech-high` (woman), with `"speed": 1.1` | `uv run --no-project --with piper-tts==1.9.2 $K/voiceover.py Projects/<slug>`; `--download` the first time, after their yes |
 | The user's own recording | anything | `--audio "Raw footage/voice.wav"`; it must say exactly the script, with a short pause between lines |
 
 - Voice ids come from the user, `Rules/voice.md` or `creative_list_voices`; never type one from memory.
-- The user's own key goes in `~/.config/ai-explainer-video-maker/elevenlabs-key.txt`, saved by them in a text editor. Never print it or ask for it in chat.
-- Publishing ElevenLabs audio on a monetised channel needs a paid plan at the time it is made: check the tier in `account_get_usage`.
+- The user's own key goes in `~/.config/ai-explainer-video-maker/elevenlabs-key.txt` or `cartesia-key.txt` there, saved by them in a text editor; `doctor.py` prints the exact place. Never print it or ask for it in chat.
+- Publishing ElevenLabs audio on a monetised channel needs a paid plan at the time it is made: check the tier in `account_get_usage`. Cartesia's free plan is not for commercial use either; its paid plans are.
+- Piper voices were trained on recordings with their own licences: Telugu `venkatesh` and `padmavathi` CC BY 4.0 and Kannada `google` CC BY-SA 4.0 ask for a credit, so offer a credit line for the description; English `ljspeech` is public domain and needs none. For someone who wants no credit lines in Telugu or Kannada, suggest another voice. Look at a voice's `MODEL_CARD` before using one not named here; some are not for commercial use.
 - With `--audio`, word times are estimated from the pauses, so check caption sync by eye.
 
 The script writes `voice.wav` and `timing.json`. `s01` must end within about 3 seconds: cut words, do not speed up the voice.
@@ -387,7 +397,7 @@ Add one line for them: realistic AI pictures need YouTube's "altered content" an
 
 ## Always
 
-- **ElevenLabs is for the voice only.** Never use it for pictures, video, music or sound effects, and never spend its credits on anything but speech. Every picture is
+- **ElevenLabs and Cartesia are for the voice only.** Never use them for pictures, video, music or sound effects, and never spend their credits on anything but speech. Every picture is
   built in Blender or Remotion, or is real footage. Offer AI video only if the user asks for it themself.
 - References are for style. Never cut, trace or reuse their footage, characters, logos or words: it is other people's work, and YouTube does not
   pay for reused content.

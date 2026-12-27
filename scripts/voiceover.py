@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """lines.json -> voice.wav + timing.json.
 
-Usage: voiceover.py PROJECT [--audio own_recording.wav] [--fps 30]
+Usage: voiceover.py PROJECT [--audio own_recording.wav] [--fps 30] [--download]
 
-"voice" in lines.json is an Edge voice name (te-IN-ShrutiNeural, kn-IN-SapnaNeural) or "elevenlabs:<voice id>".
+"voice" in lines.json is an Edge voice name (te-IN-ShrutiNeural, kn-IN-SapnaNeural), "elevenlabs:<voice id>", "cartesia:<voice id>",
+or "piper:<voice>" (te_IN-venkatesh-medium: open source, speaks on this computer).
+--download: fetch a Piper voice that is not here yet, after the user's yes.
 """
-import argparse, asyncio, base64, hashlib, json, re, subprocess, sys, unicodedata, urllib.error, urllib.request
+import argparse, asyncio, base64, hashlib, json, re, subprocess, sys, unicodedata, urllib.error, urllib.request, wave
 from pathlib import Path
 
 TAIL = 0.35  # seconds of picture after the last word
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from places import JOIN, KEY, language, load
+from places import CARTESIA_KEY, JOIN, KEY, VOICES, language, load
+
+CARTESIA = "https://api.cartesia.ai/tts/sse"
+PIPER = "https://huggingface.co/rhasspy/piper-voices/resolve/main/{0}/{1}/{2}/{3}/{1}-{2}-{3}.onnx"
 
 
 def run(cmd):
@@ -72,6 +77,91 @@ def elevenlabs(text, voice, model, lang, out):
         else:
             word[0], word[2] = word[0] + c, e
     return marks
+
+
+def cartesia(text, voice, model, lang, out):
+    """Sound and word times arrive together as events. Each call costs credits, so results are kept."""
+    ask = {"model_id": model, "transcript": text, "voice": voice, "language": lang, "add_timestamps": True, "use_normalized_timestamps": False,
+           "output_format": {"container": "raw", "encoding": "pcm_s16le", "sample_rate": 44100}}
+    kept = out.parent / f"cartesia-{hashlib.sha256(json.dumps(ask).encode()).hexdigest()[:12]}.json"
+    if kept.exists():
+        print("Same text and voice as before: using the saved audio, no credits spent.")
+        data = json.loads(kept.read_text(encoding="utf-8"))
+    else:
+        key = CARTESIA_KEY.read_text().strip() if CARTESIA_KEY.exists() else ""
+        if not key:
+            sys.exit(f"No Cartesia key. The user should paste it into {CARTESIA_KEY} (never into the chat).")
+        req = urllib.request.Request(CARTESIA, data=json.dumps(ask).encode(), headers={
+            "Authorization": f"Bearer {key}", "Cartesia-Version": "2026-08-14", "Content-Type": "application/json"})
+        sound, marks, done = b"", [], False
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                for row in r:
+                    if not row.startswith(b"data:"):
+                        continue
+                    e = json.loads(row[5:])
+                    if e.get("type") == "chunk":
+                        sound += base64.b64decode(e["data"])
+                    elif e.get("type") == "timestamps":
+                        w = e["word_timestamps"]
+                        marks += [list(x) for x in zip(w["words"], w["start"], w["end"])]
+                    elif e.get("type") == "error":
+                        sys.exit(f"Cartesia stopped: {json.dumps(e, ensure_ascii=False)[:400].replace(key, '***')}")
+                    elif e.get("type") == "done":
+                        done = True
+        except urllib.error.HTTPError as e:
+            sys.exit(f"Cartesia refused ({e.code}): {e.read().decode(errors='replace')[:400].replace(key, '***')}")
+        except OSError as e:
+            sys.exit(f"Cartesia could not be reached ({e}). Check the internet and try again; nothing was saved.")
+        if not (sound and done):
+            sys.exit("Cartesia sent no complete recording. Try again; nothing was saved.")
+        data = {"sound": base64.b64encode(sound).decode(), "marks": marks}
+        kept.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        print(f"Cartesia: {len(text)} characters used.")
+    with wave.open(str(out), "wb") as f:
+        f.setparams((1, 2, 44100, 0, "NONE", ""))
+        f.writeframes(base64.b64decode(data["sound"]))
+    return data["marks"]
+
+
+def piper(lines, name, speed, speaker, out, download):
+    """Open source, on this computer. Every line is spoken by itself, so its start and end are exact; words inside it are estimated."""
+    m = re.fullmatch(r"([a-z]{2}_[A-Z]{2})-(\w+)-(x_low|low|medium|high)", name)
+    if not m:
+        sys.exit(f"{name} is not a Piper voice name. They look like te_IN-venkatesh-medium.")
+    model = VOICES / f"{name}.onnx"
+    todo = [f for f in (Path(f"{model}.json"), model) if not f.exists()]
+    if todo and not download:
+        sys.exit(f"The voice {name} is not on this computer yet (about 65-115 MB, from huggingface.co/rhasspy/piper-voices). After the user's yes, run this again with --download.")
+    for f in todo:
+        VOICES.mkdir(parents=True, exist_ok=True)
+        half = f.with_name(f.name + ".part")
+        try:
+            urllib.request.urlretrieve(PIPER.format(m[1][:2], *m.groups()) + (".json" if f.suffix == ".json" else ""), half)
+        except OSError as e:
+            sys.exit(f"The voice {name} could not be downloaded ({e}). Check its name and the internet.")
+        half.replace(f)
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+    except ImportError:
+        sys.exit("This voice needs piper-tts. Start it as in SKILL.md: uv run --no-project --with piper-tts==1.9.2 voiceover.py ...")
+    voice, toks, now = PiperVoice.load(str(model)), tokens(lines), 0.0
+    with wave.open(str(out), "wb") as f:
+        for i, l in enumerate(lines):
+            parts = list(voice.synthesize(l["text"], syn_config=SynthesisConfig(speaker_id=speaker, length_scale=1 / speed)))
+            if not parts:
+                sys.exit(f"The voice said nothing for {l['id']}.")
+            if not i:
+                f.setparams((parts[0].sample_channels, parts[0].sample_width, parts[0].sample_rate, 0, "NONE", ""))
+            begin = now
+            for p in parts:
+                f.writeframes(p.audio_int16_bytes)
+                now += len(p.audio_int16_bytes) / p.sample_width / p.sample_channels / p.sample_rate
+            spread([t for t in toks if t["line"] == i], begin, now)
+            gap = int(0.22 * parts[0].sample_rate)
+            f.writeframes(bytes(gap * parts[0].sample_width * parts[0].sample_channels))
+            now += gap / parts[0].sample_rate
+    return toks
 
 
 def tokens(lines):
@@ -218,6 +308,7 @@ def main():
     p.add_argument("project", type=Path)
     p.add_argument("--audio", type=Path)
     p.add_argument("--fps", type=int, default=30)
+    p.add_argument("--download", action="store_true")
     a = p.parse_args()
     cfg = load(a.project / "lines.json")
     lines, wav = cfg["lines"], a.project / "voice.wav"
@@ -232,12 +323,18 @@ def main():
     if not a.audio and not cfg.get("voice"):
         sys.exit('lines.json has no "voice". Give one, or a recording with --audio.')
 
-    src = a.audio
-    if not src:
+    src, toks, marks = a.audio, None, []
+    if not src and cfg["voice"].startswith("piper:"):
+        src = a.project / "voice-piper.wav"
+        toks = piper(lines, cfg["voice"].split(":", 1)[1], float(cfg.get("speed", 1)), cfg.get("speaker"), src, a.download)
+    elif not src:
         src = a.project / "voice.mp3"
         text = " ".join(l["text"] for l in lines)
         if cfg["voice"].startswith("elevenlabs:"):
             marks = elevenlabs(text, cfg["voice"].split(":", 1)[1], cfg.get("model", "eleven_v4"), language(text), src)
+        elif cfg["voice"].startswith("cartesia:"):
+            src = a.project / "voice-cartesia.wav"
+            marks = cartesia(text, cfg["voice"].split(":", 1)[1], cfg.get("model", "sonic-3.6"), language(text), src)
         else:
             try:
                 marks = asyncio.run(speak(text, cfg["voice"], cfg.get("rate", "+0%"), src))
@@ -246,7 +343,8 @@ def main():
             except Exception as e:                              # no internet, unknown voice name, or the service refused
                 sys.exit(f"The free voice did not answer ({type(e).__name__}: {e}). Check the internet and the voice name {cfg['voice']}, or use another voice.")
     run(["ffmpeg", "-y", "-v", "error", "-i", src, "-ac", 1, "-ar", 48000, wav])
-    toks = from_recording(lines, wav) if a.audio else from_marks(lines, marks)
+    if toks is None:
+        toks = from_marks(lines, marks) if marks else from_recording(lines, wav)   # no word times: fit them to the pauses
 
     f = lambda t: round(t * a.fps)  # shots start and end on whole frames
     starts = [0] + [f(max(0, min(t["start"] for t in toks if t["line"] == i) - 0.08))

@@ -178,6 +178,17 @@ def key():
     return ok, "key saved" if ok else "no key", f"Not needed when the ElevenLabs connector is on. Else the user saves their own key in {places.KEY}, never in the chat"
 
 
+def cartesia():
+    f = places.CARTESIA_KEY
+    ok = f.exists() and f.stat().st_size > 10
+    return ok, "key saved" if ok else "no key", f"Only for a Cartesia voice: the user saves their own key in {f}, never in the chat"
+
+
+def piper():
+    have = sorted(f.stem for f in places.VOICES.glob("*.onnx"))
+    return bool(have), ", ".join(have) or "no voice yet", "Open source, on this computer: voiceover.py --download fetches one (65-115 MB), after the user's yes"
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--style", default="")
@@ -198,7 +209,7 @@ def main():
     checks = [  # name, check, needed for this video
         ("FFmpeg", ffmpeg, True), ("Node.js", node, True), ("HyperFrames", hyperframes, True),
         ("HyperFrames browser", chrome, True), ("uv", uv, True), ("Skill files", parts, True), ("Blender", blender, make == "blender" or make == "" and places.blender_exists()), ("Remotion", remotion, False),
-        ("claude-youtube (scripts, titles)", youtube, True), ("youtube-agent-skill (scripts, titles)", agent, True), ("instagram-agent-skill (captions)", instagram, False), ("yt-dlp", ytdlp, False), ("Free voice (Edge)", edge, False), ("ElevenLabs API key", key, False),
+        ("claude-youtube (scripts, titles)", youtube, True), ("youtube-agent-skill (scripts, titles)", agent, True), ("instagram-agent-skill (captions)", instagram, False), ("yt-dlp", ytdlp, False), ("Free voice (Edge)", edge, False), ("Open-source voice (Piper)", piper, False), ("ElevenLabs API key", key, False), ("Cartesia API key", cartesia, False),
         ("Sound effects", sounds, False), ("3D character skills", makers, False), ("Picture to 3D shape (TripoSG)", shaper, False), ("Lemo-Opuscar styles", lemo, False), ("ffmpeg-skill", ffskill, False), ("design-to-motion skill", motion, False), ("VoiceStudio", voicestudio, False)]
     print(f"This computer: {places.system()}\n")
     with ThreadPoolExecutor(20) as ex:

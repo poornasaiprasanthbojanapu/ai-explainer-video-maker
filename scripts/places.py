@@ -58,6 +58,8 @@ def mine(base):
 
 REMOTION_WORK = mine(".cache") / "remotion"
 KEY = mine(".config") / "elevenlabs-key.txt"
+CARTESIA_KEY = mine(".config") / "cartesia-key.txt"
+VOICES = mine(".cache") / "voices"            # open-source Piper voices that the user agreed to download
 
 
 def font_css(families=None, url=lambda name: (FONT_DIR / name).as_uri()):
