@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Does the skill work on this computer? Makes tiny videos in a temporary folder and spends no credits.
 
-Usage: test_all.py [--quick] [--video te|kn|en] [--blender] [--keep]
---quick: everything but drawing videos.  --video: only the video in that language.  --blender: also one 3D shot.  --keep: leave the folder for a look
+Usage: test_all.py [--quick] [--video te|kn|en] [--examples] [--blender] [--keep]
+--quick: everything but drawing videos.  --video: only the video in that language.  --examples: only the example shots of styles 18-30.
+--blender: also one 3D shot.  --keep: leave the folder for a look
 """
 import argparse, json, os, subprocess, sys, tempfile, traceback
 from pathlib import Path
@@ -67,12 +68,15 @@ def project(root, lang, style, **more):
 
 def main():
     a = argparse.ArgumentParser()
-    for x in ("--quick", "--blender", "--keep"):
+    for x in ("--quick", "--examples", "--blender", "--keep"):
         a.add_argument(x, action="store_true")
     a.add_argument("--video", choices=list(LINES))
     a = a.parse_args()
     print(f"{places.system()}, Python {sys.version.split()[0]}\n")
     root = Path(tempfile.mkdtemp(prefix="వీడియో ವಿಡಿಯೋ it's "))         # a folder with a space, a quote and Indian letters
+    if a.examples:
+        examples(root)
+        end(root, a)
     if a.video:
         videos(root, a, [a.video])
         end(root, a)
@@ -113,8 +117,28 @@ def main():
 
     if not a.quick:
         script("style_board", root)
+        examples(root)
         videos(root, a, list(LINES))
     end(root, a)
+
+
+def examples(root):
+    """Every example in references/examples belongs to a style and can be drawn."""
+    files = sorted((K.parent / "references/examples").glob("*.tsx"))
+    styles = json.loads((K.parent / "assets/styles.json").read_text(encoding="utf-8"))
+    new = {k for k, st in styles.items() if st["n"] >= 18}
+    expect("one example for each style from 18 on", {f.stem for f in files} == new)
+    p = root / "Projects/examples"
+    (p / "shots/art").mkdir(parents=True)
+    square = lambda x, y, d: {"type": "Polygon", "coordinates": [[[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]]}
+    write(p / "shots/art/countries.json", {"type": "FeatureCollection", "features": [       # two simple lands stand in for the real map
+        {"type": "Feature", "properties": {"NAME": "Russia"}, "geometry": square(40, 40, 30)},
+        {"type": "Feature", "properties": {"NAME": "United States of America"}, "geometry": square(-110, 30, 20)}]})
+    for f in files:
+        (p / "shots" / f.name).write_bytes(f.read_bytes())
+    write(p / "timing.json", {"fps": 6, "frames": 24 * len(files), "shots": [{"id": f.stem, "start": i * 4, "end": i * 4 + 4, "frames": 24, "text": "x", "words": []} for i, f in enumerate(files)]})
+    script("render_shots", p, "--stills")
+    expect("all examples are drawn", (p / "stills/sheet.jpg").exists())
 
 
 def videos(root, a, langs):

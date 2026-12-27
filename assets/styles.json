@@ -444,5 +444,346 @@
    "words": 2,
    "stroke": 12
   }
+ },
+ "stick-maths": {
+  "n": 18,
+  "name": "Stick Figure and Symbols",
+  "for": "Maths, codes, physics rules: a small figure plays with the numbers",
+  "make": "remotion",
+  "transition": "cut",
+  "label": "stat",
+  "colors": {
+   "accent": "#FFB02E",
+   "ink": "#05060A",
+   "bg": "#000000",
+   "extra": [
+    "#3EC1FF",
+    "#FF5470",
+    "#FFFFFF"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 600,
+   "size": 62,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 6
+  }
+ },
+ "stick-comedy": {
+  "n": 19,
+  "name": "White Page Comedy",
+  "for": "Everyday habits, rules, society and money, told drily with stick figures",
+  "make": "remotion",
+  "transition": "cut",
+  "label": "shout",
+  "colors": {
+   "accent": "#E0312F",
+   "ink": "#17171C",
+   "bg": "#FFFFFF",
+   "extra": [
+    "#2D6CDF",
+    "#F7C531",
+    "#FFFFFF"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 700,
+   "size": 64,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 12,
+   "light": true
+  }
+ },
+ "history-toon": {
+  "n": 20,
+  "name": "Countries as Characters",
+  "for": "Wars, deals, borders, treaties: countries walk, argue and send messages",
+  "make": "remotion",
+  "transition": "cut",
+  "label": "shout",
+  "colors": {
+   "accent": "#D7322B",
+   "ink": "#17171C",
+   "bg": "#FFFFFF",
+   "extra": [
+    "#3F7BD9",
+    "#4C9F50",
+    "#FFD54A"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 800,
+   "size": 64,
+   "mode": "keyword",
+   "words": 3,
+   "stroke": 12,
+   "light": true
+  }
+ },
+ "whiteboard": {
+  "n": 21,
+  "name": "Marker on Whiteboard",
+  "for": "Book lessons, psychology, health, step by step ideas",
+  "make": "remotion",
+  "transition": "push",
+  "label": "doodle",
+  "colors": {
+   "accent": "#D8392F",
+   "ink": "#1B1B1F",
+   "bg": "#F7F7F4",
+   "extra": [
+    "#2F7FD6",
+    "#2F9E5B",
+    "#FFD84A"
+   ]
+  },
+  "caption": {
+   "font": "Anek Latin",
+   "weight": 700,
+   "size": 66,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 12,
+   "light": true
+  }
+ },
+ "gear-money": {
+  "n": 22,
+  "name": "Gears and Graphs",
+  "for": "Money, prices, loans, how a system or an economy works",
+  "make": "remotion",
+  "transition": "push",
+  "label": "pill",
+  "colors": {
+   "accent": "#6FC3F2",
+   "ink": "#0C1730",
+   "bg": "#0C1730",
+   "extra": [
+    "#F3EBD3",
+    "#F2B84B",
+    "#E5695B"
+   ]
+  },
+  "caption": {
+   "font": "Bebas Neue",
+   "weight": 700,
+   "size": 78,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 7
+  }
+ },
+ "paper-docu": {
+  "n": 23,
+  "name": "Newspaper Documentary",
+  "for": "Companies, scandals, inventions and events with dates and papers",
+  "make": "remotion",
+  "transition": "cut",
+  "label": "plate",
+  "colors": {
+   "accent": "#FFE92E",
+   "ink": "#1E1B18",
+   "bg": "#D9D2C3",
+   "extra": [
+    "#E4483A",
+    "#3D5AFE",
+    "#FFE92E"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 800,
+   "size": 62,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 11
+  }
+ },
+ "word-globe": {
+  "n": 24,
+  "name": "Globe and Flying Words",
+  "for": "World history, trade, language and big stories at high speed",
+  "make": "remotion",
+  "transition": "flash",
+  "label": "stat",
+  "colors": {
+   "accent": "#53E0FF",
+   "ink": "#0A0F1E",
+   "bg": "#060A16",
+   "extra": [
+    "#FF6B8B",
+    "#FFE14D",
+    "#7BFF8A"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 700,
+   "size": 68,
+   "mode": "active",
+   "words": 2,
+   "stroke": 9
+  }
+ },
+ "quiz-show": {
+  "n": 25,
+  "name": "Quiz Show",
+  "for": "General knowledge, riddles, guess it before the clock ends",
+  "make": "remotion",
+  "transition": "whip",
+  "label": "stat",
+  "colors": {
+   "accent": "#F4C542",
+   "ink": "#0B0733",
+   "bg": "#2A0F6B",
+   "extra": [
+    "#2A1C8F",
+    "#18A957",
+    "#F4C542"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 800,
+   "size": 64,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 10
+  }
+ },
+ "dark-tech": {
+  "n": 26,
+  "name": "Fast Tech News",
+  "for": "Apps, AI, passwords, hacks, how software works",
+  "make": "remotion",
+  "transition": "cut",
+  "label": "shout",
+  "colors": {
+   "accent": "#FF4D5E",
+   "ink": "#07090F",
+   "bg": "#0B0E16",
+   "extra": [
+    "#3B82F6",
+    "#34D399",
+    "#FBBF24"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 900,
+   "size": 76,
+   "mode": "keyword",
+   "words": 2,
+   "stroke": 11
+  }
+ },
+ "blob-lab": {
+  "n": 27,
+  "name": "Little Beings Lab",
+  "for": "Evolution, chance, traffic, queues, epidemics: many small beings and a live graph",
+  "make": "remotion",
+  "transition": "fade",
+  "label": "pill",
+  "colors": {
+   "accent": "#FF7A93",
+   "ink": "#1B2124",
+   "bg": "#2E3639",
+   "extra": [
+    "#4E9BB5",
+    "#D9365B",
+    "#D6DB5A"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 600,
+   "size": 58,
+   "mode": "keyword",
+   "words": 5,
+   "stroke": 6
+  }
+ },
+ "epic-days": {
+  "n": 28,
+  "name": "Golden Epic",
+  "for": "Epics, kings, battles and legends, told day by day",
+  "make": "remotion",
+  "transition": "fade",
+  "label": "plate",
+  "colors": {
+   "accent": "#FFC94A",
+   "ink": "#1C0B04",
+   "bg": "#3A1206",
+   "extra": [
+    "#7A1F12",
+    "#C9761B",
+    "#FFE3A0"
+   ]
+  },
+  "caption": {
+   "font": "Montserrat",
+   "weight": 800,
+   "size": 68,
+   "mode": "keyword",
+   "words": 3,
+   "stroke": 11
+  }
+ },
+ "tape-mystery": {
+  "n": 29,
+  "name": "Old Tape Mystery",
+  "for": "Unsolved cases, space missions, disasters and true stories",
+  "make": "remotion",
+  "transition": "flash",
+  "label": "leader",
+  "colors": {
+   "accent": "#FF4A3D",
+   "ink": "#050506",
+   "bg": "#101214",
+   "extra": [
+    "#F2F5EE",
+    "#7C8A78",
+    "#FFD23F"
+   ]
+  },
+  "caption": {
+   "font": "Anek Latin",
+   "weight": 700,
+   "size": 60,
+   "mode": "keyword",
+   "words": 4,
+   "stroke": 8
+  }
+ },
+ "depth-dive": {
+  "n": 30,
+  "name": "Deep Dive",
+  "for": "Oceans, mines, layers of air or ground: sinking past things at their true depth",
+  "make": "remotion",
+  "transition": "push",
+  "label": "stat",
+  "colors": {
+   "accent": "#FFD84A",
+   "ink": "#03101F",
+   "bg": "#0F5E9C",
+   "extra": [
+    "#36B6D8",
+    "#07244F",
+    "#FF7A5C"
+   ]
+  },
+  "caption": {
+   "font": "Poppins",
+   "weight": 700,
+   "size": 64,
+   "mode": "keyword",
+   "words": 3,
+   "stroke": 9
+  }
  }
 }

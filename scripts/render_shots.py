@@ -128,7 +128,7 @@ def main():
     ids = {s["id"] for s in t["shots"]}
     shared = {x: b"".join(f.read_bytes() for f in sorted((root / "shots").glob(f"*{x}")) if f.stem not in ids)
               + kit.read_bytes() for x, kit in ((".py", KIT / "bl_kit.py"), (".tsx", REMOTION / "kit.tsx"))}
-    shared[".tsx"] += (REMOTION / "styles.tsx").read_bytes() + b"".join(
+    shared[".tsx"] += (REMOTION / "styles.tsx").read_bytes() + (REMOTION / "popular.tsx").read_bytes() + b"".join(
         f.read_bytes() for f in sorted((root / "shots/art").rglob("*")) if f.is_file())
     if any(f.suffix == ".tsx" for f in code_of.values()):
         remotion_setup()

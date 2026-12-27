@@ -2,9 +2,9 @@
 name: ai-explainer-video-maker
 description: >
   Makes finished vertical explainer and fact videos (YouTube Shorts, Instagram Reels) in English, Telugu or Kannada, from topic to script,
-  voice, shots, captions, sound, MP4 and thumbnail, in one of seventeen styles of its own: 3D cutaway,
-  workshop machine, dark studio, cartoon DIY, flat infographic, talking characters, real footage, body cutaway,
-  3D people, mini world, map story, colour pop cartoon, x-ray build, black stage, talking vegetables, furry forest story, toy cartoon animals; or in one of the 99 Lemo-Opuscar styles, such as whiteboard, blueprint or paper pop-up. Use it whenever the user wants to
+  voice, shots, captions, sound, MP4 and thumbnail, in one of thirty styles of its own, such as 3D cutaway,
+  machine, body cutaway, 3D people, talking animals or vegetables, map story, x-ray build, stick figures, countries as characters,
+  whiteboard, newspaper documentary, globe, quiz, tech news, epic or deep dive; or in one of the 99 Lemo-Opuscar styles. Use it whenever the user wants to
   make, edit or finish a science, interesting-fact, how-it-works, what-if or explainer video, short or reel, wants a video "like my
   references", or wants to see or choose editing styles, or says things like "వీడియో తయారు చేయి", "ವಿಡಿಯೋ ಮಾಡು", "edit this
   script into a short", even if they name no style, tool or skill. For only a script, title or channel advice, use the youtube skill.
@@ -36,7 +36,7 @@ These are all the questions. Ask nothing more unless something is really unclear
 | | How long? | 30 / 45 (Recommended) / 60 seconds, or "I have my own script" |
 | 2 Script | Who should write it? | claude-youtube / youtube-agent-skill |
 | | Is this script OK? | Yes / Change something |
-| 3 Look | Our styles or Lemo-Opuscar? | First say the one best style for the topic out of all of them, and why; then Our 17 styles / Lemo-Opuscar: 99 styles |
+| 3 Look | Our styles or Lemo-Opuscar? | First say the one best style for the topic out of all of them, and why; then Our 30 styles / Lemo-Opuscar: 99 styles |
 | | *(only if they choose Lemo-Opuscar and it is not there)* Install it, about 400 MB? | Yes / Not now |
 | | Which style? | The recommended one, the two next best, or any other |
 | 4 Voice | Whose voice? | You choose / My ElevenLabs voice / I will record it |
@@ -146,7 +146,7 @@ Blender (such as blender-agent-skills) or Remotion (`remotion-best-practices`) a
 
 ## 3. Choose the style
 
-**You recommend, they choose.** As soon as the topic is known, compare it with *all* the styles: our seventeen (table below) and the 99 of Lemo-Opuscar
+**You recommend, they choose.** As soon as the topic is known, compare it with *all* the styles: our thirty (table below) and the 99 of Lemo-Opuscar
 (`python3 $K/lemo.py list`, or the topic table in `references/lemo.md` when it is not installed). Judge by: can this style *show* the answer to this topic; then effort; then the
 views in `references/popular.md`. Do not give the same style by habit. Settle on one best style over everything and the best one of the other collection, and say so
 before any question, in their language, each with its reason:
@@ -157,7 +157,7 @@ before any question, in their language, each with its reason:
 **Then, which collection?** Always its own question, before the style question. `AskUserQuestion`: "Do you want one of our own styles, or a Lemo-Opuscar style?"
 ("మన సొంత స్టైల్స్ వాడదామా, Lemo-Opuscar స్టైల్స్ వాడదామా?") The collection that holds your recommendation comes first, marked "(Recommended)", and each choice names its best style:
 
-- **Our 17 styles:** 3D worlds, people, animals, maps; made and tried here.
+- **Our 30 styles:** 3D worlds, people, animals, maps, stick figures, quiz, whiteboard; made and tried here.
 - **Lemo-Opuscar, 99 styles:** drawn looks such as whiteboard, blueprint, paper pop-up, thermal camera. Newer here, and slower to make.
 
 Never start on a style they have not chosen themselves. Only "you choose" lets you take your own recommendation.
@@ -177,13 +177,13 @@ python3 $K/references.py .        # any new reference videos no style covers yet
 python3 $K/style_board.py .       # draws References/Style Sheet/style-sheet.jpg
 ```
 
-The seventeen styles work without any reference videos. A user who wants their own look can put videos they like in `References/`. If there are new ones, follow "A new style" at the end of `references/styles.md` first. Redraw the board only when it is
+The thirty styles work without any reference videos. A user who wants their own look can put videos they like in `References/`. If there are new ones, follow "A new style" at the end of `references/styles.md` first. Redraw the board only when it is
 missing or something changed. Send the board with `SendUserFile` (display `render`).
 
-**Repeat your recommendation from this collection, with the reason.** Below that sentence, list all seventeen, one short line each: number, name, best for.
+**Repeat your recommendation from this collection, with the reason.** Below that sentence, list all thirty, one short line each: number, name, best for.
 
-Then `AskUserQuestion`, "Which style?": the recommended one first, marked "(Recommended)" with the reason, the two next best, and "Show all 17 styles". Their own
-answer may be any number or name. A question holds only four choices, so on "Show all 17 styles" ask for the group, then for the style in it:
+Then `AskUserQuestion`, "Which style?": the recommended one first, marked "(Recommended)" with the reason, the two next best, and "Show all 30 styles". Their own
+answer may be any number or name. A question holds only four choices, so on "Show all 30 styles" name the seven groups in a line each and let them type a number or name:
 
 | Group | Styles |
 |---|---|
@@ -191,6 +191,9 @@ answer may be any number or name. A question holds only four choices, so on "Sho
 | Drawings, maps, real pictures | 4 Toon DIY, 5 Flat Infographic, 7 Real Footage and Doodles, 11 Map Story, 12 Colour Pop Cartoon, 14 Black Stage Scale |
 | Body and people | 6 Talking Characters, 8 Body Cutaway, 9 3D People Story, 13 X-ray Build |
 | Animal and food characters | 15 Talking Food Comedy, 16 Furry Forest Story, 17 Toy Cartoon Animals |
+| Drawn by hand, stick figures | 18 Stick Figure and Symbols, 19 White Page Comedy, 20 Countries as Characters, 21 Marker on Whiteboard |
+| Numbers, news, knowledge | 22 Gears and Graphs, 25 Quiz Show, 26 Fast Tech News, 27 Little Beings Lab, 30 Deep Dive |
+| True stories, history, epics | 23 Newspaper Documentary, 24 Globe and Flying Words, 28 Golden Epic, 29 Old Tape Mystery |
 
 | # | Style | Best for | Shots made with | Effort |
 |---|---|---|---|---|
@@ -211,6 +214,19 @@ answer may be any number or name. A question holds only four choices, so on "Sho
 | 15 | `veggie-comedy` | Food facts and habits as a joke between vegetables | Blender | High |
 | 16 | `forest-fable` | Animal facts, moral stories, furry animals | Blender | High |
 | 17 | `toon-animals` | Tricks and cause and effect, for children | Blender | Medium |
+| 18 | `stick-maths` | Maths, codes, rules of physics | Remotion | Low |
+| 19 | `stick-comedy` | Habits, society, money, with dry humour | Remotion | Low |
+| 20 | `history-toon` | Wars, deals, borders, treaties | Remotion | Low |
+| 21 | `whiteboard` | Book lessons, psychology, health | Remotion | Low |
+| 22 | `gear-money` | Money, prices, how a system works | Remotion | Low |
+| 23 | `paper-docu` | Companies, scandals, inventions, events | Remotion | Low |
+| 24 | `word-globe` | World history, trade, at high speed | Remotion | Low |
+| 25 | `quiz-show` | General knowledge, riddles | Remotion | Low |
+| 26 | `dark-tech` | Apps, AI, passwords, software | Remotion | Low |
+| 27 | `blob-lab` | Evolution, chance, epidemics, queues | Remotion | Low |
+| 28 | `epic-days` | Epics, kings, battles, legends | Remotion | Low |
+| 29 | `tape-mystery` | Unsolved cases, space, disasters | Remotion | Low |
+| 30 | `depth-dive` | Oceans, mines, layers of earth or air | Remotion | Low |
 
 Then read the shared part and the chosen style's section in `references/styles.md`. One style for the whole video; a shot may borrow another
 tool (a Remotion chart in a Blender video) if it keeps the style's colours. Run `doctor.py --style <name>` once.
@@ -275,7 +291,7 @@ One file per line in `Projects/<slug>/shots/`, named by its id. The type decides
 | File | Tool | Read first |
 |---|---|---|
 | `s01.py` | Blender, 3D | `scripts/bl_kit.py`; as a start for `shots/common.py`: `references/clean_look.py`, `references/mini_look.py` for `mini-world`, `references/star.py` for people, `references/figures.py` for faces on objects and for bodies cut open |
-| `s01.tsx` | Remotion, flat graphics | `assets/remotion/kit.tsx`; for styles 11-14 also `assets/remotion/styles.tsx`; animate from `useCurrentFrame()` only. Pictures and map outlines go in `shots/art/` |
+| `s01.tsx` | Remotion, flat graphics | `assets/remotion/kit.tsx`; for styles 11-14 also `assets/remotion/styles.tsx`; for 18-30 `popular.tsx` and the example in `references/examples/`; animate from `useCurrentFrame()` only. Pictures and map outlines go in `shots/art/` |
 | `s01.mp4`, `s01.jpg` | Real footage, fitted and moved for you | style 7 in `references/styles.md` |
 
 ```python

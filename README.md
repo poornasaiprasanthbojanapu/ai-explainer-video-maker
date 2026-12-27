@@ -160,16 +160,20 @@ Every fact in the script is checked on the web first. Nothing is uploaded: you d
 > [!IMPORTANT]
 > Listen to the whole video once before you publish it. A machine voice can say a word wrongly, and Claude cannot hear it.
 
-## The styles: 17 of our own + 99 from Lemo-Opuscar
+## The styles: 30 of our own + 99 from Lemo-Opuscar
 
 You do not have to know them. The skill recommends the best one for your topic, and you can choose another.
 
-### Our 17 styles
+### Our 30 styles
 
 <p align="center"><img src="docs/images/styles.jpg" alt="Seven looks made with this skill" width="100%"></p>
 
+The 13 newest, styles 18 to 30:
+
+<p align="center"><img src="docs/images/styles-new.jpg" alt="Styles 18 to 30: stick figure and symbols, white page comedy, countries as characters, whiteboard, gears and graphs, newspaper documentary, globe and flying words, quiz show, fast tech news, little beings lab, golden epic, old tape mystery, deep dive" width="100%"></p>
+
 <details>
-<summary><b>See all 17 styles</b></summary>
+<summary><b>See all 30 styles</b></summary>
 
 | # | Style | Good for | Needs Blender |
 |---|---|---|---|
@@ -190,6 +194,19 @@ You do not have to know them. The skill recommends the best one for your topic, 
 | 15 | Talking Food Comedy | Kitchen science as a joke | Yes |
 | 16 | Furry Forest Story | Animal facts and moral stories | Yes |
 | 17 | Toy Cartoon Animals | Tricks and chases for children | Yes |
+| 18 | Stick Figure and Symbols | Maths, codes, rules of physics | No |
+| 19 | White Page Comedy | Habits, society, money, with dry humour | No |
+| 20 | Countries as Characters | Wars, deals, borders, treaties | No |
+| 21 | Marker on Whiteboard | Book lessons, psychology, health | No |
+| 22 | Gears and Graphs | Money, prices, how a system works | No |
+| 23 | Newspaper Documentary | Companies, scandals, inventions, events | No |
+| 24 | Globe and Flying Words | World history, trade, at high speed | No |
+| 25 | Quiz Show | General knowledge, riddles | No |
+| 26 | Fast Tech News | Apps, AI, passwords, software | No |
+| 27 | Little Beings Lab | Evolution, chance, epidemics, queues | No |
+| 28 | Golden Epic | Epics, kings, battles, legends | No |
+| 29 | Old Tape Mystery | Unsolved cases, space, disasters | No |
+| 30 | Deep Dive | Oceans, mines, layers of earth or air | No |
 
 </details>
 
@@ -287,6 +304,7 @@ Your answers stay in your own video folder. The free voice sends the script to M
 ```bash
 python3 tests/test_all.py --quick     # no videos, under a minute
 python3 tests/test_all.py --video kn  # one small video: te, kn or en
+python3 tests/test_all.py --examples  # the example shots of styles 18-30
 python3 tests/test_all.py             # everything
 ```
 

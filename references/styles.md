@@ -1,6 +1,6 @@
 # Style sheet
 
-Seventeen styles, measured from popular Telugu, Hindi and English science Shorts. Exact caption, colour and transition values are in
+Thirty styles, measured from popular Telugu, Hindi and English science Shorts (1-17) and from the most-watched long explainers in English and Telugu (18-30). Exact caption, colour and transition values are in
 `assets/styles.json`, which `build_edit.py` applies; this file says how to shoot and cut each one.
 Take the *style* only: no footage, characters, logos, names or script lines from a reference.
 
@@ -9,7 +9,10 @@ Take the *style* only: no footage, characters, logos, names or script lines from
 [Talking Characters](#6-character-story) · [Real Footage](#7-real-footage) ·
 [Body Cutaway](#8-body-cutaway) · [3D People](#9-people-3d) · [Mini World](#10-mini-world) · [Map Story](#11-map-story) ·
 [Colour Pop](#12-color-toon) · [X-ray Build](#13-xray-build) · [Black Stage](#14-black-scale) ·
-[Food Comedy](#15-veggie-comedy) · [Forest Story](#16-forest-fable) · [Toy Cartoon](#17-toon-animals) · 3. [Adding a style](#a-new-style)
+[Food Comedy](#15-veggie-comedy) · [Forest Story](#16-forest-fable) · [Toy Cartoon](#17-toon-animals) ·
+[Stick Maths](#18-stick-maths) · [White Page](#19-stick-comedy) · [Countries](#20-history-toon) · [Whiteboard](#21-whiteboard) · [Gears](#22-gear-money) ·
+[Newspaper](#23-paper-docu) · [Globe](#24-word-globe) · [Quiz](#25-quiz-show) · [Tech News](#26-dark-tech) · [Little Beings](#27-blob-lab) ·
+[Golden Epic](#28-epic-days) · [Old Tape](#29-tape-mystery) · [Deep Dive](#30-depth-dive) · 3. [Adding a style](#a-new-style)
 
 ## What all of them share
 
@@ -175,6 +178,110 @@ Take the *style* only: no footage, characters, logos, names or script lines from
 - **Story:** one wants something, tries three times, and each time it goes wrong in another way. Good for levers, balance, traps, magnets and echo. No one is hurt for real.
 - **Made with:** as style 15, with `hills()` and `animal("cat", ..., furry=False)`; much quicker to draw than fur. `coat=(coat, light parts, inner ear, iris, brows)` gives new colours.
 - **Captions:** large, two words, key word orange.
+
+## Styles 18 to 30
+
+All are drawn with Remotion from `popular.tsx`, so they need no Blender and are quick to make. Before writing a shot, open `references/examples/<style>.tsx`:
+a finished four-second shot in that style. Copy its form, not its content. Common to all: the picture stays above y 980; whatever should be there in the first
+frame gets `at={-1}`; one shot shows one change.
+
+## 18 stick-maths
+
+- **Picture:** pure black, one small stick figure in one bright colour, and white or coloured symbols as big as the figure. Nothing else on the page.
+- **Story:** without words the figure finds something, touches it, and it changes: push a number, pull a line longer, fall through a root sign. Every step follows from the last; the joke is the rule itself.
+- **Show it truly:** what appears must be correct at every moment, also between two steps. Count the dots.
+- **Pace:** no hard cuts inside the scene; the camera only moves back when the sums grow. End on a view far larger than the start.
+- **Made with:** `Art black`, `Stick` (`acts`: stand, walk, run, push, point, lift, think, cheer, fear, shrug, sit), `Say`, `Draw`. **Captions:** small and white.
+
+## 19 stick-comedy
+
+- **Picture:** white page, black lines, one or two spots of colour. Stick figures with big round heads; props drawn a little better than the people.
+- **Tone:** dry and calm. The voice says something serious, the picture shows what it really means. One joke per line, then on.
+- **Pace:** 2-3 s per drawing, hard cuts, almost no camera. Change the pose or the face on the word that matters.
+- **Rules of society** (consent, money, manners): compare with something simple from home and never laugh at the person who is hurt.
+- **Made with:** `Paper`, `Stick` (`mood`, `hair`, `hold`, `talk`), `Bubble`, `Say`. **Captions:** dark on white (`light` is set).
+
+## 20 history-toon
+
+- **Picture:** white page or a plain map. Countries are their own outline with eyes, thin arms and legs; leaders are bean figures (`Bean`). A year stands on top.
+- **Story:** a quarrel between neighbours: who wants what, who promises, who breaks it. Speech bubbles of up to four words; modern jokes such as phone messages (`Phone`) are fine when the fact stays right.
+- **Mix:** character scene, map with arrows (`GeoMap`), character scene. Cut every 2-4 s.
+- **Care:** people died in wars, so joke about decisions, not victims. No party signs, no real faces. Borders: see map-story. Check each date and number.
+- **Made with:** `countryShape` + `Alive`, `Bubble`, `Phone`, `Say`; outlines from Natural Earth in `shots/art/countries.json` (public domain).
+
+## 21 whiteboard
+
+- **Picture:** white board, black marker, two or three colours, a hand that draws. The drawing grows across one large page and the last shot moves back to show it whole.
+- **Story:** one idea, one simple drawing, a few handwritten words. Draw while the voice names the thing: the line must end on the word.
+- **Pace:** something is always being drawn; 3-6 s per drawing. Never let the hand cover the point at the moment it matters.
+- **Books:** tell the idea in your own words with your own example. Never read out or copy a summary, and name the book.
+- **Made with:** `Paper`, `Sketch` (strokes with `at` and `to`), `Write`, `Hand`. Only simple outlines: 5-8 strokes a shot.
+
+## 22 gear-money
+
+- **Picture:** deep blue or cream paper, thin cream lines, one or two accent colours. Toothed wheels carry one word each and turn each other; graphs draw themselves.
+- **Story:** the system is a machine. Show one wheel, add the next, then let one jam or run too fast and follow what happens along the chain. Come back to the same graph at the end.
+- **Numbers:** a line without numbers is only an idea: say so ("roughly like this"). A real graph needs its years, units and source.
+- **No advice:** explain how it works, do not tell anyone what to buy.
+- **Made with:** `Gear` (centres (teeth + teeth) x 8.6 apart, opposite `speed`), `Chart`, `Stick` in cream, `Paper grain dark`.
+
+## 23 paper-docu
+
+- **Picture:** a table with paper: a newspaper page, a yellow pen over the words that matter, cut-out things with a white edge that slide in with small jerks, like stop motion.
+- **Story:** start with the headline that sounds impossible, then go back: date, person, first small mistake. A new piece of evidence every 3-4 s.
+- **Truth:** headlines are your own words and the page has an invented plain name. Never show a made-up page as a real paper, and never put words in a real person's mouth.
+- **Made with:** `NewsPage`, `Cutout` (own SVG, or free-licence pictures without background), `Chart`, `Scribble`. **Labels:** dates on yellow plates.
+
+## 24 word-globe
+
+- **Picture:** a turning Earth on black; glowing words in many colours pile up around it, a little askew, one per beat.
+- **Story:** very fast and cheerful: a thousand years in a line, then one short stop. Words on screen are not the captions: they are the things that arrive ("ships", "gold", "more pepper").
+- **Pace:** a new word every 0.3-0.5 s, a new place every 2 s. Let the globe turn to the next place before it is named.
+- **Made with:** `Globe` (land only, no borders; `fill` only after reading the note on borders in map-story), `WordRush`, routes with the `place` function. **Captions:** two words, small, below.
+
+## 25 quiz-show
+
+- **Picture:** purple or blue stage, a gold-edged question, answers in rows, a round clock that turns red. The thing asked about stands in the middle.
+- **Story:** question in the first second, 2-4 s to think, the answer lights up, then one surprising reason. Three to six questions, each harder; the last one is left for the comments only if the description answers it.
+- **Fair:** exactly one right answer, checked; the wrong ones are plausible. The voice does not read the letters A to D.
+- **Made with:** `Quiz` on `Art`; `think` sets the clock. Two answers go under each other, four in pairs. **Sound:** a soft tick, one bright tone for the answer.
+- **Own look:** do not copy the board, tune or name of a television show.
+
+## 26 dark-tech
+
+- **Picture:** near black, a program window that types by itself, bright app tiles, one rough red arrow that says what everyone thinks.
+- **Story:** what happened, why it matters to you, what to do; in 40 s. Dry, quick, no greeting.
+- **Pace:** cut every 1-2 s, the words land on the cut. One joke every 10 s at most.
+- **Signs:** draw your own simple signs; no company logos, no real screenshots with names. Show no working attack and no real password or key.
+- **Made with:** `CodeWindow`, `Tile` (`cross` strikes it out), `Scribble`, `Say`, `Paper` in #0B0E16. **News goes old:** put the date in the description.
+
+## 27 blob-lab
+
+- **Picture:** a round white table on dark grey; dozens of small beings of two or three colours walk, eat, double or vanish. Above it a graph grows from the same numbers.
+- **Story:** "What if everyone simply ...?" Give one rule, let it run, be surprised; change one rule, run again. Two or three runs are a video.
+- **Truth:** work out `counts` with a small program from the rule you state; never draw the curve you would like. Say that it is a model.
+- **Made with:** `BlobWorld` and `LiveGraph` with the same `kinds` and `day`. Good for evolution, epidemics, traffic, queues, chance.
+
+## 28 epic-days
+
+- **Picture:** dark red to brown, gold light from behind, glowing dust that rises. Heroes stand on tall cards; the day or chapter comes in gold letters.
+- **Story:** by days or chapters. Each has one question (who leads today?), one turn, one fall. A card that falls turns grey and the next stands up.
+- **Respect:** these are sacred stories to many. Name the version you follow (which telling, which translator), say "in this telling" where they differ, no jokes about gods, no film pictures or serial scenes.
+- **Made with:** `GoldTitle`, `Embers`, `HeroCards`; own figures as silhouettes, or old paintings that are in the public domain. **Voice:** slower and deeper; `fade` between days.
+
+## 29 tape-mystery
+
+- **Picture:** an old video tape: rounded glass, fine lines, a clock in the corner, REC blinking, washed-out colours. Inside it photos, a map or a drawn scene, moving slowly.
+- **Story:** begin at the strange moment, with the time. Then what is known, what people guessed, and what was found. Mark guesses as guesses; end on the true state, also when it is "nobody knows".
+- **Truth:** a drawn or remade scene must not pass as a real recording: write "re-creation" on it. For events with victims: no shock pictures, no blame without a court or an official report.
+- **Made with:** `Tape` around SVG or a free-licence photo, `Typed` for case notes. **Sound:** tape hiss, one low tone.
+
+## 30 depth-dive
+
+- **Picture:** straight down. The colour darkens as you sink, a ruler runs along the left edge, and each thing hangs at its true depth. The first frame shows the surface and something familiar.
+- **Story:** known things first, then a jump that is too long to be comfortable: let the emptiness last a second. The last thing is the surprise.
+- **Scale:** `px` (pixels per metre) stays the same through a shot, so distances are true; the things themselves are not to scale: say it once in the description. Also for mines, wells, layers of earth, or upwards through the air with other `colors`.
+- **Made with:** `Dive` inside `Paper`: `stops` (when at which depth), `marks` (`m`, `name`, `draw`). Slow down at each mark, about 0.4 s.
 
 ## A new style
 

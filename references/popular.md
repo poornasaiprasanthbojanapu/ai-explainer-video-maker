@@ -15,6 +15,27 @@ recommend a style, never as a promise: topic, hook and channel size matter too. 
 
 Styles 1-7 were not measured this way, so do not say they get fewer views.
 
+## Long explainers in English and Telugu (styles 18-30)
+
+Seen on 27 December 2026: about 2,900 videos of 780 channels were listed by search; 32 of the most watched with clearly different looks were sampled. These are mostly
+**long, wide** videos of well-known channels, so the numbers show that the look can hold people, not what a Short will get.
+
+| Style | Best seen in this look | Language |
+|---|---|---|
+| gear-money | 263.0M, 160.2M | English |
+| stick-maths | 187.7M | English |
+| word-globe | 186.5M | English |
+| history-toon | 106.4M | English |
+| blob-lab | 25.0M | English |
+| whiteboard | 20.3M, 17.2M | English |
+| paper-docu | 18.6M | English |
+| depth-dive | 14.8M | English |
+| stick-comedy | 12.7M, 12.5M, 5.0M | English |
+| dark-tech | 6.8M | English |
+| tape-mystery | 6.4M | Telugu |
+| epic-days | 5.5M | Telugu |
+| quiz-show | 4.5M, 3.9M, 2.5M | Telugu, English |
+
 ## Looking again
 
 When the user asks what is popular now, or this snapshot is over about six months old:
