@@ -254,7 +254,7 @@ connector nor a saved key, recommend number 2, saying that it is free and needs 
 4. **My own voice.** Ask for the recording in `Raw footage/`, and give them the script one line per paragraph to read from. A file made with any other service, such as
    Sarvam AI, Google Cloud or Azure (all three speak Telugu, Kannada and English), goes the same way.
 
-When `Rules/voice.md` names a voice for this language, offer it first: "Same voice as last time? <name>". After a voice is approved, offer to save its name, ID and
+When `Rules/voice.md` names a voice for this language, offer it first: "Same voice as last time? <name>". If it names several, such as the user's own cloned voice beside another, offer each by its name, their own first, and the choices above after them. After a voice is approved, offer to save its name, ID and
 language there.
 
 For 1, 2 and 3, make a sample of the first two lines only and get a yes before voicing the whole script: each new ElevenLabs or Cartesia text costs credits, and a wrong ID or a
