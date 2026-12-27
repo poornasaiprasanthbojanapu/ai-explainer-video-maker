@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from places import FONTS, INDIC, JOIN, language, load
+from places import INDIC, JOIN, copy_fonts, font_css, language, load
 from sounds import data as sound_list, find
 
 HERE = Path(__file__).resolve().parent
@@ -74,6 +74,10 @@ def outline(px, color):
     return f"paint-order: stroke fill; -webkit-text-stroke: {px}px {color};"
 
 
+def families(cap):
+    return dict.fromkeys([cap["font"], "Anek Telugu", "Anek Kannada"])
+
+
 def css(st):
     c, k = st["caption"], st["colors"]
     glow = "text-shadow: 0 6px 16px rgba(0,0,0,.5);"
@@ -85,9 +89,8 @@ def css(st):
     if c["mode"] == "gradient":
         text = outline(c["stroke"], "#FFFFFF") + "filter: drop-shadow(0 6px 10px rgba(0,0,0,.45));"
     return f"""
-@font-face {{ font-family: "Telugu"; src: url("assets/fonts/telugu.ttf"); font-weight: 100 900; }}
-@font-face {{ font-family: "Kannada"; src: url("assets/fonts/kannada.ttf"); font-weight: 400 700; }}
-#root {{ position: absolute; inset: 0; font-family: "{c['font']}", "Telugu", "Kannada", sans-serif; text-align: center; color: {k["ink"] if c.get("light") else "#fff"}; }}
+{font_css(families(c), lambda name: f"assets/fonts/{name}")}
+#root {{ position: absolute; inset: 0; font-family: "{c['font']}", "Anek Telugu", "Anek Kannada", sans-serif; text-align: center; color: {k["ink"] if c.get("light") else "#fff"}; }}
 .cap {{ position: absolute; left: 120px; width: {WIDTH}px; bottom: {SAFE_BOTTOM}px; opacity: 0;
   font-size: {c['size']}px; font-weight: {c['weight']}; line-height: 1.3; text-wrap: balance;
   {'text-transform: uppercase; letter-spacing: -.01em;' if c.get('upper') else ''} }}
@@ -293,8 +296,7 @@ def main():
             sys.exit("edit/ was changed by hand. Use --force to replace index.html and captions.html.")
     for d in ("assets/fonts", "compositions"):
         (edit / d).mkdir(parents=True, exist_ok=True)
-    for name, f in FONTS.items():
-        shutil.copy(f, edit / "assets/fonts" / name)
+    copy_fonts(edit / "assets/fonts", families(st["caption"]))
     shutil.copy(root / "voice.wav", edit / "assets/voice.wav")
     dur, media, sounds = t["duration"], [], []
     for i, s in enumerate(t["shots"]):

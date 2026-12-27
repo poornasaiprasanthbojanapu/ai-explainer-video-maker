@@ -10,7 +10,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_edit import STYLES, css, merged
-from places import FONTS, browser, matches
+from places import browser, copy_fonts, font_css, matches
 from references import ident, videos
 
 SAY = {"en": (["This", "bridge", "lifts", "itself!"], 1), "te": (["ఈ", "బ్రిడ్జి", "పైకి", "లేస్తుంది!"], 1),
@@ -43,11 +43,10 @@ def main():
     dest = root / "References/Style Sheet"
     tmp = dest / ".build"
     (tmp / "assets/fonts").mkdir(parents=True, exist_ok=True)
-    for name, f in FONTS.items():
-        shutil.copy(f, tmp / "assets/fonts" / name)
+    copy_fonts(tmp / "assets/fonts")
     files = {ident(f): f for f in videos(root)}
     match = matches(root)
-    jobs, rows, sheets, face = [], [], [], ""
+    jobs, rows, sheets = [], [], []
     for key in json.loads(STYLES.read_text()):
         st = merged({"style": key})
         n, k = st["n"], st["colors"]
@@ -58,7 +57,6 @@ def main():
             jobs.append((have[i % len(have)], (0.12, 0.38, 0.62, 0.84)[i], to))
             pics.append(f'<img src="{to.name}">')
         full = css(st)
-        face = "".join(re.findall(r"@font-face \{.*?\}", full))
         rest = re.sub(r"@font-face \{.*?\}", "", full).replace("#root", ".r")
         sheets.append(f".s{n} {{ {rest} }}")
         chips = "".join(f'<i style="background:{x}"></i>' for x in (k["accent"], k["bg"], k["ink"], *k["extra"]))
@@ -69,8 +67,8 @@ def main():
     with ThreadPoolExecutor(8) as ex:
         list(ex.map(frame, jobs))
     page = tmp / "board.html"
-    page.write_text(f"""<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@600&family=Open+Sans:wght@800&display=block"><style>{face}{"".join(sheets)}
-body {{ margin: 0; width: 1900px; background: #F3F4F6; color: #14161C; font-family: Inter, sans-serif; }}
+    page.write_text(f"""<!doctype html><meta charset="utf-8"><style>{font_css(url=lambda name: f"assets/fonts/{name}")}{"".join(sheets)}
+body {{ margin: 0; width: 1900px; background: #F3F4F6; color: #14161C; font-family: "Anek Latin", sans-serif; }}
 h1 {{ margin: 36px 40px 8px; font-size: 46px; }}
 section {{ display: flex; gap: 24px; margin: 24px 40px; padding: 22px; height: 420px; background: #fff; border-radius: 18px; }}
 .info {{ width: 400px; }} h2 {{ margin: 0; font-size: 36px; line-height: 1.25; }}

@@ -2,7 +2,7 @@
 // Pictures and map outlines go in the project's shots/art/ folder: import geo from "./art/india.json"; import bone from "./art/bone.png";
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { Stage } from "./kit";
+import { INDIC, Stage } from "./kit";
 
 export const useT = () => useCurrentFrame() / useVideoConfig().fps;
 /** 0 to 1 between two moments, eased. A plain function, so it can be used in loops. */
@@ -14,7 +14,7 @@ export const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 /** Full-frame drawing area. from/to: two-colour gradient (color-toon). black: pure black (black-scale). */
 export const Art: React.FC<React.PropsWithChildren<{ from?: string; to?: string; black?: boolean }>> = ({ from = "#3A0A6B", to = "#FF8A1E", black, children }) => {
   const t = useT();
-  const svg = <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }} fontFamily="Telugu, Kannada, sans-serif">{children}</svg>;
+  const svg = <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }} fontFamily={INDIC}>{children}</svg>;
   // Stage waits for the fonts and sets them; its own gradient is covered.
   return <Stage><AbsoluteFill style={{ background: black ? "#000" : `linear-gradient(${180 + 8 * Math.sin(t / 2)}deg, ${from}, ${to})` }}>{svg}</AbsoluteFill></Stage>;
 };

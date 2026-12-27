@@ -4,9 +4,16 @@ import {
   AbsoluteFill, continueRender, delayRender, Easing, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig,
 } from "remotion";
 
-const wait = delayRender("Telugu and Kannada fonts");
-Promise.all([new FontFace("Telugu", `url(${staticFile("telugu.ttf")})`, { weight: "100 900" }), new FontFace("Kannada", `url(${staticFile("kannada.ttf")})`, { weight: "400 700" })]
-  .map((f) => f.load().then((g) => (document.fonts as any).add(g)))).then(() => continueRender(wait));
+// Our own fonts. Telugu and Kannada letters are always Anek; for English add fontFamily="Montserrat" (or "Poppins", "Anton", "Bebas Neue", "Anek Latin").
+const FONTS: [string, string, string][] = [
+  ["Anek Telugu", "AnekTelugu.ttf", "100 800"], ["Anek Kannada", "AnekKannada.ttf", "100 800"], ["Anek Latin", "AnekLatin.ttf", "100 800"],
+  ["Montserrat", "Montserrat.ttf", "100 900"], ["Anton", "Anton.ttf", "100 900"], ["Bebas Neue", "BebasNeue.ttf", "100 900"],
+  ["Poppins", "Poppins-SemiBold.ttf", "100 600"], ["Poppins", "Poppins-Bold.ttf", "700"], ["Poppins", "Poppins-ExtraBold.ttf", "800 900"],
+];
+export const INDIC = '"Anek Telugu", "Anek Kannada", sans-serif';
+const wait = delayRender("fonts");
+Promise.all(FONTS.map(([family, file, weight]) => new FontFace(family, `url(${staticFile(file)})`, { weight }).load().then((f) => (document.fonts as any).add(f))))
+  .then(() => continueRender(wait));
 
 export const C = {
   water: "#2FA8E0", heat: "#FF8A00", current: "#FFD23F", good: "#2ECC71", danger: "#E5383B",
@@ -35,7 +42,7 @@ export const Stage: React.FC<React.PropsWithChildren<{ top?: string; bottom?: st
   return (
     <AbsoluteFill style={{
       background: `radial-gradient(circle at ${50 + 12 * Math.sin(f / 50)}% ${30 + 6 * Math.cos(f / 60)}%, ${top}, ${bottom} 75%)`,
-      fontFamily: "Telugu, Kannada, sans-serif", color: C.paper,
+      fontFamily: INDIC, color: C.paper,
     }}>{children}</AbsoluteFill>
   );
 };

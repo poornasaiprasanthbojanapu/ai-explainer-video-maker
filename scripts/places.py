@@ -41,8 +41,12 @@ else:
     os.environ["PATH"] = os.pathsep.join([*_new, *_have])
 
 SKILL = Path(__file__).resolve().parent.parent
-FONT = SKILL / "assets/fonts/NotoSansTelugu.ttf"
-FONTS = {"telugu.ttf": FONT, "kannada.ttf": SKILL / "assets/fonts/NotoSansKannada.ttf"}      # the browser picks per letter
+FONT_DIR = SKILL / "assets/fonts"
+# Every font the skill uses comes with it, so nothing depends on the internet: {family: [(file, weights)]}.
+# Telugu and Kannada letters are always Anek; the browser picks the font per letter.
+FONTS = {"Anek Telugu": [("AnekTelugu.ttf", "100 800")], "Anek Kannada": [("AnekKannada.ttf", "100 800")], "Anek Latin": [("AnekLatin.ttf", "100 800")],
+         "Montserrat": [("Montserrat.ttf", "100 900")], "Anton": [("Anton.ttf", "100 900")], "Bebas Neue": [("BebasNeue.ttf", "100 900")],
+         "Poppins": [("Poppins-SemiBold.ttf", "100 600"), ("Poppins-Bold.ttf", "700"), ("Poppins-ExtraBold.ttf", "800 900")]}
 INDIC, JOIN = re.compile("[\u0c00-\u0cff]"), ("\u0c4d", "\u0ccd")       # both alphabets; the sign that joins the next consonant
 
 
@@ -54,6 +58,20 @@ def mine(base):
 
 REMOTION_WORK = mine(".cache") / "remotion"
 KEY = mine(".config") / "elevenlabs-key.txt"
+
+
+def font_css(families=None, url=lambda name: (FONT_DIR / name).as_uri()):
+    """@font-face rules. families: only these (one that is not ours is left out)."""
+    wide = "font-stretch: 75% 125%; "
+    return "\n".join(f'@font-face {{ font-family: "{fam}"; src: url("{url(name)}"); font-weight: {w}; {wide if fam.startswith("Anek") else ""}}}'
+                     for fam in (families or FONTS) for name, w in FONTS.get(fam, []))
+
+
+def copy_fonts(to, families=None):
+    Path(to).mkdir(parents=True, exist_ok=True)
+    for fam in families or FONTS:
+        for name, _ in FONTS.get(fam, []):
+            shutil.copy(FONT_DIR / name, Path(to) / name)
 
 
 def language(text):

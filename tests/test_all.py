@@ -140,6 +140,11 @@ def videos(root, a, langs):
         write(p / "thumb/thumbs.json", {"thumbs": [{"id": "a", "art": "s02@0.5", "lines": LINES[lang][0].split()[:2]}]})
         script("thumbnail", p)
         script("thumbnail", p, "--export", "a")
+        script("handover", p, fails="to finish")            # the texts are not there yet
+        out, words = root / f"Exports/{p.name}", LINES[lang][1]
+        (out / f"{p.name}-youtube.txt").write_text(f"TITLE\n{words}\n\nDESCRIPTION\n{words}\n\n#one #two #{LINES[lang][0].split()[1]}\n\nTAGS\nbridge, lift\n", encoding="utf-8")
+        (out / f"{p.name}-instagram.txt").write_text(f"{words}\n\n#one #two #{LINES[lang][0].split()[1]}\n", encoding="utf-8")
+        script("handover", p)
 
 
 def end(root, a):

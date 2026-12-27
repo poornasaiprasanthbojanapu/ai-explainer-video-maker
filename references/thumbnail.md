@@ -12,7 +12,7 @@ Both come with the writing helpers (`doctor.py --writer`). They plan and check i
    Its variants change one thing each; the user should see three different ideas, so take its main design and replace weaker variants with other kinds from the tables below.
 2. **Words with the title:** the skill `yt-package`. Run its `title.py` for each pair and use pairs without a serious remark: `python3 ~/.claude/skills/yt-package/title.py --title "..." --thumb "THREE WORDS"`.
    At most three words on the picture, and not the title's words.
-3. **Draw** all three as in "Make it", with `"font": "anek"` or `"block"` (both have English letters).
+3. **Draw** all three as in "Make it", with `"font": "anton"`, `"montserrat"`, `"poppins"`, `"bebas"` or `"anek"`.
 4. **Judge** them with the 1 to 5 score in "Design it" and "Look before the user does". Picture and words must say the same: no nearly empty red battery under "STILL 60%".
 
 **If it does not come out well, use this page's own way,** the one for Telugu, from "Design it" on, with English words: when a skill is missing or fails, when its plan needs what we do not use (a photo of a real person, an outside picture service, a brand logo),
@@ -67,36 +67,34 @@ Say it as people talk. Curiosity, not fear or lies: the video must answer exactl
 - **Beautiful:** one light direction, clean edges, rich colour, empty space round the words, hero and background clearly apart, nothing muddy, grey or half hidden. If it looks like a
   template or a screenshot, do it again.
 - **Colours:** two strong opposites plus white, from the video's style. Yellow or white words on dark blue, black, red or purple read best.
-- **Fonts:** `anek` first, unless the user or topic asks for another (see "Telugu fonts" below). Lead-in line SemiBold (`"weight": 600`) or Bold (700), key line ExtraBold (800) and huge. Anek comes with this skill in every weight. All but Anek need the internet while drawing.
+- **Fonts:** only the ones that come with this skill, see "Fonts" below. Lead-in line SemiBold (`"weight": 600`) or Bold (700), key line ExtraBold (800) and huge.
 - Original graphics only: no film characters, real people, brand logos or other people's thumbnails.
 
-## Telugu fonts
+## Fonts
 
-For Kannada use the same names: `anek` and `block` become Anek Kannada (it comes with the skill, with the same weights: SemiBold 600, Bold 700, ExtraBold 800), `baloo` Baloo Tamma 2, `serif` Noto Serif Kannada, `brush` Akaya Kanadaka, `noto` Noto Sans Kannada; `square` and `ramabhadra` take the nearest one.
+Use only these, for thumbnails and captions alike. They are inside the skill, so no internet is needed, and free for videos that earn money.
 
-Looked at in December 2026: 60 thumbnails of much-watched Telugu fact, health, business and tech videos from 35 channels. The look that came back most is tall, square and very
-heavy, in yellow and white with a thick black outline and a black fade under it; one line small, one line huge. Next come round heavy sans letters, then a black title on a
-yellow strip. English words are often mixed in. Which exact font each channel uses is not known; the tall square one matched none of the free Telugu fonts it was compared with. `block` comes close to it.
+**Telugu letters are always Anek Telugu, Kannada letters always Anek Kannada,** in SemiBold 600, Bold 700 or ExtraBold 800. `font` chooses how tall they are and what English letters and digits look like:
 
-| `font` | Made from | For |
+| `font` | English letters | For |
 |---|---|---|
-| `block` | Anek Telugu ExtraBold, narrowed and made taller | Facts, mystery, news, most topics; reads best at phone size |
-| `square` | Dhurjati, thickened | Film-title feeling, mythology; short words only |
-| `anek` | Anek Telugu: SemiBold 600, Bold 700, ExtraBold 800 | The default: clean, modern, reads well |
-| `baloo` | Baloo Tammudu 2 ExtraBold | Friendly, funny, food, children |
-| `noto` | Noto Sans Telugu Black | Plain and heavy; still looks right without internet |
-| `ramabhadra` | Ramabhadra | Round poster letters |
-| `serif` | Noto Serif Telugu Black | History, literature, serious stories |
-| `brush` | Akaya Telivigala | Hand-lettered, playful |
+| `anek` | Anek Latin | The default for Telugu and Kannada: both alphabets look like one family |
+| `block` | Anek Latin, all letters narrowed and made taller | Facts, mystery, news; reads best at phone size |
+| `montserrat` | Montserrat, up to Black 900 | English: wide, modern, clear |
+| `poppins` | Poppins, SemiBold to ExtraBold | English: round and friendly; food, children, everyday topics |
+| `anton` | Anton, one heavy weight | English: tall poster letters; two to four words, huge |
+| `bebas` | Bebas Neue, capitals only | English: tall and calm; numbers, space, history |
 
-All are on Google Fonts under open licences, free for videos that earn money. Paid or unclear fonts (such as old Anu ones) only if the user has the licence and gives the file.
+English video: `anton` or `montserrat` first. Telugu or Kannada: `block` or `anek` first.
+Looked at in December 2026: 60 thumbnails of much-watched Telugu fact, health, business and tech videos from 35 channels. The look that came back most is tall, square and very
+heavy, in yellow and white with a thick black outline and a black fade under it; one line small, one line huge. `block` comes close to it. English words are often mixed in.
 
 ## Make it
 
 Put the pictures and `thumbs.json` in `Projects/<slug>/thumb/`. `"art"` is one of:
 
 - `hero.py`: Blender, one frame (`setup(128)` ... `finish()`); shares `shots/common.py`. Soft snow, foam or dough: `blob()`. Best for a premium look.
-- `hero.tsx`: Remotion, default-exports an `<svg>` of the full size with `fontFamily="Telugu, Kannada, sans-serif"`; can import from `shots/common.tsx`, `kit` and `styles`.
+- `hero.tsx`: Remotion, default-exports an `<svg>` of the full size with `fontFamily={INDIC}` (from `kit`); can import from `shots/common.tsx`, `kit` and `styles`.
 - **People:** use `references/star.py` (with `sculpt.py`), not the simple `person()` of `figures.py`, which looks like a toy when large. `star(mood="shock", **BOY)` or `**GIRL` is the head and
   shoulders in the look of an animated film. In a still, draw with Cycles as `references/sculpt_example.py` does: start from that file. `grow(parts, k)` enlarges a head to fit a scene. No credit line is needed. Do not copy a film's character.
 - a photo in `thumb/` with a free licence, or `s03@1.2`: that moment of a finished shot.
@@ -132,4 +130,4 @@ Send `preview.jpg`, say which one you recommend and why, and ask which they like
 - **YouTube Shorts:** 9:16. YouTube's help page says Studio on a computer takes a custom picture, for a verified account; reports in 2026 say the phone app does too. If it is not offered,
   they choose a frame in the app. Most viewers in the Shorts feed never see it; it matters on the channel page, in search and on the home page.
 - **YouTube long videos:** 16:9, for a verified account.
-- **Instagram:** the same 9:16 picture as the cover. The profile grid shows about the middle 3:4, which `thumbnail.py` keeps the words inside.
+- **Instagram:** the same 9:16 picture as the cover; `--export` saves it as `<slug>-instagram-cover.jpg`, 1080x1920. In the app: Edit cover, Add from camera roll. The profile grid shows about the middle 3:4, which `thumbnail.py` keeps the words inside.

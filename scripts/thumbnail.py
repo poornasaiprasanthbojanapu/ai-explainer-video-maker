@@ -11,25 +11,15 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(KIT))
-from places import FONT, FONTS as FACES, language, load, REMOTION_WORK as WORK, blender, browser, tool
+from places import font_css, language, load, REMOTION_WORK as WORK, blender, browser, tool
 from render_shots import REMOTION, remotion_setup
 
 SIZES = {"short": (1080, 1920), "wide": (1920, 1080)}
 # Text must stay inside: left, top, right, bottom. short: the profile grid shows only the middle 3:4, and titles cover the bottom.
 SAFE = {"short": (70, 265, 1010, 1500), "wide": (70, 60, 1850, 930)}
-# Telugu family, weight, line height, the family for Latin letters and digits, extra thickness, height, width in %, Latin size
-FONTS = {"block": ("Anek Telugu", 800, 1.3, "Anek Telugu", 0.018, 1.32, 80, 1), "square": ("Dhurjati", 400, 1.12, "Archivo Black", 0.02, 1.2, 100, 0.8),
-         "anek": ("Anek Telugu", 800, 1.18, "Anek Telugu", 0.012, 1, 100, 1),
-         "baloo": ("Baloo Tammudu 2", 800, 1.22, "Baloo Tammudu 2", 0.012, 1, 100, 1), "noto": ("Noto Sans Telugu", 900, 1.3, "Archivo Black", 0, 1, 100, 0.95),
-         "ramabhadra": ("Ramabhadra", 400, 1.32, "Archivo Black", 0.02, 1, 100, 0.8), "serif": ("Noto Serif Telugu", 900, 1.35, "Playfair Display", 0, 1, 100, 1),
-         "brush": ("Akaya Telivigala", 400, 1.2, "Akaya Telivigala", 0.03, 1, 100, 1)}
-# The nearest Kannada family for each. The first four are sisters of the Telugu ones, by the same makers.
-KANNADA = {"Anek Telugu": "Anek Kannada", "Baloo Tammudu 2": "Baloo Tamma 2", "Noto Serif Telugu": "Noto Serif Kannada", "Akaya Telivigala": "Akaya Kanadaka",
-           "Noto Sans Telugu": "Noto Sans Kannada", "Dhurjati": "Anek Kannada", "Ramabhadra": "Baloo Tamma 2"}
-WEB_KN = ("https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400..800&family=Noto+Serif+Kannada:wght@900"
-          "&family=Akaya+Kanadaka&family=Noto+Sans+Kannada:wght@900&family=Archivo+Black&family=Playfair+Display:wght@900&display=block")
-WEB = ("https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400..800"
-       "&family=Ramabhadra&family=Dhurjati&family=Akaya+Telivigala&family=Noto+Sans+Telugu:wght@900&family=Archivo+Black&family=Playfair+Display:wght@900&family=Noto+Serif+Telugu:wght@900&display=block")
+# Letters: Telugu and Kannada are always Anek. font: the family for English letters and digits, weight, line height, extra thickness, height, width in %
+FONTS = {"anek": ("Anek Latin", 800, 1.18, 0.012, 1, 100), "block": ("Anek Latin", 800, 1.3, 0.018, 1.32, 80), "montserrat": ("Montserrat", 900, 1.18, 0, 1, 100),
+         "poppins": ("Poppins", 800, 1.18, 0, 1, 100), "anton": ("Anton", 800, 1.3, 0, 1, 100), "bebas": ("Bebas Neue", 800, 1.12, 0.012, 1, 100)}
 ENTRY = """import React from "react"; import {{ Still, registerRoot }} from "remotion"; import Art from "./{name}";
 registerRoot(() => <Still id="art" component={{Art}} width={{{w}}} height={{{h}}} />);
 """
@@ -99,9 +89,7 @@ def art(root, name, size, out):
 def rich(text):
     """*word* takes the accent colour. Letters are drawn twice: a dark body with depth behind, a clean gradient face in front."""
     parts = [(p[1:-1], "hi") if p.startswith("*") and p.endswith("*") and len(p) > 2 else (p, "") for p in re.split(r"(\*[^*]+\*)", text) if p]
-    latin = re.compile(r"([\x21-\x7e₹]+)")
-    split = lambda p, c: "".join(f'<b class="{c}{" la" if latin.search(x) else ""}">{html.escape(x)}</b>'      # Latin runs may need a smaller size
-                                 for x in latin.split(p) if x)
+    split = lambda p, c: f'<b class="{c}">{html.escape(p)}</b>'
     layer = lambda k: f'<span class="{k}">' + "".join(split(p, c) for p, c in parts) + "</span>"
     return layer("under") + layer("face")
 
@@ -141,10 +129,8 @@ def helper(p, accent):
 def page(t, picture, size):
     w, h = SIZES[size]
     l, top, r, b = SAFE[size]
-    fam, weight, lh, latin, fat, tall, stretch, small = FONTS[t.get("font", "anek")]
-    kn = language(" ".join(x["t"] if isinstance(x, dict) else x for x in t["lines"])) == "kn"
-    if kn:
-        fam, latin, weight = KANNADA[fam], KANNADA.get(latin, latin), 800 if fam in ("Dhurjati", "Ramabhadra") else weight
+    latin, weight, lh, fat, tall, stretch = FONTS[t.get("font", "anek")]
+    indic = "Anek Kannada" if language(" ".join(x["t"] if isinstance(x, dict) else x for x in t["lines"])) == "kn" else "Anek Telugu"
     accent, ink = t.get("accent", "#FFD60A"), t.get("ink", "#0A0D1A")
     place = t.get("text", {})
     x0, y0 = place.get("xy", (l, top + 15))
@@ -155,12 +141,9 @@ def page(t, picture, size):
     rows = [x if isinstance(x, dict) else {"t": x} for x in t["lines"]]       # a line may have its own weight and largest size
     lines = "".join(f'<div class="ln" data-max="{x.get("max", 0)}" style="font-weight:{x.get("weight", weight)}">{rich(x["t"])}</div>' for x in rows)
     kick = f'<div class="kick"><b>{html.escape(t["kicker"])}</b></div>' if t.get("kicker") else ""
-    return f"""<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{WEB_KN if kn else WEB}"><style>
-@font-face {{ font-family: "Anek Telugu"; src: url("{(FONT.parent / "AnekTelugu.ttf").as_uri()}"); font-weight: 100 800; font-stretch: 75% 125%; }}
-@font-face {{ font-family: "Anek Kannada"; src: url("{(FONT.parent / "AnekKannada.ttf").as_uri()}"); font-weight: 100 800; font-stretch: 75% 125%; }}
-@font-face {{ font-family: Fallback; src: url("{FONT.as_uri()}"); font-weight: 100 900; }}
-@font-face {{ font-family: FallbackKn; src: url("{FACES["kannada.ttf"].as_uri()}"); font-weight: 400 700; }}
-* {{ box-sizing: border-box; }} body {{ margin: 0; width: {w}px; height: {h}px; overflow: hidden; position: relative; background: {ink}; font-family: "{latin}", "{fam}", Fallback, FallbackKn, sans-serif; font-weight: {weight}; font-stretch: {stretch}%; }} .la {{ font-size: {small}em; }}
+    return f"""<!doctype html><meta charset="utf-8"><style>
+{font_css()}
+* {{ box-sizing: border-box; }} body {{ margin: 0; width: {w}px; height: {h}px; overflow: hidden; position: relative; background: {ink}; font-family: "{latin}", "{indic}", sans-serif; font-weight: {weight}; font-stretch: {stretch}%; }}
 .pic {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {t.get("focus", "50% 50%")}; filter: saturate(1.08) contrast(1.04); }}
 .shade {{ position: absolute; inset: 0; background: {shade}; }}
 .vig {{ position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, #0000 55%, {ink}99 115%); }}
@@ -182,11 +165,12 @@ div.h {{ translate: -50% -50%; white-space: nowrap; line-height: 1.25; }}
 {"".join(helper(p, accent) for p in t.get("helpers", []) if p.get("behind"))}<div id="text">{kick}{lines}</div>
 {"".join(helper(p, accent) for p in t.get("helpers", []) if not p.get("behind"))}<script>
 document.fonts.ready.then(async () => {{
-  await document.fonts.load('{weight} {"condensed " if stretch < 90 else ""}100px "{fam}"', '{"ಅ" if kn else "అ"} A');
+  const want = '{"condensed " if stretch < 90 else ""}{weight} 100px ';
+  await Promise.all([document.fonts.load(want + '"{latin}"', 'A1'), document.fonts.load(want + '"{indic}"', 'అಅ')]);
   const most = {place.get("max", 270 if size == "short" else 300)}, sizes = [];
   for (const n of document.querySelectorAll(".ln")) {{ const s = Math.min(+n.dataset.max || most, 100 * {wide} / (n.offsetWidth + 16)); n.style.fontSize = s + "px"; sizes.push(Math.round(s)); }}
   const q = (e) => {{ const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom].map(Math.round); }};
-  const web = [...document.fonts].some((f) => f.family.replace(/"/g, "") === "{fam}" && f.status === "loaded");
+  const web = [...document.fonts].some((f) => f.family.replace(/"/g, "") === "{latin}" && f.status === "loaded");
   document.body.dataset.report = JSON.stringify({{ web, sizes, text: q(document.getElementById("text")), tags: [...document.querySelectorAll("div.h")].map(q) }});
 }});</script>"""
 
@@ -208,7 +192,7 @@ def check(t, rep, size):
     out, (l, top, r, b) = [], SAFE[size]
     x0, y0, x1, y1 = rep["text"]
     if not rep["web"]:
-        out.append("the chosen font did not load (no internet?): the plain Noto Sans was used")
+        out.append("the chosen font did not load : copy the skill folder again, whole")
     if x0 < l - 12 or x1 > r + 12 or y0 < top - 12 or y1 > b + 12:
         out.append(f"words leave the safe area {SAFE[size]}: {rep['text']}")
     if min(rep["sizes"]) < (110 if size == "short" else 100):
@@ -273,6 +257,12 @@ def main():
                 if jpg.stat().st_size < 1_950_000:
                     break
             print(f"  {jpg} ({jpg.stat().st_size / 1e6:.1f} MB)")
+            if size == "short":            # the Reel's cover: the same picture, at the size Instagram asks for
+                n, cover = 2, dest / f"{root.name}-instagram-cover.jpg"
+                while cover.exists():
+                    n, cover = n + 1, dest / f"{root.name}-instagram-cover-v{n}.jpg"
+                run(["ffmpeg", "-y", "-v", "error", "-i", png, "-vf", "scale=1080:1920:flags=lanczos", "-q:v", "2", "-frames:v", "1", "-update", "1", cover])
+                print(f"  {cover}")
     if not a.export:
         cells = "".join(f'<figure><img src="{png.name}" style="height:560px"><figcaption>{html.escape(t["id"])}</figcaption></figure>'
                         f'<figure><img class="s" src="{png.name}" style="width:{150 if size == "short" else 246}px;aspect-ratio:{"3/4" if size == "short" else "16/9"}"><figcaption>phone</figcaption></figure>'

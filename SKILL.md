@@ -99,7 +99,7 @@ in English. The scripts see the language from the letters and choose the fonts b
 | ElevenLabs language code | `te` | `kn` |
 | `keywords.py` | `--lang te` | `--lang kn` |
 | Hashtags | `#రైలు #telugufacts` | `#ರೈಲು #kannadafacts` |
-| Thumbnail fonts | Anek Telugu and the others | The same names in `thumbs.json`; Anek Kannada (SemiBold 600, Bold 700, ExtraBold 800) comes with the skill; the other sister fonts load from the internet |
+| Letters in captions and thumbnails | Anek Telugu, SemiBold to ExtraBold | Anek Kannada, SemiBold to ExtraBold |
 
 Have a Kannada or Telugu speaker listen once before it is published: a machine voice can say a word wrongly.
 
@@ -357,13 +357,13 @@ hear the video, so say so and ask the user to listen for mispronounced words.
 
 ## 9. Hand over
 
-Send the video. Then make **three thumbnails** by following `references/thumbnail.md` (English video: plan them with the skills `youtube` and `yt-package` first, own way if that does not come out well; Telugu and Kannada: own way): strong graphics made for the purpose, one or two helper graphics from the topic, a premium font (Anek Telugu first), a plain question that makes people need the answer, and
-helper elements that belong to the topic. Send the preview, recommend one with the reason, ask which they like, and export it. After that make the title, description, hashtags and tags for YouTube and a caption for Instagram by following `references/seo.md`: find the words people
-really search for on this topic, ask which writer to use (`references/writers.md`), check its text, and save to `Exports/<slug>/<slug>-metadata.md`. A title may tease, but not say
+Send the video. Then make **three thumbnails** by following `references/thumbnail.md` (English video: plan them with the skills `youtube` and `yt-package` first, own way if that does not come out well; Telugu and Kannada: own way): strong graphics made for the purpose, one or two helper graphics from the topic, one of the skill's own fonts, a plain question that makes people need the answer, and
+helper elements that belong to the topic. Send the preview, recommend one with the reason, ask which they like, and export it. After that make, for **every** video and without asking whether they want it, the title, description, hashtags and tags for YouTube **and** the caption, hashtags and cover for Instagram, by following `references/seo.md`: find the words people
+really search for on this topic, ask which writer to use (`references/writers.md`), check its text, and save it as `<slug>-youtube.txt` and `<slug>-instagram.txt` in `Exports/<slug>/`. Then run `python3 $K/handover.py Projects/<slug>` and fix every FAIL. A title may tease, but not say
 something untrue. Say in a line what you are unsure of. When they state a lasting
 preference, offer to save it in `Rules/`.
 
-**The work ends here.** This skill does not upload or post, and does not offer it. Say where the finished files are (`Exports/<slug>/`): the video, the chosen thumbnail, and the title, description and caption ready to copy; the user puts them up themself.
+**The work ends here.** This skill does not upload or post, and does not offer it. Say where the finished files are (`Exports/<slug>/`): the video, the chosen thumbnail, the Instagram cover, and the YouTube and Instagram texts ready to copy; the user puts them up themself.
 Add one line for them: realistic AI pictures need YouTube's "altered content" answer, and Instagram also wants its AI label for a realistic AI voice.
 
 ## Always

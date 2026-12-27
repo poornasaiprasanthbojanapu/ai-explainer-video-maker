@@ -34,7 +34,8 @@
 | 💬 **Captions** | Timed to the voice, with the important word coloured, in English, Telugu or Kannada letters |
 | 🔊 **Sound effects** | They come with the skill, free to use, no credit line needed |
 | 🖼️ **Three thumbnails** | You pick one |
-| 🏷️ **Title, description, hashtags** | Ready to paste on YouTube and Instagram |
+| ▶️ **For YouTube** | Title, description, hashtags and tags, ready to paste |
+| 📸 **For Instagram** | Caption, hashtags and a cover picture, ready to post |
 
 It does not upload anything. You do that yourself, when you are happy with the video.
 
@@ -218,7 +219,7 @@ flowchart TD
 | **6 Pictures** | Shows stills before the long work | Do they look right? |
 | **7 Edit** | Adds captions, transitions and sound effects | |
 | **8 Check** | Checks loudness, letters and layout | Please listen once |
-| **9 Hand over** | Makes three thumbnails, a title and a description | Which thumbnail? Who should write the title? |
+| **9 Hand over** | Makes three thumbnails, the texts for YouTube and Instagram, and the Instagram cover | Which thumbnail? Who should write the title? |
 
 ### Your folders
 
@@ -228,6 +229,11 @@ flowchart TD
 My videos/
 ├── Exports/          your finished videos: one folder for each, with thumbnail and title
 │   └── phone-in-the-cold/
+│       ├── phone-in-the-cold.mp4
+│       ├── phone-in-the-cold-thumb-a.jpg
+│       ├── phone-in-the-cold-youtube.txt
+│       ├── phone-in-the-cold-instagram.txt
+│       └── phone-in-the-cold-instagram-cover.jpg
 ├── Projects/         the working files of each video
 ├── Scripts/          each script, with its facts and sources
 ├── References/       put videos here whose look you like
@@ -324,7 +330,7 @@ The skill itself is [MIT](LICENSE). What comes with it from others keeps its own
 
 | Part | Licence |
 |---|---|
-| `assets/fonts/`: Noto Sans Telugu, Noto Sans Kannada, Anek Telugu, Anek Kannada | SIL Open Font License, texts beside them |
+| `assets/fonts/`: Anek Telugu, Anek Kannada, Anek Latin, Montserrat, Poppins, Anton, Bebas Neue | SIL Open Font License, texts beside them |
 | `assets/sfx/`: sound effects | CC0 or public domain, see [`assets/sfx/LICENSE.md`](assets/sfx/LICENSE.md) |
 | `assets/models/`: base figures by Blender Studio | CC0, see [`assets/models/README.md`](assets/models/README.md) |
 | `references/iart/`: guides by iart.ai | MIT, see [`references/iart/LICENSE`](references/iart/LICENSE) |

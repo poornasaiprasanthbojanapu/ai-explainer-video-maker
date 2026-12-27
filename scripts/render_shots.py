@@ -12,7 +12,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(KIT))
-from places import FONTS, load, REMOTION_WORK as WORK, blender, browser, tool
+from places import copy_fonts, load, REMOTION_WORK as WORK, blender, browser, tool
 
 REMOTION = KIT.parent / "assets/remotion"
 ENTRY = """import React from "react";
@@ -68,8 +68,7 @@ def stills_of(n):
 def remotion_setup():
     """One shared install, made the first time a project has a .tsx shot."""
     (WORK / "public").mkdir(parents=True, exist_ok=True)
-    for name, f in FONTS.items():
-        shutil.copy(f, WORK / "public" / name)
+    copy_fonts(WORK / "public")
     want = (REMOTION / "package.json").read_text()
     if not (WORK / "node_modules/remotion").exists() or (WORK / "package.json").read_text() != want:
         print("Installing Remotion (first time only)...", flush=True)

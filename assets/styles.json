@@ -43,7 +43,7 @@
    ]
   },
   "caption": {
-   "font": "Inter",
+   "font": "Anek Latin",
    "weight": 800,
    "size": 66,
    "mode": "active",
@@ -176,7 +176,7 @@
    ]
   },
   "caption": {
-   "font": "Open Sans",
+   "font": "Poppins",
    "weight": 800,
    "size": 64,
    "mode": "plain",
@@ -202,7 +202,7 @@
    ]
   },
   "caption": {
-   "font": "Open Sans",
+   "font": "Montserrat",
    "weight": 800,
    "size": 66,
    "mode": "keyword",
@@ -228,8 +228,8 @@
    ]
   },
   "caption": {
-   "font": "Open Sans",
-   "weight": 800,
+   "font": "Poppins",
+   "weight": 700,
    "size": 62,
    "mode": "plain",
    "words": 2,
@@ -280,8 +280,8 @@
    ]
   },
   "caption": {
-   "font": "Inter",
-   "weight": 800,
+   "font": "Anek Latin",
+   "weight": 700,
    "size": 54,
    "mode": "plain",
    "words": 3,
@@ -332,8 +332,8 @@
    ]
   },
   "caption": {
-   "font": "Montserrat",
-   "weight": 900,
+   "font": "Anton",
+   "weight": 800,
    "size": 104,
    "mode": "keyword",
    "words": 1,

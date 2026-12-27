@@ -29,7 +29,7 @@ await document.fonts.ready; window.READY = true;
 
 - **Its questions:** skip them, ours have been answered. No storyboard question, no language question.
 - **Voice, music, sound:** ours. Do not install its voice or music parts. Sound effects from `sounds.py`.
-- **Captions:** ours, so draw no subtitles in the page. Keep y 1000-1250 and the bottom 670 px free of anything important. Words that are part of the picture (a label, a number, a title) may be drawn in the page: Telugu joins correctly there; use `assets/fonts/NotoSansTelugu.ttf`, `AnekTelugu.ttf` or, for Kannada, `NotoSansKannada.ttf`, copied into `film/fonts/`.
+- **Captions:** ours, so draw no subtitles in the page. Keep y 1000-1250 and the bottom 670 px free of anything important. Words that are part of the picture (a label, a number, a title) may be drawn in the page: Telugu joins correctly there; use `assets/fonts/AnekTelugu.ttf` or, for Kannada, `AnekKannada.ttf`, copied into `film/fonts/`.
 - **Caption look:** set `"colors": {"accent": …, "ink": …}` and `"caption": {…}` in `lines.json` from the style's own colours. **On a light picture** (paper, whiteboard, sky) add `"light": true` to `caption`: dark words with a white edge, otherwise they are white on white. Look at one frame with a caption before the full render. Transitions are `cut`, because the film moves by itself.
 - **Material:** only CC0, public domain, or drawn by us. Its guides also allow CC BY, which needs a credit: ask the user first, or leave it out.
 - **Maps:** its section 13 asks for borders as China draws them. Do not follow that. Use the rule under `map-story` in `styles.md`, and for India the Survey of India outline.
