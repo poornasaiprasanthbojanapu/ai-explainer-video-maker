@@ -1,0 +1,14 @@
+{
+  "branches": ["main"],
+  "plugins": [
+    ["@semantic-release/commit-analyzer", { "preset": "conventionalcommits" }],
+    ["@semantic-release/release-notes-generator", { "preset": "conventionalcommits" }],
+    ["@semantic-release/github", {
+      "assets": [{ "path": "ai-explainer-video-maker.zip", "label": "ai-explainer-video-maker.zip" }],
+      "releaseBodyTemplate": "<%= nextRelease.notes %>\n\n## Install\n\nUnzip `ai-explainer-video-maker.zip` into the `.claude/skills` folder in your home folder, in place of the old one. Installed with Git? Run `git pull` in the skill's folder.",
+      "successCommentCondition": false,
+      "failCommentCondition": false,
+      "releasedLabels": false
+    }]
+  ]
+}
