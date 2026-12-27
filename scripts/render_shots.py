@@ -14,6 +14,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(KIT))
 from places import copy_fonts, load, REMOTION_WORK as WORK, blender, browser, tool
 
+# Every shot has another entry file, so Remotion would clear the one shared cache each time, and two shots at once would stop each other.
+NO_CACHE = "--bundle-cache=false"
 REMOTION = KIT.parent / "assets/remotion"
 ENTRY = """import React from "react";
 import {{ Composition, registerRoot }} from "remotion";
@@ -74,6 +76,7 @@ def remotion_setup():
         print("Installing Remotion (first time only)...", flush=True)
         (WORK / "package.json").write_text(want)
         subprocess.run([tool("npm"), "install", "--no-audit", "--no-fund", "--loglevel=error"], cwd=WORK, check=True)
+    shutil.rmtree(WORK / "node_modules/.cache/webpack", ignore_errors=True)      # left by an older version of this skill
 
 
 def remotion(root, s, fps, mode, frames, clip):
@@ -88,13 +91,11 @@ def remotion(root, s, fps, mode, frames, clip):
     (src / "entry.tsx").write_text(ENTRY.format(id=s["id"], fps=fps, frames=s["frames"]))
     out = frames / "shot.mp4"
     cmd = [tool("npx"), "remotion", "render", str(src / "entry.tsx"), "shot", str(out), "--codec=h264", "--crf=14", "--muted",
-           "--color-space=bt709", "--pixel-format=yuv420p", f"--scale={dict(final=1, uhd=2).get(mode, 0.5)}", "--log=error"]
+           "--color-space=bt709", "--pixel-format=yuv420p", NO_CACHE, f"--scale={dict(final=1, uhd=2).get(mode, 0.5)}", "--log=error"]
     shell = browser()
     if shell:
         cmd.append(f"--browser-executable={shell}")
     r = subprocess.run(cmd, cwd=WORK, capture_output=True, text=True)
-    if r.returncode and "ENOENT" in r.stderr + r.stdout and "webpack" in r.stderr + r.stdout:
-        r = subprocess.run(cmd, cwd=WORK, capture_output=True, text=True)   # two shots cleared the shared cache at once
     (frames / "log.txt").write_text(r.stdout + r.stderr)
     if r.returncode:
         return "\n".join((r.stdout + r.stderr).strip().splitlines()[-15:])

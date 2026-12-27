@@ -12,7 +12,7 @@ KIT = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(KIT))
 from places import exports, font_css, language, load, REMOTION_WORK as WORK, blender, browser, tool
-from render_shots import REMOTION, remotion_setup
+from render_shots import NO_CACHE, REMOTION, remotion_setup
 
 SIZES = {"short": (1080, 1920), "wide": (1920, 1080)}
 # Text must stay inside: left, top, right, bottom. short: the profile grid shows only the middle 3:4, and titles cover the bottom.
@@ -66,7 +66,7 @@ def art(root, name, size, out):
                 shutil.copytree(d, src / "art", dirs_exist_ok=True)
         (src / "entry.tsx").write_text(ENTRY.format(name=file.stem, w=w, h=h))
         shell = browser()
-        run([tool("npx"), "remotion", "still", src / "entry.tsx", "art", png, "--scale=2", "--log=error",
+        run([tool("npx"), "remotion", "still", src / "entry.tsx", "art", png, "--scale=2", NO_CACHE, "--log=error",
              *([f"--browser-executable={shell}"] if shell else [])], cwd=WORK)
         return png
     tmp = out / f"tmp-{file.stem}-{size}"
