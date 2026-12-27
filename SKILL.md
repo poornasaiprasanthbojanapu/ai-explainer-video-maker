@@ -314,6 +314,8 @@ python3 $K/build_edit.py Projects/<slug>
 python3 $K/make_video.py Projects/<slug>       # checks captions and layout, then draws render.mp4. A few minutes: run it in the background
 ```
 
+If it says `LOOK`, take a full-size frame of the video at each of those seconds and judge by eye whether the words read easily; change the colour or place if not.
+
 The style brings its own font, colours, caption behaviour, label and transitions. Fields for a line in `lines.json`:
 
 | Field | Meaning |

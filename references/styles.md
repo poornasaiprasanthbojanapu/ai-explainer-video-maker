@@ -54,7 +54,7 @@ Take the *style* only: no footage, characters, logos, names or script lines from
 
 - **Picture:** `toon()` paint, `outline()` ink lines, `toon_view()` flat light. Plain wall, wooden table or green cutting mat. Parts in
   three or four clear colours, tubes and wires each a different colour.
-- **Tell it as steps:** one action per shot, hands not needed: parts fly in, snap, glue, fill. Sound on every snap (`pop`, `click`).
+- **Tell it as steps:** one action per shot, hands not needed: parts fly in, snap, glue, fill. Sound on every snap (`pop-medium-in`, `cartoon-pop`).
 - **Dark turn:** if the result is light, dim the room for the payoff.
 - **Pay-off:** the finished thing working, held 3 s or more, with a burst of stars or bubbles and one shouted label.
 - **Safety:** say so on screen when a step needs an adult, heat, mains power or a blade.
