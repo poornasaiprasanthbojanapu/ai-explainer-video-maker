@@ -16,6 +16,7 @@ import places
 LINES = {"en": ["This bridge lifts by itself!", "But how does it work?"],
          "te": ["ఈ బ్రిడ్జి పైకి లేస్తుంది!", "కానీ ఇది ఎలా పనిచేస్తుంది?"],
          "kn": ["ಈ ಸೇತುವೆ ಮೇಲಕ್ಕೆ ಏಳುತ್ತದೆ!", "ಆದರೆ ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ?"]}
+FOLDER = {"en": "English", "te": "Telugu", "kn": "Kannada"}
 TSX = 'import React from "react";\nimport { Stage, Count } from "./kit";\nexport default () => <Stage><Count to={100} /></Stage>;\n'
 PY = 'from bl_kit import *\ns = setup()\nsky(); sun()\nbox((4, 2, 1), (0, 0, 3), mat("#E5383B"))\ncamera([(1, (30, -46, 10), (0, 0, 6), 35), (s.frame_end, (24, -38, 16), (0, 0, 9), 35)])\nfinish()\n'
 bad = []
@@ -231,13 +232,13 @@ def videos(root, a, langs):
         script("build_edit", p)
         script("make_video", p)
         script("finish", p)
-        expect(f"{lang} video is in Exports", (root / f"Exports/{p.name}/{p.name}.mp4").exists())
+        expect(f"{lang} video is in Exports", (root / f"Exports/{FOLDER[lang]}/{p.name}/{p.name}.mp4").exists())
         (p / "thumb").mkdir()
         write(p / "thumb/thumbs.json", {"thumbs": [{"id": "a", "art": "s02@0.5", "lines": LINES[lang][0].split()[:2]}]})
         script("thumbnail", p)
         script("thumbnail", p, "--export", "a")
         script("handover", p, fails="to finish")            # the texts are not there yet
-        out, words = root / f"Exports/{p.name}", LINES[lang][1]
+        out, words = root / f"Exports/{FOLDER[lang]}/{p.name}", LINES[lang][1]
         (out / f"{p.name}-youtube.txt").write_text(f"TITLE\n{words}\n\nDESCRIPTION\n{words}\n\n#one #two #{LINES[lang][0].split()[1]}\n\nTAGS\nbridge, lift\n", encoding="utf-8")
         (out / f"{p.name}-instagram.txt").write_text(f"{words}\n\n#one #two #{LINES[lang][0].split()[1]}\n", encoding="utf-8")
         script("handover", p)

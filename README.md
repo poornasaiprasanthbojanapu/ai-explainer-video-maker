@@ -63,7 +63,7 @@ AI Video Editor/
 ├── Scripts/        the script of each video, with its sources
 ├── Projects/       working files
 ├── Rules/          what you asked it to remember, such as your voice
-└── Exports/        your finished videos
+└── Exports/        your finished videos, in Telugu, Kannada and English folders
 ```
 
 **Only if you have things of your own,** make these folders too, with exactly these names:
@@ -96,9 +96,9 @@ If the command does not show up, close Claude Code and open it again.
 
 ### Step 5: Take your video
 
-Everything is in **AI Video Editor → Exports**, in a folder of its own.
+Everything is in **AI Video Editor → Exports**, in the folder of its language (Telugu, Kannada or English), and there in a folder of its own.
 
-<p align="center"><img src="docs/images/step-5-exports.jpg" alt="The finished video, thumbnail, Instagram cover and texts in Exports" width="640"></p>
+<p align="center"><img src="docs/images/step-5-exports.jpg" alt="The finished video, thumbnail, Instagram cover and texts in Exports, Telugu, and the folder of the video" width="640"></p>
 
 **Next video?** Do only steps 3 and 4 again, in the same folder.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""render.mp4 -> loudness-matched Exports/<slug>/<slug>.mp4, technical checks and review.png.
+"""render.mp4 -> loudness-matched Exports/<Language>/<slug>/<slug>.mp4, technical checks and review.png.
 
 Usage: finish.py PROJECT [--exports DIR]
 """
@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from places import load
+from places import exports, load
 
 
 def run(*c):
@@ -30,11 +30,11 @@ def main():
     src, t = root / "render.mp4", load(root / "timing.json")
     if not src.exists():
         sys.exit(f"{src} is not there. Run make_video.py first.")
-    exports = a.exports or root.parent.parent / "Exports" / root.name      # every video has its own folder
-    exports.mkdir(parents=True, exist_ok=True)
-    out, n = exports / f"{root.name}.mp4", 2
+    out_dir = a.exports or exports(root)      # every language has its own folder, and in it every video
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out, n = out_dir / f"{root.name}.mp4", 2
     while out.exists():
-        out, n = exports / f"{root.name}-v{n}.mp4", n + 1
+        out, n = out_dir / f"{root.name}-v{n}.mp4", n + 1
     m = loud(src)
     run("ffmpeg", "-v", "error", "-i", src, "-c:v", "copy", "-af",
         f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"

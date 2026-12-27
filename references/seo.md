@@ -46,7 +46,7 @@ pin. If the channel is new, suggest a day and time as a guess, and the "When you
 - Count the characters. Read the title as it is cut at 40.
 - No other channel's name, no unrelated trend.
 
-**Always make both, YouTube and Instagram, for every video.** Save in `Exports/<slug>/`:
+**Always make both, YouTube and Instagram, for every video.** Save in `Exports/<Language>/<slug>/`:
 
 - `<slug>-youtube.txt`, ready to paste: `TITLE`, `DESCRIPTION` (hashtags at its end), `TAGS` and `PINNED COMMENT`, each word alone on a line with its text below.
 - `<slug>-instagram.txt`, ready to paste: only the caption, its hashtags as the last line (see "The Instagram caption" below).
@@ -78,4 +78,4 @@ If the skill `ig-caption` (part of github.com/Jakeschincariol/instagram-agent-sk
 people comment a keyword does not suit a fact video; a real question does. If it is not there, the writer chosen for YouTube writes the caption, with
 this table as the brief.
 
-Save it as `Exports/<slug>/<slug>-instagram.txt`. The cover is made by `thumbnail.py --export`: `<slug>-instagram-cover.jpg`.
+Save it as `Exports/<Language>/<slug>/<slug>-instagram.txt`. The cover is made by `thumbnail.py --export`: `<slug>-instagram-cover.jpg`.

@@ -82,6 +82,13 @@ def language(text):
     return max(n, key=n.get) if any(n.values()) else "en"
 
 
+def exports(root):
+    """Where a video's finished files go: Exports/<Telugu, Kannada or English>/<name of the project>."""
+    root = Path(root).resolve()
+    said = " ".join(l["text"] for l in load(root / "lines.json")["lines"])
+    return root.parent.parent / "Exports" / {"te": "Telugu", "kn": "Kannada", "en": "English"}[language(said)] / root.name
+
+
 def load(path):
     """Read a JSON file that Claude or the user wrote, and say plainly what is wrong with it."""
     try:

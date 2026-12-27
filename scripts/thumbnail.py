@@ -2,7 +2,7 @@
 """Draw thumbnails and covers from Projects/<slug>/thumb/thumbs.json. How to design them: references/thumbnail.md
 
 Usage: thumbnail.py PROJECT [--only a,b]          drafts to thumb/out/, with preview.jpg at phone size
-       thumbnail.py PROJECT --export a            the chosen one, full size and under 2 MB, to Exports/<slug>/
+       thumbnail.py PROJECT --export a            the chosen one, full size and under 2 MB, to Exports/<Language>/<slug>/
 """
 import argparse, hashlib, html, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +11,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(KIT))
-from places import font_css, language, load, REMOTION_WORK as WORK, blender, browser, tool
+from places import exports, font_css, language, load, REMOTION_WORK as WORK, blender, browser, tool
 from render_shots import REMOTION, remotion_setup
 
 SIZES = {"short": (1080, 1920), "wide": (1920, 1080)}
@@ -247,7 +247,7 @@ def main():
         bad = check(t, rep, size)
         print(f"{t['id']}: " + ("ok" if not bad else "LOOK\n  - " + "\n  - ".join(bad)))
         if a.export:
-            dest = root.parent.parent / "Exports" / root.name
+            dest = exports(root)
             dest.mkdir(parents=True, exist_ok=True)
             n, jpg = 2, dest / f"{root.name}-thumb-{t['id']}.jpg"
             while jpg.exists():

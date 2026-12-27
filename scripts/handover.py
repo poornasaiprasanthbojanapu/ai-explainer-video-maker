@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is everything for YouTube and Instagram in Exports/<slug>/? Run it last, before telling the user that the video is done.
+"""Is everything for YouTube and Instagram in Exports/<Language>/<slug>/? Run it last, before telling the user that the video is done.
 
 Usage: handover.py PROJECT
 Looks for: the video, the thumbnail, the Instagram cover, <slug>-youtube.txt and <slug>-instagram.txt (both ready to paste).
@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import places  # noqa: F401  (reads files as UTF-8 on Windows too)
+import places  # also reads files as UTF-8 on Windows
 
 TAG = re.compile(r"(?<!\w)#[^\s#]+")
 
@@ -44,7 +44,7 @@ def main():
     if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
         sys.exit(__doc__)
     root = Path(sys.argv[1]).resolve()
-    out, slug, bad = root.parent.parent / "Exports" / root.name, root.name, 0
+    out, slug, bad = places.exports(root), root.name, 0
     rows = [("Video", list(out.glob(f"{slug}*.mp4")), None), ("Thumbnail", list(out.glob(f"{slug}-thumb-*.jpg")), None),
             ("Instagram cover", list(out.glob(f"{slug}-instagram-cover*.jpg")), None),
             ("YouTube title, description, tags", list(out.glob(f"{slug}-youtube.txt")), youtube),

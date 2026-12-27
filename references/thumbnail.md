@@ -117,7 +117,7 @@ Put the pictures and `thumbs.json` in `Projects/<slug>/thumb/`. `"art"` is one o
 
 ```bash
 python3 $K/thumbnail.py Projects/<slug>              # drafts and thumb/out/preview.jpg
-python3 $K/thumbnail.py Projects/<slug> --export a   # the chosen one to Exports/<slug>/, under 2 MB
+python3 $K/thumbnail.py Projects/<slug> --export a   # the chosen one to Exports/<Language>/<slug>/, under 2 MB
 ```
 
 **Look before the user does.** Fix every LOOK line, then open `preview.jpg` and each full picture. In the small phone version: can you read it and name the object? Are the letters
