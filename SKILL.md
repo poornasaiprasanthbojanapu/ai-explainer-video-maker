@@ -132,7 +132,7 @@ python3 $K/setup_tools.py --yes    # installs that list, only after the user's y
 ```
 
 Show the user the list in plain words and ask once: "These are missing: ... Install them now?" On a yes run the second command (in the background; Blender alone is about 400 MB), then the check again.
-Lines marked `BY HAND` need the computer's password or a window of their own: see the note below. **On Windows** write `python` instead of `python3` in every command here (or `py`, whichever answers `--version` with 3.10 or newer). **On a Mac** the built-in Python is often older than 3.10: then `brew install python`, or python.org. On an Intel Mac and on Linux with an ARM processor there is no ready Blender 5: recommend only styles not made with Blender (5, 7, 11 to 14, Lemo-Opuscar). Do not trouble them with `OPTIONAL` ones, which never stop a video. If skills for
+Lines marked `BY HAND` need the computer's password or a window of their own: see the note below. **On Windows** write `python` instead of `python3` in every command here (or `py`, whichever answers `--version` with 3.10 or newer). **On a Mac** the built-in Python is often older than 3.10: then `brew install python`, or python.org. On an Intel Mac and on Linux with an ARM processor there is no ready Blender 5: recommend only styles not made with Blender (5, 7, 11 to 14, 18 to 30, Lemo-Opuscar). Do not trouble them with `OPTIONAL` ones, which never stop a video. If skills for
 Blender (such as blender-agent-skills) or Remotion (`remotion-best-practices`) are installed, use them for harder shots, but keep this skill's kits and style:
 
 | If missing | Use instead |
@@ -245,7 +245,7 @@ connector nor a saved key, recommend number 2, saying that it is free and needs 
    - *Online:* the Edge voice of their language, a man's or a woman's: no account, no key, no credits. Say in a line that it needs internet, that the text goes to
      Microsoft, and that it is an unofficial way in, so for a channel that earns money they should check the terms or use another choice.
    - *Open source:* Piper. The text stays on this computer. Before the first time, name the voice, say that it downloads about 100-150 MB, and wait for a yes. Say also that it sounds
-     plainer, and about the credit line in the table below.
+     plainer, and that the Telugu and Kannada voices ask for a credit line (see the notes below the table).
 3. **A voice service I pay for.** Then ask which: **ElevenLabs** or **Cartesia**. Ask in plain chat: "Please paste the voice ID."
    - *ElevenLabs:* elevenlabs.io, Voices, the three dots beside the voice, Copy voice ID. An ID is about 20 letters and digits. If they have none, show three fitting voices
      from `creative_list_voices` with their preview links.

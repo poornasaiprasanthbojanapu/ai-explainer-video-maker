@@ -13,13 +13,17 @@ A free skill for <a href="https://claude.com/claude-code">Claude Code</a>. No ed
 <p align="center"><img src="docs/images/demo.gif" alt="Three videos made with this skill: how a train changes tracks, why a phone dies in the cold, and the same story on a whiteboard" width="720"><br>
 <sub>Parts of three videos made with this skill. The real ones are 1080 × 1920, with voice and sound.</sub></p>
 
+<p align="center"><a href="#start-here">Install</a> · <a href="#in-your-language">తెలుగు / ಕನ್ನಡ</a> · <a href="#what-you-get">What you get</a> · <a href="#the-styles-30-of-our-own--99-from-lemo-opuscar">Styles</a> · <a href="#questions">Questions</a></p>
+
 ## Start here
 
 **You need these three first.** Install them once:
 
-- [Claude Code](https://claude.com/claude-code) (needs a Claude account that includes it)
+- [Claude Code](https://claude.com/claude-code) with a paid Claude plan, such as Pro or Max, or a Claude Console account. The free Claude plan does not include it
 - [Git](https://git-scm.com/downloads)
 - [Python](https://www.python.org/downloads/) 3.10 or newer
+
+Not sure if you have Git and Python? Open a terminal and type `git --version`, then `python3 --version` (on Windows `python --version`). A number means yes.
 
 You do not have to look for anything else. The skill finds out what is missing and installs it when you say **yes**.
 
@@ -146,11 +150,13 @@ flowchart TD
     class S9 done
 ```
 
+**How long does it take?** It depends on the style and your computer. Flat styles are quick to draw, 3D styles take the longest. You can do other things meanwhile.
+
 ## What you get
 
 | | |
 |---|---|
-| 🎬 **The video** | 1080 × 1920, with voice, captions, animation and sound effects |
+| 🎬 **The video** | 30, 45 or 60 seconds, upright (1080 × 1920), with voice, captions, animation and sound effects |
 | 🖼️ **A thumbnail** | You choose one of three |
 | ▶️ **For YouTube** | Title, description, hashtags and tags |
 | 📸 **For Instagram** | Caption, hashtags and a cover picture |
@@ -165,6 +171,8 @@ Every fact in the script is checked on the web first. Nothing is uploaded: you d
 You do not have to know them. The skill recommends the best one for your topic, and you can choose another.
 
 ### Our 30 styles
+
+Some of them:
 
 <p align="center"><img src="docs/images/styles.jpg" alt="Seven looks made with this skill" width="100%"></p>
 
@@ -254,11 +262,13 @@ You do not need ElevenLabs. All of these speak English, Telugu and Kannada:
 | Voice | What you need |
 |---|---|
 | Free voice, online | Nothing but internet. It uses Microsoft's Edge voices in an unofficial way, so check the terms if your channel earns money |
-| Your own recording | A phone or a microphone |
+| Your own recording | A phone or a microphone. You read the script aloud |
 | Free voice, open source ([Piper](https://github.com/OHF-Voice/piper1-gpl)) | One download of about 100-150 MB, after your yes. Then it speaks on your own computer. It sounds plainer, and the Telugu and Kannada voices ask for a credit line |
-| ElevenLabs | Your own ElevenLabs account; a paid plan if your channel earns money |
+| ElevenLabs, also with a copy (clone) of your own voice | Your own ElevenLabs account; a paid plan if your channel earns money |
 | [Cartesia](https://cartesia.ai/pricing) | Your own Cartesia account and key; a paid plan if your channel earns money |
 | Any other service, such as [Sarvam AI](https://www.sarvam.ai), [Google Cloud](https://cloud.google.com/text-to-speech) or [Azure](https://azure.microsoft.com/products/ai-services/ai-speech) | Make the sound file there and give it like your own recording |
+
+The skill tells you where to save a key. Never paste a key in the chat. Your voice and your answers stay in your own video folder: nobody else who uses this skill gets them.
 
 </details>
 
@@ -268,9 +278,10 @@ You do not need ElevenLabs. All of these speak English, Telugu and Kannada:
 | Problem | What to do |
 |---|---|
 | `/ai-explainer-video-maker` does not show up | Close Claude Code and open it again. Check that the folder `.claude/skills/ai-explainer-video-maker` has `SKILL.md` in it |
+| "git is not recognized" or "command not found: git" | Install [Git](https://git-scm.com/downloads), then open a new terminal |
 | "python3 is not found" on Windows | Use `python`. If that is missing too: `winget install Python.Python.3.13`, then open a new window |
 | A tool is still "missing" after installing | Open a new terminal and start Claude Code again |
-| No 3D styles on my computer | There is no ready Blender 5 for Intel Macs and Linux on ARM. Use the flat styles |
+| No 3D styles on my computer | There is no ready Blender 5 for Intel Macs and Linux on ARM. Use the 19 styles that say **No** under "Needs Blender", or Lemo-Opuscar |
 | The computer gets loud and slow | 3D pictures are heavy work. Choose a flat style, or let it run while you do something else |
 | A word is spoken wrongly | Say which word. It can be spelled as it sounds, only for the voice |
 
@@ -298,10 +309,16 @@ FFmpeg on Linux and Homebrew on a Mac ask for your computer's password. Then you
 <details>
 <summary><b>How do I update or remove it?</b></summary>
 
-Update:
+Update on a Mac or Linux:
 
 ```bash
 git -C ~/.claude/skills/ai-explainer-video-maker pull
+```
+
+Update on Windows (PowerShell):
+
+```powershell
+git -C "$HOME\.claude\skills\ai-explainer-video-maker" pull
 ```
 
 Remove: delete the folder `.claude/skills/ai-explainer-video-maker` in your home folder. Your videos stay.
@@ -325,7 +342,19 @@ python3 tests/test_all.py --examples  # the example shots of styles 18-30
 python3 tests/test_all.py             # everything
 ```
 
-The same tests run on Linux, macOS and Windows after every change. [`SKILL.md`](SKILL.md) is what Claude follows, `scripts/` are the tools, `references/` the guides.
+On Windows write `python` instead of `python3`. The same tests run on Linux, macOS and Windows on GitHub.
+
+| Look here | To see |
+|---|---|
+| [`SKILL.md`](SKILL.md) | What Claude follows, step by step |
+| [`scripts/`](scripts) | The tools. Each file says at the top what it does and how to run it |
+| [`references/`](references) | Guides for facts, styles, shots, thumbnails and titles |
+| [`assets/`](assets) | Fonts, sounds, base figures and the look of each style (`styles.json`) |
+| [`tests/`](tests) | One file that tries everything |
+
+One video goes through the tools in this order:
+
+`doctor.py` (are the tools there?) → `voiceover.py` (voice and timing) → `render_shots.py` (pictures) → `build_edit.py` (captions, transitions, sounds) → `make_video.py` (the whole video) → `finish.py` (loudness and checks) → `thumbnail.py` → `handover.py` (is everything in Exports?)
 
 </details>
 
