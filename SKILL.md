@@ -99,6 +99,7 @@ in English. The scripts see the language from the letters and choose the fonts b
 |---|---|---|
 | Free voices | `te-IN-MohanNeural`, `te-IN-ShrutiNeural` | `kn-IN-GaganNeural`, `kn-IN-SapnaNeural` |
 | Open-source voices | `te_IN-venkatesh-medium`, `te_IN-padmavathi-medium` | `kn_IN-google-medium` |
+| ElevenLabs voices to prefer | none set | man: Srinatha `QnERnlMSVcCo1wktWlfs`; woman: Sangamitra `MYdTqLsWF6IueSvcrO97` |
 | ElevenLabs language code | `te` | `kn` |
 | `keywords.py` | `--lang te` | `--lang kn` |
 | Hashtags | `#రైలు #telugufacts` | `#ರೈಲು #kannadafacts` |
@@ -277,7 +278,9 @@ Write `Projects/<slug>/lines.json`, one entry per shot:
 | Open source, on this computer (Piper) | `piper:te_IN-venkatesh-medium` (man), `piper:te_IN-padmavathi-medium` (woman), `piper:kn_IN-google-medium` (`"speaker"`: 0-44), `piper:en_US-ljspeech-high` (woman), with `"speed": 1.1` | `uv run --no-project --python 3.12 --with piper-tts==1.9.2 $K/voiceover.py Projects/<slug>`; `--download` the first time, after their yes |
 | The user's own recording | anything | `--audio "Raw footage/voice.wav"`; it must say exactly the script, with a short pause between lines |
 
-- Voice ids come from the user, `Rules/voice.md` or `creative_list_voices`; never type one from memory.
+- **Kannada with ElevenLabs:** prefer the two voices in the language table above, from ElevenLabs' public Voice Library: Srinatha when a man's voice is wanted, Sangamitra when a woman's is; if they did not say, ask which of the two.
+  A voice in the user's own `Rules/voice.md` still comes first. If one is refused or no longer there, take another from `creative_list_voices` and say so.
+- Voice ids come from the user, `Rules/voice.md`, the language table above or `creative_list_voices`; never type one from memory.
 - The user's own key goes in `~/.config/ai-explainer-video-maker/elevenlabs-key.txt` or `cartesia-key.txt` there, saved by them in a text editor; `doctor.py` prints the exact place. Never print it or ask for it in chat.
 - Publishing ElevenLabs audio on a monetised channel needs a paid plan at the time it is made: check the tier in `account_get_usage`. Cartesia's free plan is not for commercial use either; its paid plans are.
 - Piper voices were trained on recordings with their own licences: Telugu `venkatesh` and `padmavathi` CC BY 4.0 and Kannada `google` CC BY-SA 4.0 ask for a credit, so offer a credit line for the description; English `ljspeech` is public domain and needs none. For someone who wants no credit lines in Telugu or Kannada, suggest another voice. Look at a voice's `MODEL_CARD` before using one not named here; some are not for commercial use.
