@@ -4,7 +4,7 @@
 Usage: test_all.py [--quick] [--blender] [--keep]
 --quick: everything but drawing videos.  --blender: also one 3D shot.  --keep: leave the folder for a look
 """
-import argparse, json, subprocess, sys, tempfile
+import argparse, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
 K = Path(__file__).resolve().parent.parent / "scripts"
@@ -30,11 +30,15 @@ def script(name, *a, fails=None):
     print(f"{'PASS' if ok else 'FAIL'}  {name} {' '.join(str(x) for x in a if str(x).startswith('--'))}" + (f" refuses: {fails}" if fails else ""), flush=True)
     if not ok:
         print("      " + "\n      ".join(said.splitlines()[-15:]))
+        if os.environ.get("GITHUB_ACTIONS"):                # readable on the public page of the run
+            print(f"::error title={name}::" + "%0A".join(said.splitlines()[-25:]).replace("\r", ""))
     return said
 
 
 def expect(name, ok):
     print(f"{'PASS' if ok else 'FAIL'}  {name}", flush=True)
+    if not ok and os.environ.get("GITHUB_ACTIONS"):
+        print("::error title=expect::" + name.replace("\n", "%0A"))
     bad.extend([] if ok else [name])
 
 

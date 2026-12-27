@@ -41,21 +41,15 @@ It does not upload anything. You do that yourself, when you are happy with the v
 ## How it works
 
 ```mermaid
-flowchart LR
-    A([Your topic]) --> B[Checked script]
-    B --> C[Style]
-    C --> D[Voice]
-    D --> E[Pictures]
-    E --> F[Captions and sound]
-    F --> G([Finished video<br>and thumbnail])
-    B -.- Y1{{You say yes}}
-    D -.- Y2{{You say yes}}
-    E -.- Y3{{You say yes}}
+flowchart TD
+    A(["Your topic"]) --> B["Script, every fact checked ✋"] --> C["Style and voice ✋"] --> E["Pictures ✋"] --> F["Captions and sound"] --> G(["Finished video and thumbnail"])
     classDef ask fill:#FFD23F,stroke:#B88900,color:#0B1226
     classDef ends fill:#2ECC71,stroke:#1B8A4A,color:#0B1226
-    class Y1,Y2,Y3 ask
+    class B,C,E ask
     class A,G ends
 ```
+
+✋ = it stops here and waits for your yes.
 
 It stops and shows you the script, the voice and the pictures before the long work starts, so nothing is made that you did not want.
 
@@ -93,11 +87,11 @@ It stops and shows you the script, the voice and the pictures before the long wo
 There are **two folders**. The skill goes in the first one and you never need to open it. You work in the second one.
 
 ```mermaid
-flowchart LR
-    G([This page on GitHub]) -- "git clone, once" --> K["<b>Skill folder</b><br>.claude/skills/ai-explainer-video-maker<br>do not open it"]
-    V["<b>Your video folder</b><br>My videos<br>open this one in Claude Code"] --> C{{"/ai-explainer-video-maker"}}
-    K -. "Claude finds it by itself" .-> C
-    C --> E([Exports: your finished video])
+flowchart TD
+    G(["This page on GitHub"]) -- "git clone, once" --> K["<b>Skill folder</b><br>do not open it"]
+    V["<b>My videos</b><br>open this one in Claude Code"] --> C["Type /ai-explainer-video-maker"]
+    K -. "found by itself" .-> C
+    C --> E(["Exports: your finished video"])
     classDef open fill:#FFD23F,stroke:#B88900,color:#0B1226
     classDef done fill:#2ECC71,stroke:#1B8A4A,color:#0B1226
     class V,C open
@@ -204,22 +198,14 @@ Write to Claude in your language. The questions come in that language too, one a
 
 ```mermaid
 flowchart TD
-    S1["<b>1. Tools</b><br>Is everything installed?"] --> S2["<b>2. Topic</b><br>Topic, language, length"]
-    S2 --> S3["<b>3. Script</b><br>Written, every fact checked"]
-    S3 --> Q3{Script OK?}
-    Q3 -- change --> S3
-    Q3 -- yes --> S4["<b>4. Style</b><br>One recommended, you choose"]
-    S4 --> S5["<b>5. Voice</b><br>A short sample first"]
-    S5 --> Q5{Voice OK?}
-    Q5 -- another --> S5
-    Q5 -- yes --> S6["<b>6. Pictures</b><br>Stills of every shot"]
-    S6 --> Q6{Pictures OK?}
-    Q6 -- change --> S6
-    Q6 -- yes --> S7["<b>7. Edit</b><br>Captions, transitions, sounds"]
-    S7 --> S8["<b>8. Check</b><br>Loudness, letters, layout"]
-    S8 --> S9["<b>9. Hand over</b><br>Video, thumbnails, title, description"]
+    S1["1. Tools"] --> S2["2. Topic, language, length"] --> S3["3. Script ✋"] --> S4["4. Style ✋"] --> S5["5. Voice ✋"] --> S6["6. Pictures ✋"] --> S7["7. Captions and sounds"] --> S8["8. Checks"] --> S9["9. Your video, thumbnail and title"]
+    S3 -. "change it" .-> S3
+    S5 -. "another one" .-> S5
+    S6 -. "change it" .-> S6
     classDef ask fill:#FFD23F,stroke:#B88900,color:#0B1226
-    class Q3,Q5,Q6 ask
+    classDef done fill:#2ECC71,stroke:#1B8A4A,color:#0B1226
+    class S3,S4,S5,S6 ask
+    class S9 done
 ```
 
 | Step | What it does | What it asks you |
