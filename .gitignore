@@ -6,4 +6,3 @@ node_modules/
 *key*.txt
 .env
 Rules/
-!/video-folder/Rules/

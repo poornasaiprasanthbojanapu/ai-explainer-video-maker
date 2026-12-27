@@ -52,7 +52,7 @@ These are all the questions. Ask nothing more unless something is really unclear
 Installing something and spending many credits each need their own yes, always.
 
 `K=~/.claude/skills/ai-explainer-video-maker/scripts` in every command below (or wherever this skill's folder is). Run them from the user's video folder.
-**First time in a folder:** say which folder you will use, then `python3 $K/new_folder.py .`: it makes every folder that is missing (`Exports`, `Projects`, `Scripts`, `References`, `Raw footage`, `Audio`, `Assets`, `Rules`) and changes none that is there.
+**First time in a folder:** say which folder you will use, and suggest in a line or two where their own things go, if they have any: videos they like in `References`, their photos, clips and recordings in `Raw footage`, music in `Audio`, a logo in `Assets`. Do not make a set of empty folders: make each one only when something goes into it, with exactly these names. `Scripts`, `Projects`, `Rules` and `Exports` are filled by you.
 
 **This skill is shared between people.** Never write a name, voice ID, channel, key or preference into its files. What a user wants kept goes, with their
 yes, in `Rules/` of their own video folder: `voice.md`, `preferences.md`. Read those first, and do not ask again what they answer.

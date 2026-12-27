@@ -115,7 +115,7 @@ Windows:
 git clone https://github.com/poornasaiprasanthbojanapu/ai-explainer-video-maker.git "$HOME\.claude\skills\ai-explainer-video-maker"
 ```
 
-**3. Make a folder for your videos.** Any name and place will do. This one goes in your home folder:
+**3. Make a folder for your videos.** Any name and place will do, see [the setup we suggest](#suggested-setup). This one goes in your home folder:
 
 ```bash
 mkdir "$HOME/My videos"
@@ -142,9 +142,49 @@ If it does not show up, close Claude Code and open it again.
 
 **6. Let it check your computer.** It tells you what is missing. Say **yes** and it installs that. This is only the first time, and it can take a while.
 
-**7. Answer the questions.** The first one is the topic of your video. It also makes [all the folders](#your-folders) for you.
+**7. Answer the questions.** The first one is the topic of your video. Your finished video lands in the `Exports` folder.
 
 **For your next video,** do only steps 4 and 5 again, in the same folder.
+
+### Suggested setup
+
+One folder for all your videos works best: your voice and wishes are then remembered from one video to the next. We suggest this inside it:
+
+```text
+My videos/
+├── References/       before you start: videos whose look you like
+├── Raw footage/      before you start: your own photos, clips and voice recordings
+├── Audio/            before you start: your own music, if you want any
+├── Assets/           before you start: your logo and pictures you use often
+│
+├── Scripts/          filled by the skill: each script, with its facts and sources
+├── Projects/         filled by the skill: the working files of each video
+├── Rules/            filled by the skill: what you asked it to remember
+└── Exports/          filled by the skill: your finished videos, one folder for each
+    └── phone-in-the-cold/
+        ├── phone-in-the-cold.mp4
+        ├── phone-in-the-cold-thumb-a.jpg
+        ├── phone-in-the-cold-youtube.txt
+        ├── phone-in-the-cold-instagram.txt
+        └── phone-in-the-cold-instagram-cover.jpg
+```
+
+Want to make them all at once? Go into your video folder and run one line. Linux or Mac:
+
+```bash
+mkdir -p References "Raw footage" Audio Assets Scripts Projects Rules Exports
+```
+
+Windows:
+
+```powershell
+"References","Raw footage","Audio","Assets","Scripts","Projects","Rules","Exports" | ForEach-Object { mkdir $_ -Force }
+```
+
+- **You can skip this.** A folder that the skill needs and does not find is made when it is needed.
+- **Keep the names exactly like this,** capitals too. The skill looks for these names.
+- **Nothing of your own to add?** Leave the first four empty or out. The 396 sound effects, the fonts and the 3D base figures are inside the skill.
+- **Keep the skill folder and the video folder apart.** Updating the skill then never touches your videos.
 
 ## Use it in your language
 
@@ -220,30 +260,6 @@ flowchart TD
 | **7 Edit** | Adds captions, transitions and sound effects | |
 | **8 Check** | Checks loudness, letters and layout | Please listen once |
 | **9 Hand over** | Makes three thumbnails, the texts for YouTube and Instagram, and the Instagram cover | Which thumbnail? Who should write the title? |
-
-### Your folders
-
-**You do not have to make them.** The first time, the skill makes all of these in the folder you opened. Keep their names as they are: the skill looks for exactly these. Each has a small `about.txt` that says what it is for.
-
-```text
-My videos/
-├── Exports/          your finished videos: one folder for each, with thumbnail and title
-│   └── phone-in-the-cold/
-│       ├── phone-in-the-cold.mp4
-│       ├── phone-in-the-cold-thumb-a.jpg
-│       ├── phone-in-the-cold-youtube.txt
-│       ├── phone-in-the-cold-instagram.txt
-│       └── phone-in-the-cold-instagram-cover.jpg
-├── Projects/         the working files of each video
-├── Scripts/          each script, with its facts and sources
-├── References/       put videos here whose look you like
-├── Raw footage/      your own photos, clips and voice recordings
-├── Audio/            your own music, if you want any
-├── Assets/           your logo and other pictures you use often
-└── Rules/            what you asked it to remember, such as your voice
-```
-
-The 396 sound effects, the fonts and the 3D base figures are inside the skill, so they come along when you download it.
 
 ## The styles
 

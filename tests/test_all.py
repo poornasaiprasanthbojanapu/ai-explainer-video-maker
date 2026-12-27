@@ -79,9 +79,6 @@ def main():
     expect("doctor answers", "This computer" in subprocess.run([sys.executable, str(K / "doctor.py")], capture_output=True, text=True).stdout)
     expect("setup_tools answers", "This computer" in subprocess.run([sys.executable, str(K / "setup_tools.py")], capture_output=True, text=True).stdout)
     script("sounds", "train")
-    script("new_folder", root)
-    script("new_folder", root)                          # again: nothing may change
-    expect("all folders are made", all((root / x / "about.txt").exists() for x in ("Exports", "Projects", "Scripts", "References", "Raw footage", "Audio", "Assets", "Rules")))
     script("references", root)
 
     p = project(root, "te", "cutaway-world")
