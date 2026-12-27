@@ -99,7 +99,7 @@ in English. The scripts see the language from the letters and choose the fonts b
 | ElevenLabs language code | `te` | `kn` |
 | `keywords.py` | `--lang te` | `--lang kn` |
 | Hashtags | `#రైలు #telugufacts` | `#ರೈಲು #kannadafacts` |
-| Thumbnail fonts | Anek Telugu and the others | The same names in `thumbs.json`; the Kannada sister font is taken, from the internet |
+| Thumbnail fonts | Anek Telugu and the others | The same names in `thumbs.json`; Anek Kannada (SemiBold 600, Bold 700, ExtraBold 800) comes with the skill; the other sister fonts load from the internet |
 
 Have a Kannada or Telugu speaker listen once before it is published: a machine voice can say a word wrongly.
 

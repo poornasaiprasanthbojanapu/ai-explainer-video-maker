@@ -84,7 +84,7 @@ def ytdlp():
 def parts():
     """Files of this skill that a video or thumbnail cannot do without."""
     root = places.SKILL
-    lost = [f for f in ("assets/fonts/NotoSansTelugu.ttf", "assets/fonts/AnekTelugu.ttf", "assets/fonts/NotoSansKannada.ttf", "assets/models/heads.npz", "assets/models/bodies.npz", "assets/styles.json", "assets/sfx/sounds.json",
+    lost = [f for f in ("assets/fonts/NotoSansTelugu.ttf", "assets/fonts/AnekTelugu.ttf", "assets/fonts/AnekKannada.ttf", "assets/fonts/NotoSansKannada.ttf", "assets/models/heads.npz", "assets/models/bodies.npz", "assets/styles.json", "assets/sfx/sounds.json",
                         "scripts/bl_kit.py", "references/sculpt.py", "references/star.py", "references/animals.py", "references/sets.py") if not (root / f).exists()]
     return not lost, "fonts, characters and places come with the skill" if not lost else "missing: " + ", ".join(lost), "Copy the skill folder again, whole"
 

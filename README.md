@@ -323,7 +323,7 @@ The skill itself is [MIT](LICENSE). What comes with it from others keeps its own
 
 | Part | Licence |
 |---|---|
-| `assets/fonts/`: Noto Sans Telugu, Noto Sans Kannada, Anek Telugu | SIL Open Font License, texts beside them |
+| `assets/fonts/`: Noto Sans Telugu, Noto Sans Kannada, Anek Telugu, Anek Kannada | SIL Open Font License, texts beside them |
 | `assets/sfx/`: sound effects | CC0 or public domain, see [`assets/sfx/LICENSE.md`](assets/sfx/LICENSE.md) |
 | `assets/models/`: base figures by Blender Studio | CC0, see [`assets/models/README.md`](assets/models/README.md) |
 | `references/iart/`: guides by iart.ai | MIT, see [`references/iart/LICENSE`](references/iart/LICENSE) |

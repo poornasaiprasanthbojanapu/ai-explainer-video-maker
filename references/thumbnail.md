@@ -72,7 +72,7 @@ Say it as people talk. Curiosity, not fear or lies: the video must answer exactl
 
 ## Telugu fonts
 
-For Kannada use the same names: `anek` and `block` become Anek Kannada, `baloo` Baloo Tamma 2, `serif` Noto Serif Kannada, `brush` Akaya Kanadaka, `noto` Noto Sans Kannada; `square` and `ramabhadra` take the nearest one.
+For Kannada use the same names: `anek` and `block` become Anek Kannada (it comes with the skill, with the same weights: SemiBold 600, Bold 700, ExtraBold 800), `baloo` Baloo Tamma 2, `serif` Noto Serif Kannada, `brush` Akaya Kanadaka, `noto` Noto Sans Kannada; `square` and `ramabhadra` take the nearest one.
 
 Looked at in December 2026: 60 thumbnails of much-watched Telugu fact, health, business and tech videos from 35 channels. The look that came back most is tall, square and very
 heavy, in yellow and white with a thick black outline and a black fade under it; one line small, one line huge. Next come round heavy sans letters, then a black title on a

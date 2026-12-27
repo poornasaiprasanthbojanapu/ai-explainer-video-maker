@@ -26,7 +26,7 @@ FONTS = {"block": ("Anek Telugu", 800, 1.3, "Anek Telugu", 0.018, 1.32, 80, 1), 
 # The nearest Kannada family for each. The first four are sisters of the Telugu ones, by the same makers.
 KANNADA = {"Anek Telugu": "Anek Kannada", "Baloo Tammudu 2": "Baloo Tamma 2", "Noto Serif Telugu": "Noto Serif Kannada", "Akaya Telivigala": "Akaya Kanadaka",
            "Noto Sans Telugu": "Noto Sans Kannada", "Dhurjati": "Anek Kannada", "Ramabhadra": "Baloo Tamma 2"}
-WEB_KN = ("https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,100..800&family=Baloo+Tamma+2:wght@400..800&family=Noto+Serif+Kannada:wght@900"
+WEB_KN = ("https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400..800&family=Noto+Serif+Kannada:wght@900"
           "&family=Akaya+Kanadaka&family=Noto+Sans+Kannada:wght@900&family=Archivo+Black&family=Playfair+Display:wght@900&display=block")
 WEB = ("https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400..800"
        "&family=Ramabhadra&family=Dhurjati&family=Akaya+Telivigala&family=Noto+Sans+Telugu:wght@900&family=Archivo+Black&family=Playfair+Display:wght@900&family=Noto+Serif+Telugu:wght@900&display=block")
@@ -157,6 +157,7 @@ def page(t, picture, size):
     kick = f'<div class="kick"><b>{html.escape(t["kicker"])}</b></div>' if t.get("kicker") else ""
     return f"""<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="{WEB_KN if kn else WEB}"><style>
 @font-face {{ font-family: "Anek Telugu"; src: url("{(FONT.parent / "AnekTelugu.ttf").as_uri()}"); font-weight: 100 800; font-stretch: 75% 125%; }}
+@font-face {{ font-family: "Anek Kannada"; src: url("{(FONT.parent / "AnekKannada.ttf").as_uri()}"); font-weight: 100 800; font-stretch: 75% 125%; }}
 @font-face {{ font-family: Fallback; src: url("{FONT.as_uri()}"); font-weight: 100 900; }}
 @font-face {{ font-family: FallbackKn; src: url("{FACES["kannada.ttf"].as_uri()}"); font-weight: 400 700; }}
 * {{ box-sizing: border-box; }} body {{ margin: 0; width: {w}px; height: {h}px; overflow: hidden; position: relative; background: {ink}; font-family: "{latin}", "{fam}", Fallback, FallbackKn, sans-serif; font-weight: {weight}; font-stretch: {stretch}%; }} .la {{ font-size: {small}em; }}
