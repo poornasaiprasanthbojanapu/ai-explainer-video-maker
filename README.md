@@ -247,6 +247,19 @@ The skill is free, and a whole video can be made with the free voice. Only two t
 </details>
 
 <details>
+<summary><b>Do I need ElevenLabs?</b></summary>
+
+No. When it asks whose voice to use, choose one of these:
+
+| Voice | What you need |
+|---|---|
+| Free voice in English, Telugu or Kannada | Nothing but internet. It uses Microsoft's Edge voices in an unofficial way, so check the terms if your channel earns money |
+| Your own recording | A phone or a microphone |
+| ElevenLabs | Your own ElevenLabs account |
+
+</details>
+
+<details>
 <summary><b>Something does not work</b></summary>
 
 | Problem | What to do |

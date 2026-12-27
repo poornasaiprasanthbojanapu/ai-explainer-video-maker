@@ -39,7 +39,7 @@ These are all the questions. Ask nothing more unless something is really unclear
 | 3 Look | Our styles or Lemo-Opuscar? | First say the one best style for the topic out of all of them, and why; then Our 30 styles / Lemo-Opuscar: 99 styles |
 | | *(only if they choose Lemo-Opuscar and it is not there)* Install it, about 400 MB? | Yes / Not now |
 | | Which style? | The recommended one, the two next best, or any other |
-| 4 Voice | Whose voice? | You choose / My ElevenLabs voice / I will record it |
+| 4 Voice | Whose voice? | You choose / Free voice, no account / My ElevenLabs voice / I will record it |
 | | *(only for their ElevenLabs voice)* Voice ID? | `[AbC123xYz456DeF789Gh]` |
 | | Is this voice OK? | Yes / Another one |
 | | *(only after a new voice is approved)* Remember this voice for the next videos? | Yes / No |
@@ -233,7 +233,8 @@ tool (a Remotion chart in a Blender video) if it keeps the style's colours. Run 
 
 ## 4. Voice, which sets the timing
 
-Ask with `AskUserQuestion`, "Whose voice should tell it?", with number 2 first as the recommended one:
+Ask with `AskUserQuestion`, "Whose voice should tell it?", with number 2 first as the recommended one. **Nobody needs ElevenLabs:** if there is neither its
+connector nor a saved key, leave out number 1 and recommend number 4, saying that it is free and needs no account:
 
 1. **My ElevenLabs voice.** Then ask in plain chat: "Please paste the voice ID." Tell them where it is: elevenlabs.io, Voices, the
    three dots beside the voice, Copy voice ID. An ID is about 20 letters
@@ -243,11 +244,13 @@ Ask with `AskUserQuestion`, "Whose voice should tell it?", with number 2 first a
    which and why. If ElevenLabs is
    not available or credits are short, use the free Edge voice and say so.
 3. **My own voice.** Ask for the recording in `Raw footage/`, and give them the script one line per paragraph to read from.
+4. **Free voice.** The Edge voice of their language, a man's or a woman's: no account, no key, no credits. Say in a line that it needs internet, that the text goes to
+   Microsoft, and that it is an unofficial way in, so for a channel that earns money they should check the terms or use number 1 or 3.
 
 When `Rules/voice.md` names a voice for this language, offer it first: "Same voice as last time? <name>". After a voice is approved, offer to save its name, ID and
 language there.
 
-For 1 and 2, make a sample of the first two lines only and get a yes before voicing the whole script: each new text costs credits, and a wrong ID or a
+For 1, 2 and 4, make a sample of the first two lines only and get a yes before voicing the whole script: each new ElevenLabs text costs credits, and a wrong ID or a
 voice that speaks the language badly shows up here.
 
 Write `Projects/<slug>/lines.json`, one entry per shot:
