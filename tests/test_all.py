@@ -57,7 +57,7 @@ def project(root, lang, style, **more):
     p = root / "Projects" / f"{lang}-{style.replace(':', '-')}"
     (p / "shots").mkdir(parents=True)
     write(p / "lines.json", {"style": style, "lines": [
-        {"id": f"s0{i + 1}", "text": x, "hi": [x.split()[1]], "label": "660", "label_xy": [500, 700], "title": x.split()[0] if style != "real-footage" else "", "sfx": ["pop"][:i]} for i, x in enumerate(LINES[lang])], **more})
+        {"id": f"s0{i + 1}", "text": x, "hi": [x.split()[1]], "label": "660", "label_xy": [500, 700], "title": x.split()[0] if style != "real-footage" else "", "sfx": ["pop-medium-in"][:i]} for i, x in enumerate(LINES[lang])], **more})
     ff("-f", "lavfi", "-i", "sine=300:d=1.6", "-f", "lavfi", "-i", "anullsrc=d=0.5", "-f", "lavfi", "-i", "sine=350:d=1.6", "-filter_complex", "concat=n=3:v=0:a=1", p / "own.wav")
     script("voiceover", p, "--audio", p / "own.wav")
     ff("-f", "lavfi", "-i", "testsrc2=s=1200x900:d=1", "-frames:v", 1, p / "shots/s01.jpg")

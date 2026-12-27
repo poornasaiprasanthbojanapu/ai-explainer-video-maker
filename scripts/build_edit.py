@@ -12,7 +12,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from places import FONTS, INDIC, JOIN, language, load
-from sounds import find
+from sounds import data as sound_list, find
 
 HERE = Path(__file__).resolve().parent
 STYLES = HERE.parent / "assets/styles.json"
@@ -307,7 +307,8 @@ def main():
             x = {"at": s.get("sfx_at", 0), "vol": s.get("sfx_vol")} | (x if isinstance(x, dict) else {"name": x})
             f, know = find(x["name"], root.resolve().parent.parent)
             if not f:
-                sys.exit(f"No sound effect {x['name']}. Look for one with: sounds.py <word>")
+                near = [n for n in sound_list() if x["name"].split("-")[0] in n][:5]
+                sys.exit(f"No sound effect {x['name']}. " + (f"Close to it: {', '.join(near)}. " if near else "") + "Look for one with: sounds.py <word>")
             own = "" if know else "-" + hashlib.sha1(x["name"].encode()).hexdigest()[:6]      # two folders may each hold a "pop"
             name = "sfx-" + "".join(c if c.isascii() and c.isalnum() else "-" for c in Path(x["name"]).stem) + own + f.suffix.lower()
             shutil.copy(f, edit / f"assets/{name}")

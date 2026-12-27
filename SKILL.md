@@ -239,7 +239,7 @@ Write `Projects/<slug>/lines.json`, one entry per shot:
 ```json
 {"style": "cutaway-world", "voice": "elevenlabs:<voice id>",
  "lines": [
-  {"id": "s01", "text": "660 టన్నుల బ్రిడ్జి, గాల్లోకి లేస్తోంది!", "hi": ["660"], "label": "660 టన్నులు", "sfx": "impact-bass-1"}]}
+  {"id": "s01", "text": "660 టన్నుల బ్రిడ్జి, గాల్లోకి లేస్తోంది!", "hi": ["660"], "label": "660 టన్నులు", "sfx": "impact-deep-firm"}]}
 ```
 
 | Voice | `"voice"` | Command |
@@ -334,7 +334,7 @@ python3 $K/sounds.py "glass break" --more # also the user's own Assets/sounds/ f
 ```
 
 - Put one where something visibly happens: a landing, a drop, a spark, a cut. About every second shot, never two loud ones together, none over the word that matters.
-- The real thing first (a train for a train), then movement sounds. Different ones in one video; the same `pop` five times sounds cheap. Backgrounds (`rain`, `city`, `fire`) low, under a whole shot.
+- The real thing first (a train for a train), then movement sounds. Different ones in one video; the same `pop-medium-in` five times sounds cheap. Backgrounds (`rain`, `city`, `fire`) low, under a whole shot.
 - Leave `sfx_vol` out: each sound knows how low it must be under a voice. Set it (0-1) only to correct.
 - You cannot hear them. Choose by the description, and ask the user to listen once.
 - More sounds only from places whose licence needs no credit (CC0, public domain), and only where the site allows automatic downloads.
