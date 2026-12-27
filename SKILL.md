@@ -178,7 +178,7 @@ python3 $K/style_board.py .       # draws References/Style Sheet/style-sheet.jpg
 ```
 
 The thirty styles work without any reference videos. A user who wants their own look can put videos they like in `References/`. If there are new ones, follow "A new style" at the end of `references/styles.md` first. Redraw the board only when it is
-missing or something changed. Send the board with `SendUserFile` (display `render`).
+missing or something changed. Send the board with `SendUserFile` (display `render`), together with this skill's `docs/images/styles-new.jpg`, which shows styles 18 to 30.
 
 **Repeat your recommendation from this collection, with the reason.** Below that sentence, list all thirty, one short line each: number, name, best for.
 
