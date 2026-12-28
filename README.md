@@ -13,7 +13,32 @@ A free skill for <a href="https://claude.com/claude-code">Claude Code</a>. No ed
 <p align="center"><img src="docs/images/demo.gif" alt="Three videos made with this skill: how a train changes tracks, why a phone dies in the cold, and the same story on a whiteboard" width="720"><br>
 <sub>Parts of three videos made with this skill. The real ones are 1080 × 1920, with voice and sound.</sub></p>
 
-<p align="center"><a href="#start-here">Install</a> · <a href="#in-your-language">తెలుగు / ಕನ್ನಡ</a> · <a href="#what-you-get">What you get</a> · <a href="#the-styles-30-of-our-own--99-from-lemo-opuscar">Styles</a> · <a href="#questions">Questions</a></p>
+<p align="center"><a href="#the-tools-behind-it">Tools</a> · <a href="#start-here">Install</a> · <a href="#in-your-language">తెలుగు / ಕನ್ನಡ</a> · <a href="#what-you-get">What you get</a> · <a href="#the-styles-30-of-our-own--99-from-lemo-opuscar">Styles</a> · <a href="#questions">Questions</a></p>
+
+## The tools behind it
+
+<p align="center">
+  <a href="https://claude.com/claude-code"><img src="docs/images/tools/claude-code.png" alt="Claude Code: runs everything" width="196"></a>
+  <a href="https://www.blender.org"><img src="docs/images/tools/blender.png" alt="Blender: 3D shots" width="196"></a>
+  <a href="https://www.remotion.dev"><img src="docs/images/tools/remotion.png" alt="Remotion: flat animation" width="196"></a>
+  <a href="https://github.com/heygen-com/hyperframes"><img src="docs/images/tools/hyperframes.png" alt="HyperFrames: captions and the final video" width="196"></a>
+  <a href="https://ffmpeg.org"><img src="docs/images/tools/ffmpeg.png" alt="FFmpeg: video and sound" width="196"></a>
+  <a href="https://gsap.com"><img src="docs/images/tools/gsap.png" alt="GSAP: smooth movement" width="196"></a>
+  <a href="https://elevenlabs.io"><img src="docs/images/tools/elevenlabs.png" alt="ElevenLabs: voice" width="196"></a>
+  <a href="https://cartesia.ai"><img src="docs/images/tools/cartesia.png" alt="Cartesia: voice" width="196"></a>
+  <a href="https://github.com/rany2/edge-tts"><img src="docs/images/tools/edge-voices.png" alt="Edge voices: free online voice" width="196"></a>
+  <a href="https://github.com/OHF-Voice/piper1-gpl"><img src="docs/images/tools/piper.png" alt="Piper: open-source voice" width="196"></a>
+  <a href="https://github.com/Leonxlnx/earshot"><img src="docs/images/tools/earshot.png" alt="Earshot: makes sound effects" width="196"></a>
+  <a href="#licence-free-for-everyone"><img src="docs/images/tools/sound-libraries.png" alt="5 sound libraries: 8,000 free effects" width="196"></a>
+  <a href="https://github.com/lemomo-ai/lemo-opuscar"><img src="docs/images/tools/lemo-opuscar.png" alt="Lemo-Opuscar: 99 more styles" width="196"></a>
+  <a href="https://github.com/VAST-AI-Research/TripoSG"><img src="docs/images/tools/triposg.png" alt="TripoSG: picture to 3D shape" width="196"></a>
+  <a href="#licence-free-for-everyone"><img src="docs/images/tools/writing-helpers.png" alt="3 writing helpers: script, title, caption" width="196"></a>
+  <a href="https://github.com/yt-dlp/yt-dlp"><img src="docs/images/tools/yt-dlp.png" alt="yt-dlp: studies reference videos" width="196"></a>
+  <a href="https://www.python.org"><img src="docs/images/tools/python.png" alt="Python: the skill's scripts" width="196"></a>
+  <a href="https://nodejs.org"><img src="docs/images/tools/nodejs.png" alt="Node.js: runs the animation" width="196"></a>
+</p>
+
+<p align="center"><sub>One skill brings them together. You do not need them all: it checks your computer and asks before it installs anything.</sub></p>
 
 ## Start here
 
@@ -373,6 +398,7 @@ These keep their own licences:
 | `assets/sfx/`: sound effects | CC0 or public domain, see [`assets/sfx/LICENSE.md`](assets/sfx/LICENSE.md) |
 | `assets/models/`: base figures by Blender Studio | CC0, see [`assets/models/README.md`](assets/models/README.md) |
 | `docs/images/lemo-*.jpg`: pictures from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `docs/images/tools/`: logos | They belong to their owners and only show which tools are used. No partnership is meant. Edge voices, Earshot, TripoSG, the sound libraries and the writing helpers have a plain sign drawn for this page, not a logo |
 | `references/iart/`: guides by iart.ai | MIT, see [`references/iart/LICENSE`](references/iart/LICENSE) |
 
 Sound effects fetched one by one when a video needs them, all CC0 or public domain, no credit needed: [Free SFX Library](https://github.com/Robj1925/free-sfx-library), [Alvana Audio](https://github.com/seyedpouramir/alvana-audio), [SoundBook](https://github.com/krillinai/SoundBook), [foleykit](https://github.com/rudqlsdla/foleykit) and [Video Sound Effects](https://github.com/ChrisWu132/video-sound-effects). Earshot (MIT) is downloaded only after your yes; the sounds it makes need no credit.
