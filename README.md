@@ -367,7 +367,7 @@ python3 tests/test_all.py --examples  # the example shots of styles 18-30
 python3 tests/test_all.py             # everything
 ```
 
-On Windows write `python` instead of `python3`. The same tests run on Linux, macOS and Windows on GitHub.
+On Windows write `python` instead of `python3`. The same tests run on Linux, Windows and macOS on GitHub. A release waits for Linux and Windows; the Mac test runs by itself, because GitHub often has no Mac free.
 
 | Look here | To see |
 |---|---|

@@ -1,4 +1,5 @@
-# Tries the skill on Linux, Mac and Windows after every change.
+# Tries the skill on Linux and Windows after every change. The Mac has its own file, test-mac.yml:
+# GitHub often has none free for hours, and a release must not wait for that.
 name: test
 on: [push, pull_request, workflow_dispatch]
 permissions:
@@ -11,8 +12,6 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         part: ["--quick", "--video te", "--video kn", "--video en", "--examples"]
-        include:
-          - { os: macos-latest, part: "" }      # everything on one Mac: GitHub has few of them free
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -25,7 +24,6 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -q && sudo apt-get install -yq ffmpeg
-          elif [ "$RUNNER_OS" = macOS ]; then brew install ffmpeg
           else choco install ffmpeg -y --no-progress; fi
       - run: npm install -g hyperframes@0.10.74
       - run: hyperframes browser ensure

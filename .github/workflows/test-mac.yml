@@ -1,0 +1,21 @@
+# Tries the skill on a Mac after every change, all parts on one machine. A release does not wait for it (see test.yml),
+# so look here when something goes wrong only on a Mac.
+name: test on Mac
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency: { group: "mac-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: brew install ffmpeg
+      - run: npm install -g hyperframes@0.10.74
+      - run: hyperframes browser ensure
+      - run: python tests/test_all.py
