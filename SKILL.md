@@ -367,13 +367,15 @@ python3 $K/sounds.py train                # by what is seen or heard, in English
 python3 $K/sounds.py "glass break" --more # also the user's own Assets/sounds/ folder
 python3 $K/sounds.py "door creak" --online # also about 8,000 in five free libraries on the internet
 python3 $K/sounds.py --get foleykit:07f830c6 # brings that one, mostly under 1 MB, and prints its name for "sfx"
+python3 $K/sounds.py --make "footsteps on gravel" # Earshot makes it on this computer; --seconds 3 for a length
 ```
 
 - Put one where something visibly happens: a landing, a drop, a spark, a cut. About every second shot, never two loud ones together, none over the word that matters.
 - The real thing first (a train for a train), then movement sounds. Different ones in one video; the same `pop-medium-in` five times sounds cheap. Backgrounds (`rain`, `city`, `fire`) low, under a whole shot.
 - Leave `sfx_vol` out: each sound knows how low it must be under a voice. Set it (0-1) only to correct.
 - You cannot hear them. Choose by the description, and ask the user to listen once.
-- `--online` only when nothing of our own fits. Before the first `--get` of a video, say which sounds you want to download and wait for a yes. The libraries are listed in `sounds.py`: all CC0 or public domain, fixed versions, one file at a time. They come levelled like our own; where each is from stands in `Assets/sounds/online/sources.json`. Try other plain English words before giving up ("rocket launch", "thruster").
+- `--online` only when nothing of our own fits. Take what fits without asking: the files are small and need no credit; name them when you hand the video over. The libraries are listed in `sounds.py`: all CC0 or public domain, fixed versions, one file at a time. They come levelled like our own; where each is from stands in `Assets/sounds/online/sources.json`. Try other plain English words before giving up ("rocket launch", "thruster").
+- `--make` when neither fits, or for an exact action or length: things and places in plain English ("three knocks on a door", "rain on a tin roof"). It says so when it has no such sound. Its first use downloads Earshot, about 425 MB on the disk: this one needs a yes, then add `--download`. On a no, go on without it.
 - Sounds from anywhere else: only places whose licence needs no credit (CC0, public domain), and only where the site allows automatic downloads.
 
 At the top level: `tag` (series name), `show` (`{"ఫ్లాంజ్": "Flange"}`, a word shown differently; ask once whether technical terms should be in English letters or in the language's own script),

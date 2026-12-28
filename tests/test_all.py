@@ -157,6 +157,38 @@ def libraries(root, p):
     expect("sound libraries: the sound arrives with its level and its hit", f and f.parent == home / "online" and abs(know.get("sync", 0) - .3) < .03 and -30 <= know.get("db", 99) <= 5)
     expect("sound libraries: a changed or silent file is not kept", "not the file" in bring(ids["Bad_Door"]) and "no sound" in bring(ids["Silent_Door"]) and "not in the free" in bring("soundbook:x")
            and sorted(x.name for x in (home / "online").iterdir()) == sorted([f.name, "sources.json"]))
+
+    real, asked = s.subprocess.run, []
+
+    def earshot(cmd, **k):
+        """Stands in for Earshot: a sound for every wish but a unicorn."""
+        if cmd[0] != "uvx":
+            return real(cmd, **k)
+        asked.append(cmd)
+        if "make" not in cmd:
+            return types.SimpleNamespace(returncode=int("--offline" in cmd and "ready" not in reply))
+        s.places.shutil.copy(far / "a/DoorCreak_01.wav", cmd[cmd.index("-o") + 1])
+        guess = "\nalso (the pick is a guess: earshot makes no unicorn)" if "unicorn" in cmd[cmd.index("make") + 1] else ""
+        return types.SimpleNamespace(returncode=0, stderr="", stdout=json.dumps({"summary": f"x.wav: door/creak (0.8 s, clean){guess}", "sound": "door/creak"}))
+
+    def wish(want, seconds=None, download=False):
+        s.subprocess.run, which = earshot, s.places.shutil.which
+        s.places.shutil.which = lambda n: n
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                s.make(want, seconds, root, download)
+            return out.getvalue()
+        except SystemExit as e:
+            return str(e.code)
+        finally:
+            s.subprocess.run, s.places.shutil.which = real, which
+
+    reply = []
+    expect("Earshot asks before it downloads", "--download" in wish("a door") and len(asked) == 1 and "--offline" in asked[0])
+    reply.append("ready")
+    made = wish("a door creaking", 2).split("  ")[0]
+    expect("Earshot makes a sound of the asked length", s.find(made, root)[1].get("what") == "a door creaking" and asked[-1][asked[-1].index("--dur") + 1] == "2")
+    expect("Earshot without such a sound says so and keeps nothing", "no such sound" in wish("a unicorn") and not [x for x in (home / "online").iterdir() if "unicorn" in x.name or x.name == "making.wav"])
     l = json.loads((p / "lines.json").read_text(encoding="utf-8"))
     l["lines"][1]["sfx"] = {"name": name, "at": 1}
     write(p / "lines.json", l)

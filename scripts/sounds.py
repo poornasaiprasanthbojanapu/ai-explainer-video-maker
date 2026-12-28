@@ -5,6 +5,7 @@ Usage: sounds.py train                    the skill's own sounds (and those of t
        sounds.py "water drop" --more      also every file in Assets/sounds/ of the video folder
        sounds.py "door creak" --online    also about 8,000 more in free libraries on the internet (CC0 or public domain, no credit)
        sounds.py --get soundbook:1a2b3c   bring one of those into Assets/sounds/online/ and print the name for lines.json
+       sounds.py --make "footsteps on gravel" [--seconds 3]   let Earshot make it on this computer (open source, no credit)
        sounds.py --groups                 the groups and what is in them
 Use the name in lines.json: "sfx": "train". A file from Assets/sounds/ is named by its path there: "sfx": "library/sounds/.../x.ogg".
 """
@@ -19,6 +20,7 @@ OWN = places.SKILL / "assets/sfx"
 KINDS = (".mp3", ".wav", ".ogg", ".flac", ".m4a")
 LIMIT = 30 * 2 ** 20                     # no sound effect is larger than this
 RAW = "https://raw.githubusercontent.com/"
+EARSHOT = "earshot @ git+https://github.com/Leonxlnx/earshot@613c86743cc912c1dbbbf7a8c54ac472184b5b05"      # MIT; what it makes is free to use without credit
 
 
 # Free libraries on GitHub: {name: (page, list, folder of the files, reader)}. A fixed version of each, so that a later change there changes nothing here.
@@ -127,19 +129,62 @@ def measure(f, loop):
             "db": round(min(5, max(-30, (-33 if long else -28) - level)), 1)}
 
 
+def notes_of(folder):
+    note = folder / "Assets/sounds/online/sources.json"
+    return json.loads(note.read_text(encoding="utf-8")) if note.exists() else {}
+
+
+def keep(folder, name, half, loop, **about):
+    """Measure a new sound, give it its name and note where it is from. ValueError: there is no sound in it."""
+    known = measure(half, loop)
+    half.replace(folder / "Assets/sounds" / name)
+    notes = notes_of(folder) | {name: {"group": "online", **known, **about}}
+    (folder / "Assets/sounds/online/sources.json").write_text(json.dumps(notes, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{name}  ({known['sec']} s)")
+
+
+def slug(words):
+    return re.sub(r"[^a-z0-9]+", "-", words.lower()).strip("-")[:40]
+
+
+def make(want, seconds, folder, download):
+    """Earshot works a sound out by itself. It is fetched once, in a place of its own (uv), only after the user's yes."""
+    run = ["uvx", *([] if download else ["--offline"]), "--python", "3.12", "--from", EARSHOT, "earshot"]
+    if not places.shutil.which("uvx"):
+        sys.exit("Earshot needs uv. Get it with setup_tools.py.")
+    if subprocess.run([*run, "--help"], capture_output=True).returncode:
+        sys.exit("Earshot could not be downloaded. Check the internet; not every kind of computer has it. Go on without it." if download else
+                 "Earshot is not on this computer yet (about 425 MB on the disk, from github.com/Leonxlnx/earshot). After the user's yes, run this again with --download.")
+    home = folder / "Assets/sounds/online"
+    home.mkdir(parents=True, exist_ok=True)
+    name = f"online/earshot-{slug(want)}-{hashlib.sha1(f'{want} {seconds}'.encode()).hexdigest()[:6]}.wav"
+    half = home / "making.wav"
+    r = subprocess.run([*run, "make", want, *(["--dur", str(seconds)] if seconds else []), "-o", str(half), "--json"], capture_output=True, text=True)
+    try:
+        said = json.loads(r.stdout)
+        if "the pick is a guess" in said["summary"]:            # it always gives something, also when it has no such sound
+            sys.exit(f"Earshot has no such sound (the nearest it knows is {said['sound']}). Say it in other plain words, or take one from --online.")
+        keep(folder, name, half, "loop" in said["summary"].split("\n")[0], what=want, **{"from": "https://github.com/Leonxlnx/earshot", "file": said["sound"], "licence": "made on this computer: no credit needed"})
+        print("\n".join(x for x in said["summary"].split("\n")[1:] if x.startswith("not ")))
+    except (ValueError, KeyError, OSError) as e:
+        sys.exit(f"Earshot did not make it ({r.stderr.strip()[-300:] or e}).")
+    finally:
+        half.unlink(missing_ok=True)
+
+
 def get(ids, folder):
     """Bring sounds into the video folder, with a note of where each is from."""
     d, home = online(), folder / "Assets/sounds"
-    note = home / "online/sources.json"
-    notes = json.loads(note.read_text(encoding="utf-8")) if note.exists() else {}
     for n in ids:
         v = d.get(n)
         if not v:
             sys.exit(f"{n} is not in the free libraries. Look for one with: sounds.py <word> --online")
         page, _, base, _ = LIBRARIES[v["lib"]]
         p = Path(v["path"])
-        name = f"online/{re.sub(r'[^a-z0-9]+', '-', p.stem.lower()).strip('-')[:40]}-{n.split(':')[1][:6]}{p.suffix.lower()}"
-        if name not in notes or not (home / name).exists():
+        name = f"online/{slug(p.stem)}-{n.split(':')[1][:6]}{p.suffix.lower()}"
+        if (home / name).exists() and name in notes_of(folder):
+            print(f"{name}  ({notes_of(folder)[name]['sec']} s)")
+        else:
             if p.suffix.lower() not in KINDS:
                 sys.exit(f"{n} is not a sound file.")
             try:
@@ -152,14 +197,10 @@ def get(ids, folder):
             half = home / f"{name}.part"
             half.write_bytes(b)
             try:
-                known = measure(half, v["loop"])
+                keep(folder, name, half, v["loop"], what=v["what"], **{"from": page, "file": v["path"], "licence": "CC0 or public domain: no credit needed"})
             except ValueError as e:
                 half.unlink()
                 sys.exit(f"{n} cannot be used: {e}. Take another one.")
-            half.replace(home / name)
-            notes[name] = {"group": "online", "what": v["what"], **known, "from": page, "file": v["path"], "licence": "CC0 or public domain: no credit needed"}
-            note.write_text(json.dumps(notes, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"{name}  ({notes[name]['sec']} s)")
 
 
 def data():
@@ -178,8 +219,7 @@ def find(name, folder):
     for f in (OWN / f"{name}.mp3", places.sounds() / f"{name}.mp3", folder / "Assets/sounds" / name):
         if f.is_file():
             if f.is_relative_to(folder / "Assets/sounds"):
-                note = folder / "Assets/sounds/online/sources.json"
-                return f, json.loads(note.read_text(encoding="utf-8")).get(name, {}) if note.exists() else {}
+                return f, notes_of(folder).get(name, {})
             return f, data().get(name, {})
     return None, {}
 
@@ -190,10 +230,15 @@ def main():
     p.add_argument("--more", action="store_true")
     p.add_argument("--online", action="store_true")
     p.add_argument("--get", nargs="+", metavar="ID")
+    p.add_argument("--make", metavar="WORDS")
+    p.add_argument("--seconds", type=float)
+    p.add_argument("--download", action="store_true")
     p.add_argument("--groups", action="store_true")
     a = p.parse_args()
     if a.get:
         return get(a.get, Path.cwd())
+    if a.make:
+        return make(a.make, a.seconds, Path.cwd(), a.download)
     d = data()
     if a.groups or not a.words:
         g = {}
