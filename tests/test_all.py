@@ -5,7 +5,7 @@ Usage: test_all.py [--quick] [--video te|kn|en] [--examples] [--blender] [--keep
 --quick: everything but drawing videos.  --video: only the video in that language.  --examples: only the example shots of styles 18-30.
 --blender: also one 3D shot.  --keep: leave the folder for a look
 """
-import argparse, base64, contextlib, http.server, io, json, os, subprocess, sys, tempfile, threading, traceback, types
+import argparse, base64, contextlib, hashlib, http.server, io, json, os, subprocess, sys, tempfile, threading, traceback, types
 from pathlib import Path
 
 K = Path(__file__).resolve().parent.parent / "scripts"
@@ -117,11 +117,51 @@ def main():
     script("finish", e, fails="is not there")
 
     voices(root)
+    libraries(root, p)
     if not a.quick:
         script("style_board", root)
         examples(root)
         videos(root, a, list(LINES))
     end(root, a)
+
+
+def libraries(root, p):
+    """The free sound libraries, against a stand-in on this disk: no internet."""
+    import sounds as s
+    far, home = root / "far", root / "Assets/sounds"
+    (far / "a").mkdir(parents=True)
+    ff("-f", "lavfi", "-i", "sine=400:d=0.5", "-af", "adelay=300:all=1", far / "a/DoorCreak_01.wav")
+    ff("-f", "lavfi", "-i", "anullsrc=d=0.5", far / "a/Silent_Door.wav")
+    (far / "a/Bad_Door.wav").write_text("not a sound")
+    rows = [{"file": f"a/{f}.wav", "label": f, "original": "", "license": lic, "duration": .8, "sha256": sha or hashlib.sha256((far / f"a/{f}.wav").read_bytes()).hexdigest()}
+            for f, lic, sha in (("DoorCreak_01", "CC0-1.0", ""), ("Silent_Door", "CC0-1.0", ""), ("Bad_Door", "CC0-1.0", "0" * 64))]
+    write(far / "list.json", [*rows, {**rows[0], "file": "a/Credit_Door.wav", "license": "CC-BY-4.0"}])
+    s.places.SOUND_LISTS = root / "lists"
+    s.LIBRARIES = {"soundbook": ("https://example.org", (far / "list.json").as_uri(), far.as_uri() + "/", s._soundbook), "gone": ("x", (far / "no.json").as_uri(), "x", s._alvana)}
+    with contextlib.redirect_stderr(io.StringIO()) as said:
+        d = s.online()
+    ids = {v["path"][2:-4]: n for n, v in d.items()}
+    expect("sound libraries: one that is away does not stop the others; none that needs a credit", "gone cannot be reached" in said.getvalue() and sorted(ids) == ["Bad_Door", "DoorCreak_01", "Silent_Door"])
+    expect("sound libraries: found by the start of a word", s.look(["door", "creak"], d) == [ids["DoorCreak_01"]] and not s.look(["oor"], d))
+
+    def bring(n):
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                s.get([n], root)
+            return out.getvalue()
+        except SystemExit as e:
+            return str(e.code)
+
+    name = bring(ids["DoorCreak_01"]).split("  ")[0]
+    f, know = s.find(name, root)
+    expect("sound libraries: the sound arrives with its level and its hit", f and f.parent == home / "online" and abs(know.get("sync", 0) - .3) < .03 and -30 <= know.get("db", 99) <= 5)
+    expect("sound libraries: a changed or silent file is not kept", "not the file" in bring(ids["Bad_Door"]) and "no sound" in bring(ids["Silent_Door"]) and "not in the free" in bring("soundbook:x")
+           and sorted(x.name for x in (home / "online").iterdir()) == sorted([f.name, "sources.json"]))
+    l = json.loads((p / "lines.json").read_text(encoding="utf-8"))
+    l["lines"][1]["sfx"] = {"name": name, "at": 1}
+    write(p / "lines.json", l)
+    script("build_edit", p, "--force")
+    expect("sound libraries: the sound is in the video", "sfx-doorcreak-01" in (p / "edit/index.html").read_text(encoding="utf-8"))
 
 
 def voices(root):

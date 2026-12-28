@@ -156,7 +156,7 @@ flowchart TD
 
 | | |
 |---|---|
-| 🎬 **The video** | 30, 45 or 60 seconds, upright (1080 × 1920), with voice, captions, animation and sound effects |
+| 🎬 **The video** | 30, 45 or 60 seconds, upright (1080 × 1920), with voice, captions, animation and sound effects. About 400 sounds come with it, and about 8,000 more can be fetched one by one from free libraries |
 | 🖼️ **A thumbnail** | You choose one of three |
 | ▶️ **For YouTube** | Title, description, hashtags and tags |
 | 📸 **For Instagram** | Caption, hashtags and a cover picture |
@@ -374,6 +374,8 @@ These keep their own licences:
 | `assets/models/`: base figures by Blender Studio | CC0, see [`assets/models/README.md`](assets/models/README.md) |
 | `docs/images/lemo-*.jpg`: pictures from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo (LemoLab) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `references/iart/`: guides by iart.ai | MIT, see [`references/iart/LICENSE`](references/iart/LICENSE) |
+
+Sound effects fetched one by one after your yes, all CC0 or public domain, no credit needed: [Free SFX Library](https://github.com/Robj1925/free-sfx-library), [Alvana Audio](https://github.com/seyedpouramir/alvana-audio), [SoundBook](https://github.com/krillinai/SoundBook), [foleykit](https://github.com/rudqlsdla/foleykit) and [Video Sound Effects](https://github.com/ChrisWu132/video-sound-effects).
 
 Not in this folder, downloaded from their own pages only after your yes: claude-youtube, youtube-agent-skill and instagram-agent-skill (MIT), and Lemo-Opuscar, whose guides may be followed for your own films but not
 shared on. Remotion is free for individuals and companies of up to three people; larger ones need a licence. ElevenLabs and Cartesia have their own terms and prices. Piper is GPL-3.0; its voices have their own licences.

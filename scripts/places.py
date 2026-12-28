@@ -59,6 +59,7 @@ def mine(base):
 REMOTION_WORK = mine(".cache") / "remotion"
 KEY = mine(".config") / "elevenlabs-key.txt"
 CARTESIA_KEY = mine(".config") / "cartesia-key.txt"
+SOUND_LISTS = mine(".cache") / "sound-lists"    # what the free sound libraries on the internet hold
 VOICES = mine(".cache") / "voices"            # open-source Piper voices that the user agreed to download
 
 
