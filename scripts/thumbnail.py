@@ -2,7 +2,8 @@
 """Draw thumbnails and covers from Projects/<slug>/thumb/thumbs.json. How to design them: references/thumbnail.md
 
 Usage: thumbnail.py PROJECT [--only a,b]          drafts to thumb/out/, with preview.jpg at phone size
-       thumbnail.py PROJECT --export a            the chosen one, full size and under 2 MB, to Exports/<Language>/<slug>/
+       thumbnail.py PROJECT --export a            the chosen one, full size and under 2 MB, to Exports/<Language>/<slug>/:
+                                                 youtubeThumbnail.jpg and instagramCover.jpg
 """
 import argparse, hashlib, html, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -249,18 +250,18 @@ def main():
         if a.export:
             dest = exports(root)
             dest.mkdir(parents=True, exist_ok=True)
-            n, jpg = 2, dest / f"{root.name}-thumb-{t['id']}.jpg"
-            while jpg.exists():
-                n, jpg = n + 1, dest / f"{root.name}-thumb-{t['id']}-v{n}.jpg"
+            jpg, cover = dest / "youtubeThumbnail.jpg", dest / "instagramCover.jpg"
+            for f in (jpg, cover):              # always the one chosen last under one name; the one before stays with the project
+                if f.exists():
+                    keep = root / "thumb/before"
+                    keep.mkdir(exist_ok=True)
+                    shutil.move(f, keep / f"{f.stem}-{len(list(keep.iterdir())) + 1}.jpg")
             for q in (2, 3, 4, 6, 8, 11, 15):
                 run(["ffmpeg", "-y", "-v", "error", "-i", png, "-q:v", q, "-frames:v", "1", "-update", "1", jpg])
                 if jpg.stat().st_size < 1_950_000:
                     break
             print(f"  {jpg} ({jpg.stat().st_size / 1e6:.1f} MB)")
             if size == "short":            # the Reel's cover: the same picture, at the size Instagram asks for
-                n, cover = 2, dest / f"{root.name}-instagram-cover.jpg"
-                while cover.exists():
-                    n, cover = n + 1, dest / f"{root.name}-instagram-cover-v{n}.jpg"
                 run(["ffmpeg", "-y", "-v", "error", "-i", png, "-vf", "scale=1080:1920:flags=lanczos", "-q:v", "2", "-frames:v", "1", "-update", "1", cover])
                 print(f"  {cover}")
     if not a.export:

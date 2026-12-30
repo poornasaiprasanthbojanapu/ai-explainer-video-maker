@@ -56,7 +56,7 @@ def write(f, d):
 
 def project(root, lang, style, **more):
     """Two lines, a recording of two sounds with a pause, and a photo and a clip as shots."""
-    p = root / "Projects" / f"{lang}-{style.replace(':', '-')}"
+    p = root / "Projects" / (lang + "".join(w.capitalize() for w in style.replace(":", "-").split("-")))      # camelCase, such as teColorToon
     (p / "shots").mkdir(parents=True)
     write(p / "lines.json", {"style": style, "lines": [
         {"id": f"s0{i + 1}", "text": x, "hi": [x.split()[1]], "label": "660", "label_xy": [500, 700], "title": x.split()[0] if style != "real-footage" else "", "sfx": ["pop-medium-in"][:i]} for i, x in enumerate(LINES[lang])], **more})
@@ -304,15 +304,30 @@ def videos(root, a, langs):
         script("build_edit", p)
         script("make_video", p)
         script("finish", p)
+        script("finish", p)
+        expect("a second one gets a name of its own", (root / f"Exports/{FOLDER[lang]}/{p.name}/{p.name}V2.mp4").exists())
         expect(f"{lang} video is in Exports", (root / f"Exports/{FOLDER[lang]}/{p.name}/{p.name}.mp4").exists())
         (p / "thumb").mkdir()
         write(p / "thumb/thumbs.json", {"thumbs": [{"id": "a", "art": "s02@0.5", "lines": LINES[lang][0].split()[:2]}]})
         script("thumbnail", p)
         script("thumbnail", p, "--export", "a")
+        script("thumbnail", p, "--export", "a")
+        expect("the thumbnail before is kept", len(list((p / "thumb/before").iterdir())) == 2)
         script("handover", p, fails="to finish")            # the texts are not there yet
+        expect("an unfinished video is not called ready", not list((root / "Exports").rglob("ready.json")))
         out, words = root / f"Exports/{FOLDER[lang]}/{p.name}", LINES[lang][1]
-        (out / f"{p.name}-youtube.txt").write_text(f"TITLE\n{words}\n\nDESCRIPTION\n{words}\n\n#one #two #{LINES[lang][0].split()[1]}\n\nTAGS\nbridge, lift\n", encoding="utf-8")
-        (out / f"{p.name}-instagram.txt").write_text(f"{words}\n\n#one #two #{LINES[lang][0].split()[1]}\n", encoding="utf-8")
+        for name, text in (("youtubeTitle", words), ("youtubeDescription", f"{words}\n\n#one #two #{LINES[lang][0].split()[1]}"), ("youtubeTags", "bridge, how it lifts"),
+                           ("instagramCaption", f"{words}\n\n#one #two #{LINES[lang][0].split()[1]}")):
+            (out / f"{name}.txt").write_text(text + "\n", encoding="utf-8")
+        script("handover", p)
+        ready = json.loads((out / "ready.json").read_text(encoding="utf-8"))
+        expect("the finished video is called ready", ready["language"] == FOLDER[lang] and (out / ready["video"]).exists())
+        done = p / "finish.json"
+        good = done.read_text(encoding="utf-8")
+        write(done, {**json.loads(good), "failed": ["no black gaps"]})
+        script("handover", p, fails="to finish")            # a video that failed a check is not finished
+        expect("a failed check takes the sign away", not (out / "ready.json").exists())
+        done.write_text(good, encoding="utf-8")
         script("handover", p)
 
 

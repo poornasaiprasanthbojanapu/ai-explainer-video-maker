@@ -117,17 +117,17 @@ Put the pictures and `thumbs.json` in `Projects/<slug>/thumb/`. `"art"` is one o
 
 ```bash
 python3 $K/thumbnail.py Projects/<slug>              # drafts and thumb/out/preview.jpg
-python3 $K/thumbnail.py Projects/<slug> --export a   # the chosen one to Exports/<Language>/<slug>/, under 2 MB
+python3 $K/thumbnail.py Projects/<slug> --export a   # the chosen one to Exports/<Language>/<slug>/, under 2 MB: youtubeThumbnail.jpg, instagramCover.jpg
 ```
 
 **Look before the user does.** Fix every LOOK line, then open `preview.jpg` and each full picture. In the small phone version: can you read it and name the object? Are the letters
 whole, spelled right, and off the hero's face? Is anything cut off? Would you stop for it? Expect two rounds or more.
 
-Send `preview.jpg`, say which one you recommend and why, and ask which they like. Export only that one; the others can be kept for a later test.
+Send `preview.jpg`, say which one you recommend and why, and ask which they like. Export only that one; the others stay in `thumb/out/` for a later test.
 
 ## Where it goes
 
 - **YouTube Shorts:** 9:16. YouTube's help page says Studio on a computer takes a custom picture, for a verified account; reports in 2026 say the phone app does too. If it is not offered,
   they choose a frame in the app. Most viewers in the Shorts feed never see it; it matters on the channel page, in search and on the home page.
 - **YouTube long videos:** 16:9, for a verified account.
-- **Instagram:** the same 9:16 picture as the cover; `--export` saves it as `<slug>-instagram-cover.jpg`, 1080x1920. In the app: Edit cover, Add from camera roll. The profile grid shows about the middle 3:4, which `thumbnail.py` keeps the words inside.
+- **Instagram:** the same 9:16 picture as the cover; `--export` saves it as `instagramCover.jpg`, 1080x1920. In the app: Edit cover, Add from camera roll. The profile grid shows about the middle 3:4, which `thumbnail.py` keeps the words inside.

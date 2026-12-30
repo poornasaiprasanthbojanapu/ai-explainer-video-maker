@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from places import exports, load
+from places import exports, load, versions
 
 
 def run(*c):
@@ -32,9 +32,8 @@ def main():
         sys.exit(f"{src} is not there. Run make_video.py first.")
     out_dir = a.exports or exports(root)      # every language has its own folder, and in it every video
     out_dir.mkdir(parents=True, exist_ok=True)
-    out, n = out_dir / f"{root.name}.mp4", 2
-    while out.exists():
-        out, n = out_dir / f"{root.name}-v{n}.mp4", n + 1
+    have = versions(out_dir, root.name)
+    out = out_dir / (f"{root.name}V{have[-1][0] + 1}.mp4" if have else f"{root.name}.mp4")
     m = loud(src)
     run("ffmpeg", "-v", "error", "-i", src, "-c:v", "copy", "-af",
         f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
@@ -58,6 +57,8 @@ def main():
     ]
     for name, ok, note in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {note}")
+    # handover.py reads this: a video that failed a check must not be called finished
+    (root / "finish.json").write_text(json.dumps({"video": out.name, "seconds": round(sec, 2), "failed": [name for name, ok, _ in checks if not ok]}, indent=1), encoding="utf-8")
     count = min(24, max(6, round(sec / 2)))
     cols = min(8, count)
     run("ffmpeg", "-y", "-v", "error", "-i", out, "-vf",

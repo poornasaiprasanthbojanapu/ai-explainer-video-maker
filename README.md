@@ -125,6 +125,8 @@ Everything is in **AI Video Editor → Exports**, in the folder of its language 
 
 <p align="center"><img src="docs/images/step-5-exports.jpg" alt="The finished video, thumbnail, Instagram cover and texts in Exports, Telugu, and the folder of the video" width="640"></p>
 
+Every text has a file of its own, ready to copy: `youtubeTitle.txt`, `youtubeDescription.txt`, `youtubeTags.txt`, `youtubePinnedComment.txt` and `instagramCaption.txt`. The pictures are `youtubeThumbnail.jpg` and `instagramCover.jpg`.
+
 **Next video?** Do only steps 3 and 4 again, in the same folder.
 
 <sub>These five pictures are drawings. Your screen can look a little different.</sub>

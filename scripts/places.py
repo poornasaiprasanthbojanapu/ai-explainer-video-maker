@@ -90,6 +90,11 @@ def exports(root):
     return root.parent.parent / "Exports" / {"te": "Telugu", "kn": "Kannada", "en": "English"}[language(said)] / root.name
 
 
+def versions(folder, slug):
+    """[(number, file)] of <slug>.mp4, <slug>V2.mp4 ..., oldest first. Videos made before 2027 say -v2."""
+    return sorted((int(m[1] or 1), f) for f in Path(folder).glob("*.mp4") if (m := re.fullmatch(rf"{re.escape(slug)}(?:(?:-v|V)(\d+))?\.mp4", f.name)))
+
+
 def load(path):
     """Read a JSON file that Claude or the user wrote, and say plainly what is wrong with it."""
     try:

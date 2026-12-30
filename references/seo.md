@@ -48,9 +48,16 @@ pin. If the channel is new, suggest a day and time as a guess, and the "When you
 
 **Always make both, YouTube and Instagram, for every video.** Save in `Exports/<Language>/<slug>/`:
 
-- `<slug>-youtube.txt`, ready to paste: `TITLE`, `DESCRIPTION` (hashtags at its end), `TAGS` and `PINNED COMMENT`, each word alone on a line with its text below.
-- `<slug>-instagram.txt`, ready to paste: only the caption, its hashtags as the last line (see "The Instagram caption" below).
-- `<slug>-metadata.md`, for the record: main phrase and where it was seen, the three titles with the reason for the recommended one.
+One file for each thing, with exactly these names and nothing else in it, no heading either, so that it can be pasted as it is:
+
+| File | Holds |
+|---|---|
+| `youtubeTitle.txt` | The chosen title, one line |
+| `youtubeDescription.txt` | The description, hashtags at its end |
+| `youtubeTags.txt` | The tags in one line, separated by commas, without # |
+| `youtubePinnedComment.txt` | The first comment, to pin |
+| `instagramCaption.txt` | The caption, hashtags as the last line (see "The Instagram caption" below) |
+| `record.md` | For the record: main phrase and where it was seen, the three titles with the reason for the recommended one |
 
 Tell the user the main phrase and why in one line.
 
@@ -78,4 +85,4 @@ If the skill `ig-caption` (part of github.com/Jakeschincariol/instagram-agent-sk
 people comment a keyword does not suit a fact video; a real question does. If it is not there, the writer chosen for YouTube writes the caption, with
 this table as the brief.
 
-Save it as `Exports/<Language>/<slug>/<slug>-instagram.txt`. The cover is made by `thumbnail.py --export`: `<slug>-instagram-cover.jpg`.
+Save it as `Exports/<Language>/<slug>/instagramCaption.txt`. The cover is made by `thumbnail.py --export`: `instagramCover.jpg`.

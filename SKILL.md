@@ -53,6 +53,16 @@ These are all the questions. Ask nothing more unless something is really unclear
 
 Installing something and spending many credits each need their own yes, always.
 
+### Without questions
+
+When the user says "do not ask me anything", that is "you choose" for the whole table above, for these videos only:
+
+- Take the topic, language and voice you were given, 45 seconds, and your own recommendation for writer, style, thumbnail and texts. Prefer our 30 styles, and one of low or medium effort when
+  several videos are to be made in one night. `Rules/` still decides over your taste. Nobody has to say yes to the script, the voice sample, the pictures or the thumbnail: **you** judge them, as strictly as the sections below say, and go on.
+- No check is left out: every claim confirmed (`references/facts.md`), the stills looked at, every FAIL fixed. A topic whose facts cannot be confirmed is dropped, and you say so.
+- **Still stop and ask** before installing or downloading something that needs a yes below, when the credits do not cover the script, when no voice was given, and before anything that costs money.
+- In place of the questions, show at the end what you decided, the claims with their sources, and what you are unsure of. The user watches the video before it is published anywhere.
+
 `K=~/.claude/skills/ai-explainer-video-maker/scripts` in every command below (or wherever this skill's folder is). Run them from the user's video folder.
 **First time in a folder:** say which folder you will use, and suggest in a line or two where their own things go, if they have any: videos they like in `References`, their photos, clips and recordings in `Raw footage`, music in `Audio`, a logo in `Assets`. Do not make a set of empty folders: make each one only when something goes into it, with exactly these names. `Scripts`, `Projects`, `Rules` and `Exports` are filled by you.
 
@@ -164,7 +174,7 @@ before any question, in their language, each with its reason:
 - **Our 30 styles:** 3D worlds, people, animals, maps, stick figures, quiz, whiteboard; made and tried here.
 - **Lemo-Opuscar, 99 styles:** drawn looks such as whiteboard, blueprint, paper pop-up, thermal camera. Newer here, and slower to make.
 
-Never start on a style they have not chosen themselves. Only "you choose" lets you take your own recommendation.
+Never start on a style they have not chosen themselves. Only "you choose", or "Without questions" above, lets you take your own recommendation.
 
 ### If they choose Lemo-Opuscar
 
@@ -396,11 +406,11 @@ hear the video, so say so and ask the user to listen for mispronounced words.
 
 Send the video. Then make **three thumbnails** by following `references/thumbnail.md` (English video: plan them with the skills `youtube` and `yt-package` first, own way if that does not come out well; Telugu and Kannada: own way): strong graphics made for the purpose, one or two helper graphics from the topic, one of the skill's own fonts, a plain question that makes people need the answer, and
 helper elements that belong to the topic. Send the preview, recommend one with the reason, ask which they like, and export it. After that make, for **every** video and without asking whether they want it, the title, description, hashtags and tags for YouTube **and** the caption, hashtags and cover for Instagram, by following `references/seo.md`: find the words people
-really search for on this topic, ask which writer to use (`references/writers.md`), check its text, and save it as `<slug>-youtube.txt` and `<slug>-instagram.txt` in `Exports/<Language>/<slug>/`. Then run `python3 $K/handover.py Projects/<slug>` and fix every FAIL. A title may tease, but not say
+really search for on this topic, ask which writer to use (`references/writers.md`), check its text, and save it in `Exports/<Language>/<slug>/`, one file for each thing: `youtubeTitle.txt`, `youtubeDescription.txt`, `youtubeTags.txt`, `youtubePinnedComment.txt`, `instagramCaption.txt`. Then run `python3 $K/handover.py Projects/<slug>` and fix every FAIL; add `--altered` if the video shows realistic people, places or events that AI made or changed. It writes `ready.json`, the sign that this video is finished: after any later change to the video, thumbnail or texts run it again. A title may tease, but not say
 something untrue. Say in a line what you are unsure of. When they state a lasting
 preference, offer to save it in `Rules/`.
 
-**The work ends here.** This skill does not upload or post, and does not offer it. Say where the finished files are (`Exports/<Language>/<slug>/`): the video, the chosen thumbnail, the Instagram cover, and the YouTube and Instagram texts ready to copy; the user puts them up themself.
+**The work ends here.** This skill does not upload or post. Say where the finished files are (`Exports/<Language>/<slug>/`): the video, the chosen thumbnail, the Instagram cover, and the YouTube and Instagram texts ready to copy. The user puts them up themself.
 Add one line for them: realistic AI pictures need YouTube's "altered content" answer, and Instagram also wants its AI label for a realistic AI voice.
 
 ## Always
@@ -414,6 +424,8 @@ Add one line for them: realistic AI pictures need YouTube's "altered content" an
 - **Only material that needs no credit line:** our own work, public domain or CC0. Good places: Blender Studio's Human Base Meshes (already in `assets/models`), Poly Haven (surfaces, light, objects),
   Kenney and Quaternius (simple 3D models). Check the licence on the page of that very item, and skip CC-BY, "free with attribution", "personal use" or no licence at all. Ask before each download, saying what, from where and how big.
 - **Each video has its own folder inside its language's folder, `Exports/<Language>/<slug>/`** (`Telugu`, `Kannada` or `English`), made by the scripts from the letters of the script. Everything finished for it goes there and nowhere else: video, thumbnail, title and description, captions, covers. Nothing loose in `Exports/`.
-  Once the user has chosen a thumbnail, copy it there as `<slug>-thumbnail-FINAL.jpg`.
-- Never overwrite an export; `finish.py` adds `-v2`.
+  The video has the name of its folder; all other files have the same names in every folder (`youtubeTitle.txt`, `youtubeThumbnail.jpg`, `instagramCover.jpg` ...; the list is in `handover.py`). Keep them.
+- Never overwrite a video; `finish.py` adds `V2`.
+- **Names have no spaces and are written in camelCase,** in English letters. `<slug>`, the name of the project, its folder and its video, says the topic in two to four words: `howFogForms`, `phoneBatteryCold`.
+  A project that is already there keeps its name.
 - Remotion is free for individuals and companies of up to three people; larger ones need a licence.

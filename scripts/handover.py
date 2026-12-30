@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 """Is everything for YouTube and Instagram in Exports/<Language>/<slug>/? Run it last, before telling the user that the video is done.
 
-Usage: handover.py PROJECT
-Looks for: the video, the thumbnail, the Instagram cover, <slug>-youtube.txt and <slug>-instagram.txt (both ready to paste).
+Usage: handover.py PROJECT [--altered]
+--altered: the video shows realistic people, places or events that AI made or changed (YouTube asks this)
 
-<slug>-youtube.txt:   TITLE, DESCRIPTION, TAGS and PINNED COMMENT, each word alone on a line with its text below
-<slug>-instagram.txt: only the caption, with three to five hashtags as its last line
+The folder of a finished video, each file ready to paste or upload:
+  <slug>.mp4                    the video, or its newest V2, V3 ...
+  youtubeTitle.txt             one line
+  youtubeDescription.txt       three to five hashtags at its end
+  youtubeTags.txt              separated by commas
+  youtubePinnedComment.txt    if there is one
+  youtubeThumbnail.jpg         the chosen one, by thumbnail.py --export
+  instagramCaption.txt         three to five hashtags as its last line
+  instagramCover.jpg           by thumbnail.py --export
+  ready.json                    written here when nothing is missing: the sign that this video is finished
 """
-import re, sys
+import json, re, sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -17,45 +25,78 @@ import places  # also reads files as UTF-8 on Windows
 TAG = re.compile(r"(?<!\w)#[^\s#]+")
 
 
-def youtube(text):
-    parts = dict(re.findall(r"^(TITLE|DESCRIPTION|TAGS|PINNED COMMENT)\s*\n(.*?)(?=^(?:TITLE|DESCRIPTION|TAGS|PINNED COMMENT)\s*\n|\Z)", text, re.S | re.M))
-    title, about, tags = (parts.get(k, "").strip() for k in ("TITLE", "DESCRIPTION", "TAGS"))
-    if not title or len(title) > 100 or "\n" in title:
-        yield f"TITLE must be one line of 1 to 100 characters, it has {len(title)}"
-    if not about or len(about.encode()) > 5000:
-        yield "DESCRIPTION is missing or over 5,000 bytes (a Telugu or Kannada letter is 3)"
-    if not 3 <= len(TAG.findall(about)) <= 5:
-        yield f"DESCRIPTION needs three to five hashtags, it has {len(TAG.findall(about))}"
-    if not tags or len(tags) > 500:
-        yield "TAGS are missing or over 500 characters"
+def title(t):
+    if not t or len(t) > 100 or "\n" in t:
+        yield f"must be one line of 1 to 100 characters, it has {len(t)}"
+    yield from brackets(t)
 
 
-def instagram(text):
-    text = text.strip()
-    if not text or len(text) > 2200:
-        yield f"the caption must have 1 to 2,200 characters, it has {len(text)}"
-    if not 3 <= len(TAG.findall(text)) <= 5:
-        yield f"the caption needs three to five hashtags, it has {len(TAG.findall(text))}"
-    if text.startswith("#"):
-        yield "the caption begins with a hashtag; begin with the question"
+def description(t):
+    if not t or len(t.encode()) > 5000:
+        yield "is empty or over 5,000 bytes (a Telugu or Kannada letter is 3)"
+    yield from hashtags(t)
+    yield from brackets(t)
+
+
+def tags(t):
+    each = [x.strip() for x in t.split(",") if x.strip()]
+    if "\n" in t or any("#" in x for x in each):
+        yield "must be one line, separated by commas, without #"
+    if not each or sum(len(x) + 2 * (" " in x) for x in each) + len(each) - 1 > 500:      # as YouTube counts: quotation marks around a tag with a space
+        yield "is empty or over 500 characters, counting two more for each tag with a space"
+
+
+def caption(t):
+    if not t or len(t) > 2200:
+        yield f"must have 1 to 2,200 characters, it has {len(t)}"
+    if t.startswith("#"):
+        yield "begins with a hashtag; begin with the question"
+    yield from hashtags(t)
+
+
+def hashtags(t):
+    if not 3 <= len(TAG.findall(t)) <= 5:
+        yield f"needs three to five hashtags, it has {len(TAG.findall(t))}"
+
+
+def brackets(t):
+    if set("<>") & set(t):
+        yield "has < or >, which YouTube does not accept"
+
+
+def film(root, out):
+    """The newest video and what is wrong with it."""
+    got = places.versions(out, root.name)
+    if not got:
+        return None, ["not there yet"]
+    last, record = got[-1][1], root / "finish.json"
+    if not record.exists():             # made before finish.py kept a record
+        return last, []
+    done = places.load(record)
+    return last, [f"check failed: {x}" for x in done["failed"]] if done["video"] == last.name else ["finish.py has not checked this one"]
 
 
 def main():
-    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+    args = [a for a in sys.argv[1:] if a != "--altered"]
+    if len(args) != 1 or args[0].startswith("-"):
         sys.exit(__doc__)
-    root = Path(sys.argv[1]).resolve()
-    out, slug, bad = places.exports(root), root.name, 0
-    rows = [("Video", list(out.glob(f"{slug}*.mp4")), None), ("Thumbnail", list(out.glob(f"{slug}-thumb-*.jpg")), None),
-            ("Instagram cover", list(out.glob(f"{slug}-instagram-cover*.jpg")), None),
-            ("YouTube title, description, tags", list(out.glob(f"{slug}-youtube.txt")), youtube),
-            ("Instagram caption, hashtags", list(out.glob(f"{slug}-instagram.txt")), instagram)]
-    for name, files, test in rows:
-        last = max(files, key=lambda f: f.stat().st_mtime) if files else None
-        wrong = ["not there yet"] if not last else list(test(last.read_text(encoding="utf-8-sig"))) if test else []
+    root = Path(args[0]).resolve()
+    out, bad = places.exports(root), 0
+    ready = out / "ready.json"
+    ready.unlink(missing_ok=True)           # until everything is right again, nobody should take this video
+    video, wrong = film(root, out)
+    rows = [(video.name if video else f"{root.name}.mp4", wrong)]
+    for name, test in (("youtubeTitle.txt", title), ("youtubeDescription.txt", description), ("youtubeTags.txt", tags), ("youtubeThumbnail.jpg", None),
+                       ("instagramCaption.txt", caption), ("instagramCover.jpg", None)):
+        f = out / name
+        rows.append((name, ["not there yet"] if not f.exists() else list(test(f.read_text(encoding="utf-8-sig").strip())) if test else []))
+    for name, wrong in rows:
         bad += bool(wrong)
-        print(f"{'FAIL' if wrong else 'ok  '}  {name}: " + ("; ".join(wrong) if wrong else last.name))
+        print(f"{'FAIL' if wrong else 'ok  '}  {name}" + (": " + "; ".join(wrong) if wrong else ""))
     if bad:
         sys.exit(f"\n{bad} thing(s) to finish in {out}")
+    ready.write_text(json.dumps({"slug": root.name, "language": out.parent.name, "video": video.name, "altered_content": "--altered" in sys.argv},
+                                ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nEverything is in {out}")
 
 
