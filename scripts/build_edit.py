@@ -7,6 +7,7 @@ lines.json picks the style ("style": "cutaway-world"); every value of the preset
 overridden there, for example {"caption": {"box": true, "size": 64}, "colors": {"accent": "#35E08E"}}.
 """
 import argparse, hashlib, html, json, re, shutil, subprocess, sys, unicodedata
+from collections import Counter
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -298,19 +299,23 @@ def main():
         (edit / d).mkdir(parents=True, exist_ok=True)
     copy_fonts(edit / "assets/fonts", families(st["caption"]))
     shutil.copy(root / "voice.wav", edit / "assets/voice.wav")
-    dur, media, sounds = t["duration"], [], []
+    dur, media, sounds, used, quiet = t["duration"], [], [], Counter(), []
     for i, s in enumerate(t["shots"]):
         shutil.copy(clips / f"{s['id']}.mp4", edit / f"assets/{s['id']}.mp4")
         media.append(f'<div class="v" id="v-{s["id"]}"><video id="{s["id"]}" class="clip" src="assets/{s["id"]}.mp4" muted playsinline '
                      f'data-start="{s["start"]:.4f}" data-duration="{s["frames"] / t["fps"]:.4f}" data-track-index="0"></video></div>')
         # one sound, or a list: "sfx": ["whoosh-fast-soft", {"name": "impact-light-firm", "at": 0.6, "vol": 0.4}]
         many = s["sfx"] if isinstance(s.get("sfx"), list) else [s["sfx"]] if s.get("sfx") else []
+        quiet += [] if many else [s["id"]]
+        if len(many) > 12:
+            sys.exit(f"{s['id']} has {len(many)} sounds; 12 is the most for one shot")
         for j, x in enumerate(many):
             x = {"at": s.get("sfx_at", 0), "vol": s.get("sfx_vol")} | (x if isinstance(x, dict) else {"name": x})
             f, know = find(x["name"], root.resolve().parent.parent)
             if not f:
                 near = [n for n in sound_list() if x["name"].split("-")[0] in n][:5]
                 sys.exit(f"No sound effect {x['name']}. " + (f"Close to it: {', '.join(near)}. " if near else "") + "Look for one with: sounds.py <word>")
+            used[x["name"]] += not (know.get("loop") or know.get("sec", 0) > 5)      # a background may come back
             own = "" if know else "-" + hashlib.sha1(x["name"].encode()).hexdigest()[:6]      # two folders may each hold a "pop"
             name = "sfx-" + "".join(c if c.isascii() and c.isalnum() else "-" for c in Path(x["name"]).stem) + own + f.suffix.lower()
             shutil.copy(f, edit / f"assets/{name}")
@@ -318,7 +323,7 @@ def main():
             at = s["start"] + x["at"] - know.get("sync", 0)      # the hit itself, not the start of the file, meets the moment
             skip = max(0, -at)
             sounds.append(f'<audio id="sfx-{s["id"]}{f"-{j}" if j else ""}" src="assets/{name}" data-start="{max(0, at):.4f}" '
-                          + (f'data-media-start="{skip:.3f}" ' if skip > 0.02 else "") + f'data-track-index="{10 + (i % 2) * 6 + j}" data-volume="{vol:.2f}"></audio>')
+                          + (f'data-media-start="{skip:.3f}" ' if skip > 0.02 else "") + f'data-track-index="{10 + (i % 2) * 12 + j}" data-volume="{vol:.2f}"></audio>')
     if cfg.get("music"):
         f = next((x for x in (root / cfg["music"], root.parent.parent / cfg["music"]) if x.exists()), None)
         if not f:
@@ -360,6 +365,11 @@ window.__timelines["main"] = tl;
     caps.write_text(text)
     stamp.write_text(index.read_text() + caps.read_text())
     print(f"{edit}: style {cfg.get('style', 'cutaway-world')}, {len(t['shots'])} shots, {n} captions, {len(sounds)} sounds, {dur:.1f}s")
+    if quiet:
+        print(f"No sound in: {', '.join(quiet)}. Give each one what is seen to happen there: sounds.py <word>")
+    often = [f"{n} ({c}x)" for n, c in used.items() if c > 2]
+    if often:
+        print(f"Heard too often: {', '.join(often)}. Take different ones")
 
 
 if __name__ == "__main__":

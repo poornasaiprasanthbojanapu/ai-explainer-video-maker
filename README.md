@@ -220,7 +220,7 @@ flowchart TD
 
 | | |
 |---|---|
-| 🎬 **The video** | 30, 45 or 60 seconds, upright (1080 × 1920), with voice, captions, animation and sound effects. About 400 sounds come with it, and about 8,000 more can be fetched one by one from free libraries. [Earshot](https://github.com/Leonxlnx/earshot) can make new ones on your computer, if you want it (about 425 MB) |
+| 🎬 **The video** | 30, 45 or 60 seconds, upright (1080 × 1920), with voice, captions, animation and sound effects in every shot. About 400 sounds come with it, and about 8,000 more can be fetched one by one from free libraries. [Earshot](https://github.com/Leonxlnx/earshot) can make new ones on your computer, if you want it (about 425 MB) |
 | 🖼️ **A thumbnail** | You choose one of three |
 | ▶️ **For YouTube** | Title, description, hashtags and tags |
 | 📸 **For Instagram** | Caption, hashtags and a cover picture |

@@ -59,7 +59,7 @@ def project(root, lang, style, **more):
     p = root / "Projects" / (lang + "".join(w.capitalize() for w in style.replace(":", "-").split("-")))      # camelCase, such as teColorToon
     (p / "shots").mkdir(parents=True)
     write(p / "lines.json", {"style": style, "lines": [
-        {"id": f"s0{i + 1}", "text": x, "hi": [x.split()[1]], "label": "660", "label_xy": [500, 700], "title": x.split()[0] if style != "real-footage" else "", "sfx": ["pop-medium-in"][:i]} for i, x in enumerate(LINES[lang])], **more})
+        {"id": f"s0{i + 1}", "text": x, "hi": [x.split()[1]], "label": "660", "label_xy": [500, 700], "title": x.split()[0] if style != "real-footage" else "", "sfx": ["pop-medium-in", {"name": "whoosh-fast-soft", "at": .3}, {"name": "impact-light-firm", "at": .7}, {"name": "rain", "at": 0}, {"name": "spring-short", "at": 1}][:5 * i]} for i, x in enumerate(LINES[lang])], **more})
     ff("-f", "lavfi", "-i", "sine=300:d=1.6", "-f", "lavfi", "-i", "anullsrc=d=0.5", "-f", "lavfi", "-i", "sine=350:d=1.6", "-filter_complex", "concat=n=3:v=0:a=1", p / "own.wav")
     script("voiceover", p, "--audio", p / "own.wav")
     ff("-f", "lavfi", "-i", "testsrc2=s=1200x900:d=1", "-frames:v", 1, p / "shots/s01.jpg")
@@ -229,8 +229,12 @@ def libraries(root, p):
     l = json.loads((p / "lines.json").read_text(encoding="utf-8"))
     l["lines"][1]["sfx"] = {"name": name, "at": 1}
     write(p / "lines.json", l)
-    script("build_edit", p, "--force")
+    expect("a shot without a sound is named", "No sound in: s01." in script("build_edit", p, "--force"))
     expect("sound libraries: the sound is in the video", "sfx-doorcreak-01" in (p / "edit/index.html").read_text(encoding="utf-8"))
+    l["lines"][0]["sfx"], l["lines"][1]["sfx"] = "pop-medium-in", [{"name": "pop-medium-in", "at": x} for x in (0, 1)]
+    write(p / "lines.json", l)
+    said = script("build_edit", p, "--force")
+    expect("the same sound three times is named", "pop-medium-in (3x)" in said and "No sound in" not in said)
 
 
 def voices(root):

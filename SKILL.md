@@ -382,8 +382,13 @@ python3 $K/sounds.py --get foleykit:07f830c6 # brings that one, mostly under 1 M
 python3 $K/sounds.py --make "footsteps on gravel" # Earshot makes it on this computer; --seconds 3 for a length
 ```
 
-- Put one where something visibly happens: a landing, a drop, a spark, a cut. About every second shot, never two loud ones together, none over the word that matters.
-- The real thing first (a train for a train), then movement sounds. Different ones in one video; the same `pop-medium-in` five times sounds cheap. Backgrounds (`rain`, `city`, `fire`) low, under a whole shot.
+- **Use as many as the pictures can carry: rich sound is a large part of what makes the video attractive.** Go through every shot, second by second, and give a sound to everything that is seen to happen: a landing, a drop, a spark,
+  a step, a door, a part that clicks in, water that starts, a label or number that pops up, a camera dive, a change of shot. **No shot without one; two to five in most.**
+- **Three layers:** the place, low under the whole shot (`rain`, `city`, workshop hum); the real thing that is seen; and small movement sounds (whoosh, pop, tick). Build up to the main moment with a riser, then the biggest hit of the video.
+- **The first second needs a strong one,** on the first movement: it stops the thumb.
+- **The voice stays clear, always.** Two loud ones never together, only quiet ones under the word that matters. A sound for nothing that is seen is noise: leave it out. A half second of silence before the answer is an effect too.
+- `build_edit.py` names the shots without a sound and any sound used too often: fill or change those before going on.
+- The real thing first (a train for a train), then movement sounds. Different ones in one video; the same `pop-medium-in` five times sounds cheap. At most twice each, backgrounds excepted.
 - Leave `sfx_vol` out: each sound knows how low it must be under a voice. Set it (0-1) only to correct.
 - You cannot hear them. Choose by the description, and ask the user to listen once.
 - For every sound look in all places together, `sounds.py <words> --more --online`, and use the one that fits the picture best, wherever it is from; between equals take our own, which are described best. Take it without asking: the files are small and need no credit; name them when you hand the video over. The libraries are listed in `sounds.py`: all CC0 or public domain, fixed versions, one file at a time. They come levelled like our own; where each is from stands in `Assets/sounds/online/sources.json`. Try other plain English words before giving up ("rocket launch", "thruster").
