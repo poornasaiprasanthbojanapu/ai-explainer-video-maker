@@ -10,17 +10,30 @@ description, and what the pictures show.
    how a thing works. Hooks count too. A what-if needs its physics checked, and must sound like a what-if.
 2. **Search the web for each one. Memory is not a source,** even for something that seems obvious. Open the page and find the sentence
    that says it: a search summary can be wrong or about something else.
-3. **Ask for two independent sources** that agree, at least one from the first group. Two sites copying the same text are one source. A primary
-   source is enough alone for its own facts, such as a railway's figure for its own bridge.
+3. **At least two independent sources for every claim, without exception,** that agree, one of them from the first group. Look for a third for the hook, the main
+   answer, records and surprising numbers. Two sites copying the same text, or both quoting one press release, are one source. A maker's or railway's own figure
+   needs a second source too. Only one to be found: cut the claim, or reword it to the part that two confirm.
 4. **Check the date** of anything that changes: records, prices, populations, project status, "still", "now". Use the latest figure.
 5. **Check the units and the translation.** Convert again from the original, and make sure the Telugu says what the source says: lakh and
    crore, "up to" and "about", "can" and "always".
+6. **Then check the sources themselves,** as a second round after the facts: open every link again. Does it work, is it about the same thing, does it say what the
+   row says, who wrote it, when, and is it truly independent of the other?
+7. **Run the count.** The script is ready only after it passes; until then do not show it as final and do not make the voice:
+
+```bash
+python3 $K/sources.py Scripts/<slug>.md
+```
+
+   It counts websites and results. It cannot read them, so a pass does not replace steps 2 to 6.
+
+**Only reliable sources count towards the two.** Not whatever the search shows first: ask who wrote it, how they know, and whether they answer for mistakes. If that
+cannot be seen on the page, it does not count, even when it is right.
 
 | Trust | Sources |
 |---|---|
 | First | Research papers, government and official bodies (NASA, ISRO, IRISET, WHO, USGS, CWC), the maker or operator, textbooks, university pages |
 | Support | Britannica, established newspapers and science magazines; Wikipedia as a way to its own cited sources |
-| Never as proof | Other Shorts and Reels, the reference videos, fact lists, blogs without sources, forums, AI answers, AI search summaries |
+| Never as proof | Other Shorts and Reels, the reference videos, fact lists, blogs, shop and advertising pages, copied news without a named writer or agency, forums, AI answers, AI search summaries |
 
 ## What to do with the result
 
@@ -36,12 +49,13 @@ chemicals need a first-group source for every claim, and no advice that could hu
 
 ## Record it
 
-Add this table to `Scripts/<slug>.md`, one row per claim. Only links you opened go in it.
+Add this table to `Scripts/<slug>.md`, one row per claim, with these English column names. Only links you opened go in it, two or more in each row, and `Why reliable` says who each one is, such as "PIB: the government; Deccan Herald: established newspaper". The result begins
+with `Confirmed`, `Sources differ` or `Cut`.
 
-| Claim, as worded in the script | Source says | Links | Checked on | Result |
-|---|---|---|---|---|
+| Claim, as worded in the script | Source says | Links | Why reliable | Checked on | Result |
+|---|---|---|---|---|---|
 
-Show the user the script with one line on the result: how many claims were checked, and what was changed or cut and why. If their own script has a
+Show the user the script with one line on the result: how many claims were checked in how many sources, and what was changed or cut and why. If their own script has a
 wrong fact, show the source and a corrected line. If they still want it as it was, do not make that line as a fact; offer wording that is true.
 
 ## Check again later

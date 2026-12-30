@@ -59,7 +59,7 @@ When the user says "do not ask me anything", that is "you choose" for the whole 
 
 - Take the topic, language and voice you were given, 45 seconds, and your own recommendation for writer, style, thumbnail and texts. Prefer our 30 styles, and one of low or medium effort when
   several videos are to be made in one night. `Rules/` still decides over your taste. Nobody has to say yes to the script, the voice sample, the pictures or the thumbnail: **you** judge them, as strictly as the sections below say, and go on.
-- No check is left out: every claim confirmed (`references/facts.md`), the stills looked at, every FAIL fixed. A topic whose facts cannot be confirmed is dropped, and you say so.
+- No check is left out: every claim confirmed in two or more sources (`references/facts.md`, `sources.py`), the stills looked at, every FAIL fixed. A topic whose facts cannot be confirmed is dropped, and you say so.
 - **Still stop and ask** before installing or downloading something that needs a yes below, when the credits do not cover the script, when no voice was given, and before anything that costs money.
 - In place of the questions, show at the end what you decided, the claims with their sources, and what you are unsure of. The user watches the video before it is published anywhere.
 
@@ -120,11 +120,13 @@ Have a Kannada or Telugu speaker listen once before it is published: a machine v
 The user's standing rules in `Rules/` win over this file, except on accuracy.
 
 **Only confirmed facts go in the video.** Follow `references/facts.md` for every script, the user's own included: search the web for each claim,
-open the sources, and cut whatever they do not confirm. Do not rely on memory or on what the writer skill wrote; they write well but do
+open **at least two independent, reliable sources for each**, then check the sources themselves, and cut whatever two do not confirm. Do not rely on memory or on what the writer skill wrote; they write well but do
 not check. Save the script with its table of claims and sources to `Scripts/<slug>.md`.
 
 **The first line decides everything.** Read "The first 3 seconds" in `references/shots.md`, write three hooks, and recommend one.
 A hook is a claim too, so check it as well.
+
+**The script is ready only when `python3 $K/sources.py Scripts/<slug>.md` passes,** also when the user wants no questions. No voice before that.
 
 **Stop for a yes on the final script,** once every row in the table is confirmed. Tell the user how many claims were checked and what was changed or
 cut. All timing is built on these words.

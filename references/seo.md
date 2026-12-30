@@ -26,11 +26,16 @@ Ask which writer to use, the one that wrote the script first, and call it as `wr
 - As people talk. For Telugu, Telugu script plus the well-known English word people search, such as "Train", when it reads naturally.
 - No all-capitals sentence, no "SHOCKING", no word that the video does not deliver.
 
-**Description,** new for each video, 80-150 words:
-- The first two lines say what the viewer learns, with the main phrase in the first sentence. That is all most people see.
-- Then the answer in two or three plain sentences with the side phrases, for search. For Telugu, add one English line with the same facts, which helps people
-  who search in English.
-- One question that invites a comment, the user's own links, then "Sources:" from the table of claims. Add a credit line only if something in the video demands one; the aim is to use nothing that does.
+**Description,** new for each video, straight to the point, 40-80 words without the sources:
+1. **The answer itself in the first sentence,** with the main phrase. That is all most people see. No "In this video", no greeting, no "Did you know", no "watch till the end".
+2. One or two short sentences: how or why, with the number that matters. Each must say something new; if a sentence can go without loss, cut it.
+   For Telugu, one English line with the same fact, for people who search in English.
+3. One short question to answer in the comments, and the user's own links if there are any.
+4. **`Sources:` always,** the word in English in every language, then two to five lines `Name: link`, such as `NASA: https://...`. Start from
+   `python3 $K/sources.py Scripts/<slug>.md --list` and put the real name of each source. Only links from the table of claims; those behind the hook and the main answer first.
+5. The hashtags.
+
+Sources say where the facts come from; they are not credit lines for pictures or sounds. Add one of those only if something in the video demands it; the aim is to use nothing that does.
 - No list of keywords: YouTube treats that as spam.
 
 **Hashtags:** three to five at the end, from exact to broad: `#రైలు #trainfacts #telugufacts`. All about this video. YouTube shows up to three beside the title.
@@ -72,17 +77,15 @@ A Reel has **no title field, no tags and no separate description.** Say so if th
 
 | Part | How |
 |---|---|
-| **First line of the caption,** the "title" | The main phrase from `seo.md` and the open question, about 60 characters: the feed shows only about the first 125 of the whole caption. No greeting, no hashtag in it. Not the YouTube title word for word |
-| **Caption,** the "description" | 40-100 words after an empty line: the answer in two or three plain sentences with the side phrases, one question to answer in the comments, "Send this to a friend who..." when it fits, "Sources:" by name. Links cannot be tapped in a caption, so write "link in bio" only if there is one |
+| **Caption,** the "title" and "description" in one | **One line and nothing more:** the answer itself in one short sentence with the main phrase, at most about 125 characters, so the feed shows all of it. No greeting, no "watch till the end", no request to follow or send, no links or sources: those are in the YouTube description. Not the YouTube title word for word |
 | **Hashtags,** the "tags" | Three to five, exact ones: `#రైలు #trainfacts #telugufacts`. Instagram has cut the limit to five. No #reels, #viral or #explore |
 | **Cover** | The chosen thumbnail (`thumbnail.md`), or a frame from the video. Keep them in the middle: the profile shows only the centre of the picture |
 
-Meta names watch time, sends to friends and likes as what counts most, so ask for a send, not for ten things. At most 2,200 characters. Every claim must be in the table of
-claims, as for YouTube. Never promise views.
+An empty line, then the hashtags. Every claim must be in the table of claims, as for YouTube. Never promise views.
 
 If the skill `ig-caption` (part of github.com/Jakeschincariol/instagram-agent-skill, MIT) is installed, let it write the caption as its "Job A", since the Reel already has its hook, and run its
 `caption.py`. The table above and the claims still decide. Two things to know: it counts only hashtags in English letters, so count Telugu ones yourself (five in all), and its advice to make
-people comment a keyword does not suit a fact video; a real question does. If it is not there, the writer chosen for YouTube writes the caption, with
+people comment a keyword does not suit a fact video. Its captions are longer: keep only the one line. If it is not there, the writer chosen for YouTube writes the caption, with
 this table as the brief.
 
 Save it as `Exports/<Language>/<slug>/instagramCaption.txt`. The cover is made by `thumbnail.py --export`: `instagramCover.jpg`.

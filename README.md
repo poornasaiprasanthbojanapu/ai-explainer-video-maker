@@ -161,6 +161,43 @@ Read the script, choose a style and a voice, look at the pictures. Each time say
 
 ಸ್ಕ್ರಿಪ್ಟ್ ಓದಿ, ಸ್ಟೈಲ್ ಮತ್ತು ಧ್ವನಿ ಆಯ್ಕೆ ಮಾಡಿ, ಚಿತ್ರಗಳನ್ನು ನೋಡಿ. ಚೆನ್ನಾಗಿದ್ದರೆ **ಹೌದು** ಎನ್ನಿ, ಇಲ್ಲದಿದ್ದರೆ ಏನು ಬದಲಾಯಿಸಬೇಕು ಎಂದು ಹೇಳಿ.
 
+## Everything in one line, without questions
+
+You can give all the answers at once. Write them after the command with commas between, and end with **do not ask me anything**. Then it makes the whole video by itself.
+
+```text
+/ai-explainer-video-maker TOPIC, LANGUAGE, LENGTH, STYLE, VOICE, do not ask me anything
+```
+
+Copy one of these and change the topic:
+
+```text
+/ai-explainer-video-maker Why do pen caps have a hole?, English, 30 seconds, 3D People Story, free online voice, do not ask me anything
+```
+
+```text
+/ai-explainer-video-maker బావి గుండ్రంగానే ఎందుకు తవ్వుతారు?, తెలుగు, 35 సెకన్లు, Mini World, ఉచిత ఆన్‌లైన్ వాయిస్, ఏమీ అడగొద్దు
+```
+
+```text
+/ai-explainer-video-maker ಬಾವಿ ಯಾಕೆ ದುಂಡಗಿರುತ್ತದೆ?, ಕನ್ನಡ, 35 ಸೆಕೆಂಡು, Mini World, ಉಚಿತ ಆನ್‌ಲೈನ್ ಧ್ವನಿ, ಏನೂ ಕೇಳಬೇಡ
+```
+
+| Part | What to write | If you leave it out |
+|---|---|---|
+| **Topic** | A question or one line | It asks you |
+| **Language** | English, Telugu or Kannada | It uses the language you wrote in |
+| **Length** | 30, 45 or 60 seconds, or a number between | 45 seconds |
+| **Style** | A name from [the list below](#our-30-styles), such as Map Story | It chooses the best one for the topic |
+| **Voice** | "free online voice", or the name of your own voice | **It stops and asks,** so always write it |
+| **First line** (if you want) | `hook: "Your first sentence."` | It writes one |
+
+- The order does not matter.
+- **Want to read the script first?** End with "show me only the script" in place of "do not ask me anything".
+- It still stops and asks before it installs something or spends money, and when your voice credits are not enough.
+- Facts are checked just the same. A first line that is not true is changed, and a topic that reliable sources do not confirm is not made: it tells you so.
+- Watch the whole video before you publish it.
+
 ## What happens, step by step
 
 Yellow = it stops and waits for you.
@@ -188,7 +225,7 @@ flowchart TD
 | ▶️ **For YouTube** | Title, description, hashtags and tags |
 | 📸 **For Instagram** | Caption, hashtags and a cover picture |
 
-Every fact in the script is checked on the web first. Nothing is uploaded: you do that when you are happy.
+Every fact in the script is checked on the web first, in at least two independent, reliable sources, and the sources are named in the description. Nothing is uploaded: you do that when you are happy.
 
 > [!IMPORTANT]
 > Listen to the whole video once before you publish it. A machine voice can say a word wrongly, and Claude cannot hear it.
@@ -381,7 +418,7 @@ On Windows write `python` instead of `python3`. The same tests run on Linux, Win
 
 One video goes through the tools in this order:
 
-`doctor.py` (are the tools there?) → `voiceover.py` (voice and timing) → `render_shots.py` (pictures) → `build_edit.py` (captions, transitions, sounds) → `make_video.py` (the whole video) → `finish.py` (loudness and checks) → `thumbnail.py` → `handover.py` (is everything in Exports?)
+`doctor.py` (are the tools there?) → `sources.py` (two sources for every claim?) → `voiceover.py` (voice and timing) → `render_shots.py` (pictures) → `build_edit.py` (captions, transitions, sounds) → `make_video.py` (the whole video) → `finish.py` (loudness and checks) → `thumbnail.py` → `handover.py` (is everything in Exports?)
 
 </details>
 

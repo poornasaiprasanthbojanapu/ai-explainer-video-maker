@@ -7,11 +7,11 @@ Usage: handover.py PROJECT [--altered]
 The folder of a finished video, each file ready to paste or upload:
   <slug>.mp4                    the video, or its newest V2, V3 ...
   youtubeTitle.txt             one line
-  youtubeDescription.txt       three to five hashtags at its end
+  youtubeDescription.txt       "Sources:" with two or more links, then three to five hashtags at its end
   youtubeTags.txt              separated by commas
   youtubePinnedComment.txt    if there is one
   youtubeThumbnail.jpg         the chosen one, by thumbnail.py --export
-  instagramCaption.txt         three to five hashtags as its last line
+  instagramCaption.txt         one line, then three to five hashtags as its last line
   instagramCover.jpg           by thumbnail.py --export
   ready.json                    written here when nothing is missing: the sign that this video is finished
 """
@@ -34,6 +34,9 @@ def title(t):
 def description(t):
     if not t or len(t.encode()) > 5000:
         yield "is empty or over 5,000 bytes (a Telugu or Kannada letter is 3)"
+    said = re.search(r"^Sources:(.*)", t, re.M | re.S)
+    if len(set(re.findall(r"https?://\S+", said[1] if said else ""))) < 2:
+        yield 'needs a line "Sources:" with two or more links under it (sources.py --list)'
     yield from hashtags(t)
     yield from brackets(t)
 
@@ -49,6 +52,8 @@ def tags(t):
 def caption(t):
     if not t or len(t) > 2200:
         yield f"must have 1 to 2,200 characters, it has {len(t)}"
+    if len([x for x in t.splitlines() if TAG.sub("", x).strip()]) > 1:
+        yield "must be one line, then the hashtags"
     if t.startswith("#"):
         yield "begins with a hashtag; begin with the question"
     yield from hashtags(t)

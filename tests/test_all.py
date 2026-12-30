@@ -118,11 +118,35 @@ def main():
 
     voices(root)
     libraries(root, p)
+    sources(root)
     if not a.quick:
         script("style_board", root)
         examples(root)
         videos(root, a, list(LINES))
     end(root, a)
+
+
+def sources(root):
+    """A script is ready only with two independent sources for every claim; the texts name them, and are short."""
+    f = root / "claims.md"
+    row = "| Claim | Source says | Links | Why reliable | Checked on | Result |\n|---|---|---|---|---|---|\n| It lifts 17 m | 17 m | {} | PIB: the government | today | {} |\n"
+    one, two = "https://www.pib.gov.in/a", "https://www.typsa.com/b"
+    for links, result, fails in ((f"{one} ; {two}", "Confirmed", None), (one, "Confirmed", "1 independent"), (f"{one} ; https://pib.gov.in/c", "Confirmed", "1 independent"),
+                                 (f"{one} ; https://en.wikipedia.org/wiki/B", "Confirmed", "1 independent"), (f"{one} ; https://facts.blogspot.com/b", "Confirmed", "1 independent"), (f"{one} ; {two}", "Not sure", "not ready"),
+                                 ("https://pmc.ncbi.nlm.nih.gov/articles/PMC1 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2", "Confirmed", None)):
+        f.write_text(row.format(links, result), encoding="utf-8")
+        script("sources", f, fails=fails)
+    f.write_text(row.format(f"{one} ; {two}", "Confirmed") + f"| Oldest of all | - | {one} | - | today | Cut |\n", encoding="utf-8")
+    expect("sources: a cut claim is left out, the rest is listed", "typsa.com: " + two in script("sources", f, "--list"))
+    f.write_text(row.format(f"{one} ; {two}", "Confirmed").replace("PIB: the government", ""), encoding="utf-8")
+    script("sources", f, fails="Why reliable")
+    f.write_text("| # | Voice |\n|---|---|\n| 1 | Hello |\n", encoding="utf-8")
+    script("sources", f, fails="No table of claims")
+    import handover
+    end = "\n\n#a #b #c"
+    expect("a description without sources is not finished", any("Sources" in x for x in handover.description("It lifts." + end)) and
+           not list(handover.description(f"It lifts.\n\nSources:\nPIB: {one}\nTYPSA: {two}" + end)))
+    expect("an Instagram caption is one line", not list(handover.caption("It lifts." + end)) and list(handover.caption("It lifts.\nWhy?" + end)))
 
 
 def libraries(root, p):
@@ -316,7 +340,7 @@ def videos(root, a, langs):
         script("handover", p, fails="to finish")            # the texts are not there yet
         expect("an unfinished video is not called ready", not list((root / "Exports").rglob("ready.json")))
         out, words = root / f"Exports/{FOLDER[lang]}/{p.name}", LINES[lang][1]
-        for name, text in (("youtubeTitle", words), ("youtubeDescription", f"{words}\n\n#one #two #{LINES[lang][0].split()[1]}"), ("youtubeTags", "bridge, how it lifts"),
+        for name, text in (("youtubeTitle", words), ("youtubeDescription", f"{words}\n\nSources:\nNASA: https://www.nasa.gov/a\nBritannica: https://www.britannica.com/b\n\n#one #two #{LINES[lang][0].split()[1]}"), ("youtubeTags", "bridge, how it lifts"),
                            ("instagramCaption", f"{words}\n\n#one #two #{LINES[lang][0].split()[1]}")):
             (out / f"{name}.txt").write_text(text + "\n", encoding="utf-8")
         script("handover", p)
