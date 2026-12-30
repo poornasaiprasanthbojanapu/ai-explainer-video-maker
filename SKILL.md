@@ -295,7 +295,7 @@ Write `Projects/<slug>/lines.json`, one entry per shot:
 - Voice ids come from the user, `Rules/voice.md`, the language table above or `creative_list_voices`; never type one from memory.
 - The user's own key goes in `~/.config/ai-explainer-video-maker/elevenlabs-key.txt` or `cartesia-key.txt` there, saved by them in a text editor; `doctor.py` prints the exact place. Never print it or ask for it in chat.
 - Publishing ElevenLabs audio on a monetised channel needs a paid plan at the time it is made: check the tier in `account_get_usage`. Cartesia's free plan is not for commercial use either; its paid plans are.
-- Piper voices were trained on recordings with their own licences: Telugu `venkatesh` and `padmavathi` CC BY 4.0 and Kannada `google` CC BY-SA 4.0 ask for a credit, so offer a credit line for the description; English `ljspeech` is public domain and needs none. For someone who wants no credit lines in Telugu or Kannada, suggest another voice. Look at a voice's `MODEL_CARD` before using one not named here; some are not for commercial use.
+- Piper voices were trained on recordings with their own licences: Telugu `venkatesh` and `padmavathi` CC BY 4.0 and Kannada `google` CC BY-SA 4.0 ask for a credit, so put their credit in `credits.txt` (`references/seo.md`); English `ljspeech` is public domain and needs none. For someone who wants no credit lines in Telugu or Kannada, suggest another voice. Look at a voice's `MODEL_CARD` before using one not named here; some are not for commercial use.
 - With `--audio`, word times are estimated from the pauses, so check caption sync by eye.
 
 The script writes `voice.wav` and `timing.json`. `s01` must end within about 3 seconds: cut words, do not speed up the voice.
@@ -423,8 +423,9 @@ Add one line for them: realistic AI pictures need YouTube's "altered content" an
   pay for reused content.
 - **A person in a video or thumbnail is a 3D character in the look of an animated film,** `boy()` or `girl()` from `references/star.py` (a new one: `references/characters.md`), in every style built in Blender, unless the user or the style asks for
   something else (flat drawings in `flat-infographic`, real people in `real-footage`). Always our own character, never one from a film.
-- **Only material that needs no credit line:** our own work, public domain or CC0. Good places: Blender Studio's Human Base Meshes (already in `assets/models`), Poly Haven (surfaces, light, objects),
-  Kenney and Quaternius (simple 3D models). Check the licence on the page of that very item, and skip CC-BY, "free with attribution", "personal use" or no licence at all. Ask before each download, saying what, from where and how big.
+- **When someone is owed a credit,** a licence, a person's finding or a name the user gives, write it in `Projects/<slug>/credits.txt` at once; it goes into the description ("Credits" in `references/seo.md`).
+- **First choice is material that needs no credit line:** our own work, public domain or CC0. Good places: Blender Studio's Human Base Meshes (already in `assets/models`), Poly Haven (surfaces, light, objects),
+  Kenney and Quaternius (simple 3D models). Check the licence on the page of that very item, and skip "personal use" or no licence at all. CC BY or "free with attribution" only when nothing free of it shows the thing, and then with its credit. Ask before each download, saying what, from where and how big.
 - **Each video has its own folder inside its language's folder, `Exports/<Language>/<slug>/`** (`Telugu`, `Kannada` or `English`), made by the scripts from the letters of the script. Everything finished for it goes there and nowhere else: video, thumbnail, title and description, captions, covers. Nothing loose in `Exports/`.
   The video has the name of its folder; all other files have the same names in every folder (`youtubeTitle.txt`, `youtubeThumbnail.jpg`, `instagramCover.jpg` ...; the list is in `handover.py`). Keep them.
 - Never overwrite a video; `finish.py` adds `V2`.

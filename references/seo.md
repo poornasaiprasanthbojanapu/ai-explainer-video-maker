@@ -33,9 +33,16 @@ Ask which writer to use, the one that wrote the script first, and call it as `wr
 3. One short question to answer in the comments, and the user's own links if there are any.
 4. **`Sources:` always,** the word in English in every language, then two to five lines `Name: link`, such as `NASA: https://...`. Start from
    `python3 $K/sources.py Scripts/<slug>.md --list` and put the real name of each source. Only links from the table of claims; those behind the hook and the main answer first.
-5. The hashtags.
+5. **`Credits:` whenever someone is owed one** (see below), a line for each.
+6. The hashtags.
 
-Sources say where the facts come from; they are not credit lines for pictures or sounds. Add one of those only if something in the video demands it; the aim is to use nothing that does.
+**Credits.** Sources say where the facts come from; credits name whose work or finding is in the video. Write each into `Projects/<slug>/credits.txt` **at the moment it is used,** one line each, and copy those lines into the
+description word for word; `handover.py` refuses a video whose description leaves one out. Give one for:
+- a picture, clip, sound, voice or 3D model whose licence asks for it: `Voice: venkatesh by <maker>, CC BY 4.0, <link>` (work, maker, licence, link; say "changed" if it was);
+- a person whose own discovery, theory, words or photo the video is about or shows: `Finding: <name>, <where they work>, <paper or page link>`;
+- anyone the user names, or who gave permission on condition of being named.
+
+Take names and spelling from the page itself, never from memory. A credit is not permission: "all rights reserved" stays out even with a name. No credits needed, no `Credits:` line and no file. Material that needs none is still the first choice.
 - No list of keywords: YouTube treats that as spam.
 
 **Hashtags:** three to five at the end, from exact to broad: `#రైలు #trainfacts #telugufacts`. All about this video. YouTube shows up to three beside the title.
@@ -77,7 +84,7 @@ A Reel has **no title field, no tags and no separate description.** Say so if th
 
 | Part | How |
 |---|---|
-| **Caption,** the "title" and "description" in one | **One line and nothing more:** the answer itself in one short sentence with the main phrase, at most about 125 characters, so the feed shows all of it. No greeting, no "watch till the end", no request to follow or send, no links or sources: those are in the YouTube description. Not the YouTube title word for word |
+| **Caption,** the "title" and "description" in one | **One line and nothing more:** the answer itself in one short sentence with the main phrase, at most about 125 characters, so the feed shows all of it. No greeting, no "watch till the end", no request to follow or send, no links or sources: those are in the YouTube description. Only when there is a `credits.txt`, add one line under it, `Credits: names`, since a licence counts here too. Not the YouTube title word for word |
 | **Hashtags,** the "tags" | Three to five, exact ones: `#రైలు #trainfacts #telugufacts`. Instagram has cut the limit to five. No #reels, #viral or #explore |
 | **Cover** | The chosen thumbnail (`thumbnail.md`), or a frame from the video. Keep them in the middle: the profile shows only the centre of the picture |
 

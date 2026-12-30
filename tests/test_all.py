@@ -146,6 +146,19 @@ def sources(root):
     end = "\n\n#a #b #c"
     expect("a description without sources is not finished", any("Sources" in x for x in handover.description("It lifts." + end)) and
            not list(handover.description(f"It lifts.\n\nSources:\nPIB: {one}\nTYPSA: {two}" + end)))
+    p = root / "credits"
+    p.mkdir()
+    credit = "Photo: Asha Rao, CC BY 4.0, https://example.org/p"
+    said = f"It lifts.\n\nSources:\nPIB: {one}\nTYPSA: {two}\n\nCredits:\n{credit}" + end
+    expect("no credits are asked for when none are owed", not list(handover.uncredited(p, "youtubeDescription.txt", "It lifts.")))
+    (p / "credits.txt").write_text(credit + "\n", encoding="utf-8")
+    expect("a credit that is owed must be in the texts", not list(handover.uncredited(p, "youtubeDescription.txt", said)) and not list(handover.description(said)) and
+           list(handover.uncredited(p, "youtubeDescription.txt", said.replace("Asha Rao", ""))) and list(handover.uncredited(p, "instagramCaption.txt", "It lifts." + end)) and
+           not list(handover.caption("It lifts.\nCredits: Asha Rao" + end)))
+    expect("a link in the credits is not a source", list(handover.description(f"It lifts.\n\nSources:\nPIB: {one}\n\nCredits:\n{credit}" + end)))
+    (p / "credits.txt").unlink()
+    write(p / "lines.json", {"voice": "piper:te_IN-venkatesh-medium"})
+    expect("a voice that asks for a credit is noticed", list(handover.uncredited(p, "youtubeDescription.txt", said)))
     expect("an Instagram caption is one line", not list(handover.caption("It lifts." + end)) and list(handover.caption("It lifts.\nWhy?" + end)))
 
 

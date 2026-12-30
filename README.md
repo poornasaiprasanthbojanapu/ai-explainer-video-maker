@@ -225,7 +225,7 @@ flowchart TD
 | ▶️ **For YouTube** | Title, description, hashtags and tags |
 | 📸 **For Instagram** | Caption, hashtags and a cover picture |
 
-Every fact in the script is checked on the web first, in at least two independent, reliable sources, and the sources are named in the description. Nothing is uploaded: you do that when you are happy.
+Every fact in the script is checked on the web first, in at least two independent, reliable sources, and the sources are named in the description. If a picture, sound or person needs a credit, that is added there too. Nothing is uploaded: you do that when you are happy.
 
 > [!IMPORTANT]
 > Listen to the whole video once before you publish it. A machine voice can say a word wrongly, and Claude cannot hear it.

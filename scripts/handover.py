@@ -7,11 +7,12 @@ Usage: handover.py PROJECT [--altered]
 The folder of a finished video, each file ready to paste or upload:
   <slug>.mp4                    the video, or its newest V2, V3 ...
   youtubeTitle.txt             one line
-  youtubeDescription.txt       "Sources:" with two or more links, then three to five hashtags at its end
+  youtubeDescription.txt       "Sources:" with two or more links, then "Credits:" with every line of
+                               PROJECT/credits.txt if there is one, then three to five hashtags at its end
   youtubeTags.txt              separated by commas
   youtubePinnedComment.txt    if there is one
   youtubeThumbnail.jpg         the chosen one, by thumbnail.py --export
-  instagramCaption.txt         one line, then three to five hashtags as its last line
+  instagramCaption.txt         one line (and "Credits: names" if there is a credits.txt), then three to five hashtags as its last line
   instagramCover.jpg           by thumbnail.py --export
   ready.json                    written here when nothing is missing: the sign that this video is finished
 """
@@ -34,7 +35,7 @@ def title(t):
 def description(t):
     if not t or len(t.encode()) > 5000:
         yield "is empty or over 5,000 bytes (a Telugu or Kannada letter is 3)"
-    said = re.search(r"^Sources:(.*)", t, re.M | re.S)
+    said = re.search(r"^Sources:(.*?)(?=^Credits:|\Z)", t, re.M | re.S)
     if len(set(re.findall(r"https?://\S+", said[1] if said else ""))) < 2:
         yield 'needs a line "Sources:" with two or more links under it (sources.py --list)'
     yield from hashtags(t)
@@ -52,7 +53,7 @@ def tags(t):
 def caption(t):
     if not t or len(t) > 2200:
         yield f"must have 1 to 2,200 characters, it has {len(t)}"
-    if len([x for x in t.splitlines() if TAG.sub("", x).strip()]) > 1:
+    if len([x for x in t.splitlines() if TAG.sub("", x).strip() and not x.startswith("Credits:")]) > 1:
         yield "must be one line, then the hashtags"
     if t.startswith("#"):
         yield "begins with a hashtag; begin with the question"
@@ -67,6 +68,23 @@ def hashtags(t):
 def brackets(t):
     if set("<>") & set(t):
         yield "has < or >, which YouTube does not accept"
+
+
+def owed(root):
+    """The credits this video must give, one a line."""
+    f = root / "credits.txt"
+    return [x.strip() for x in f.read_text(encoding="utf-8-sig").splitlines() if x.strip()] if f.exists() else []
+
+
+def uncredited(root, name, t):
+    """What the text of this name leaves out of the credits."""
+    due, voice = owed(root), root / "lines.json"
+    if voice.exists() and str(places.load(voice).get("voice", "")).startswith(("piper:te_", "piper:kn_")) and not due:
+        yield "this voice asks for a credit: write it in credits.txt"
+    if due and not re.search(r"^Credits:", t, re.M):
+        yield 'needs "Credits:", as credits.txt says'
+    if name == "youtubeDescription.txt":
+        yield from (f"leaves out the credit: {x}" for x in due if x not in t)
 
 
 def film(root, out):
@@ -94,7 +112,9 @@ def main():
     for name, test in (("youtubeTitle.txt", title), ("youtubeDescription.txt", description), ("youtubeTags.txt", tags), ("youtubeThumbnail.jpg", None),
                        ("instagramCaption.txt", caption), ("instagramCover.jpg", None)):
         f = out / name
-        rows.append((name, ["not there yet"] if not f.exists() else list(test(f.read_text(encoding="utf-8-sig").strip())) if test else []))
+        text = f.read_text(encoding="utf-8-sig").strip() if test and f.exists() else ""
+        due = uncredited(root, name, text) if test in (description, caption) else []
+        rows.append((name, ["not there yet"] if not f.exists() else [*test(text), *due] if test else []))
     for name, wrong in rows:
         bad += bool(wrong)
         print(f"{'FAIL' if wrong else 'ok  '}  {name}" + (": " + "; ".join(wrong) if wrong else ""))
